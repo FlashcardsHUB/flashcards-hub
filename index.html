@@ -68,6 +68,11 @@
     </div>
   </header>
 
+  <!-- Banner de Carregamento Inicial -->
+  <div id="loadingBanner" class="hidden bg-indigo-600 text-white text-xs font-semibold py-2 px-4 text-center">
+    <i class="fa-solid fa-circle-notch fa-spin mr-1.5"></i> Carregando baralhos iniciais do repositório...
+  </div>
+
   <!-- Área Principal -->
   <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row gap-6">
 
@@ -347,9 +352,12 @@
           <p class="text-xs text-slate-400 leading-relaxed">
             Baixa todas as matérias, subtópicos, cards (inclusive imagens salvas) e o histórico SRS acumulado.
           </p>
-          <div>
+          <div class="flex flex-wrap gap-2">
             <button onclick="downloadFullBackupJSON()" class="py-2 px-4 text-xs font-bold rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition">
               <i class="fa-solid fa-download"></i> Baixar Backup Completo (.json)
+            </button>
+            <button onclick="syncWithDefaultDeck()" class="py-2 px-4 text-xs font-bold rounded-xl bg-indigo-100 dark:bg-indigo-950 hover:bg-indigo-200 dark:hover:bg-indigo-900 text-indigo-700 dark:text-indigo-300 flex items-center gap-2 transition">
+              <i class="fa-solid fa-rotate"></i> Puxar Novos Cards do Link
             </button>
           </div>
         </div>
@@ -558,7 +566,7 @@
           </div>
 
           <div class="mt-1">
-            <input type="file" id="importCsvFileInput" accept=".csv" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer">
+            <input type="file" id="importCsvFileInput" accept=".csv,text/csv,text/comma-separated-values,application/vnd.ms-excel" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer">
           </div>
         </div>
 
@@ -695,6 +703,11 @@
 
   <script>
     // ==========================================
+    // CONFIGURAÇÃO DO BARALHO PADRÃO (CENÁRIO 3)
+    // ==========================================
+    const DEFAULT_DECK_FILE = './baralhos-padrao.json';
+
+    // ==========================================
     // MOTOR DE ARMAZENAMENTO INDEXEDDB
     // ==========================================
     const DB_NAME = 'FlashCardsHubDB';
@@ -743,6 +756,139 @@
         });
       }
     };
+
+    // ==========================================
+    // NORMALIZAÇÃO & ZERAGEM DE PROGRESSO SRS
+    // ==========================================
+    function resetSrsState() {
+      return {
+        reps: 0,
+        interval: 0,
+        easeFactor: 2.5,
+        dueDate: new Date().toISOString(),
+        stats: { correct: 0, incorrect: 0 }
+      };
+    }
+
+    function normalizeImportedPayload(imported, targetData, resetProgress = false) {
+      if (imported.subjects && Array.isArray(imported.subjects)) {
+        imported.subjects.forEach(newSub => {
+          let existingSub = targetData.subjects.find(s => s.name.toLowerCase() === newSub.name.toLowerCase());
+          if (!existingSub) {
+            targetData.subjects.push({
+              id: newSub.id || ('sub-' + Date.now() + Math.random().toString(36).substr(2, 3)),
+              name: newSub.name,
+              subtopics: Array.isArray(newSub.subtopics) ? [...newSub.subtopics] : []
+            });
+          } else if (Array.isArray(newSub.subtopics)) {
+            newSub.subtopics.forEach(newTop => {
+              if (!existingSub.subtopics.some(t => t.name.toLowerCase() === newTop.name.toLowerCase())) {
+                existingSub.subtopics.push({
+                  id: newTop.id || ('top-' + Date.now() + Math.random().toString(36).substr(2, 3)),
+                  name: newTop.name
+                });
+              }
+            });
+          }
+        });
+      }
+
+      let addedCount = 0;
+      if (imported.cards && Array.isArray(imported.cards)) {
+        imported.cards.forEach(rawCard => {
+          let subjectId = rawCard.subjectId;
+          let subtopicId = rawCard.subtopicId;
+
+          const subjectExists = targetData.subjects.some(s => s.id === subjectId);
+          if (!subjectId || !subjectExists) {
+            const matName = (rawCard.materia || 'Geral').trim();
+            const topName = (rawCard.subtopico || 'Geral').trim();
+            let sub = targetData.subjects.find(s => s.name.toLowerCase() === matName.toLowerCase());
+            if (!sub) {
+              sub = { id: 'sub-' + Date.now() + Math.random().toString(36).substr(2, 3), name: matName, subtopics: [] };
+              targetData.subjects.push(sub);
+            }
+            let top = sub.subtopics.find(t => t.name.toLowerCase() === topName.toLowerCase());
+            if (!top) {
+              top = { id: 'top-' + Date.now() + Math.random().toString(36).substr(2, 3), name: topName };
+              sub.subtopics.push(top);
+            }
+            subjectId = sub.id;
+            subtopicId = top.id;
+          }
+
+          const cardType = (rawCard.type || rawCard.tipo || 'basico').toLowerCase();
+          const frontText = rawCard.front ?? rawCard.frente ?? '';
+          const backText = rawCard.back ?? rawCard.verso ?? '';
+
+          if (!frontText.trim()) return;
+
+          const cardId = rawCard.id || ('card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5));
+          if (targetData.cards.some(c => c.id === cardId)) return;
+
+          const normalizedCard = {
+            id: cardId,
+            subjectId,
+            subtopicId,
+            type: cardType === 'cloze' || frontText.includes('{{') ? 'cloze' : 'basico',
+            front: frontText,
+            back: backText,
+            frontImage: rawCard.frontImage || '',
+            backImage: rawCard.backImage || '',
+            srs: resetProgress || !rawCard.srs ? resetSrsState() : rawCard.srs,
+            clozeStates: resetProgress || !rawCard.clozeStates
+              ? { c1: resetSrsState(), c2: resetSrsState() }
+              : rawCard.clozeStates
+          };
+
+          targetData.cards.push(normalizedCard);
+          addedCount++;
+        });
+      }
+
+      return addedCount;
+    }
+
+    async function fetchDefaultDeck(isManualSync = false) {
+      const banner = document.getElementById('loadingBanner');
+      if (banner) banner.classList.remove('hidden');
+
+      try {
+        const response = await fetch(DEFAULT_DECK_FILE + '?t=' + Date.now());
+        if (!response.ok) return false;
+
+        const remoteData = await response.json();
+        if (!remoteData || (!remoteData.cards && !remoteData.subjects)) return false;
+
+        if (!isManualSync) {
+          appData = { subjects: [], cards: [] };
+        }
+
+        const added = normalizeImportedPayload(remoteData, appData, true);
+        await DB.save(appData);
+
+        if (isManualSync) {
+          renderSubjectsList();
+          renderCardList();
+          alert(added > 0
+            ? `${added} novo(s) flashcard(s) adicionado(s) sem alterar seu progresso atual!`
+            : 'Seu acervo já está atualizado com todos os cartões do link.');
+        }
+        return true;
+      } catch (err) {
+        console.warn('Nenhum arquivo baralhos-padrao.json encontrado ou offline:', err);
+        if (isManualSync) {
+          alert('Não foi possível conectar ao arquivo baralhos-padrao.json no servidor.');
+        }
+        return false;
+      } finally {
+        if (banner) banner.classList.add('hidden');
+      }
+    }
+
+    async function syncWithDefaultDeck() {
+      await fetchDefaultDeck(true);
+    }
 
     // ==========================================
     // COMPRESSÃO AUTOMÁTICA DE IMAGEM VIA CANVAS
@@ -810,14 +956,12 @@
     // PARSER CSV RFC-4180 (NATIVO NOTEBOOKLM)
     // ==========================================
     function parseCSVContent(text) {
-      // Remove UTF-8 BOM se existir
       const cleanText = text.replace(/^\uFEFF/, '');
       const rows = [];
       let currentRow = [];
       let currentVal = '';
       let inQuotes = false;
 
-      // Detecta automaticamente se o delimitador dominante é vírgula ou ponto-e-vírgula
       const firstLine = cleanText.split('\n')[0] || '';
       const commaCount = (firstLine.match(/,/g) || []).length;
       const semicolonCount = (firstLine.match(/;/g) || []).length;
@@ -881,41 +1025,9 @@
             { id: 'top-1', name: 'Instrumentos Náuticos' },
             { id: 'top-2', name: 'RIPEAM & Balizamento' }
           ]
-        },
-        {
-          id: 'sub-2',
-          name: 'Manobra do Navio',
-          subtopics: [
-            { id: 'top-3', name: 'Efeitos Hidrodinâmicos e Talude' }
-          ]
         }
       ],
-      cards: [
-        {
-          id: 'card-1',
-          subjectId: 'sub-2',
-          subtopicId: 'top-3',
-          type: 'cloze',
-          front: 'No efeito talude, a proa sofre {{c1::repulsão (bank cushion)}} em relação à margem mais próxima.',
-          back: 'Efeito decorrente da zona de sobrepressão hidrodinâmica gerada entre a margem e a bochecha do navio.',
-          frontImage: '',
-          backImage: '',
-          clozeStates: {
-            c1: { reps: 4, interval: 22, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 5, incorrect: 1 } }
-          }
-        },
-        {
-          id: 'card-2',
-          subjectId: 'sub-1',
-          subtopicId: 'top-1',
-          type: 'basico',
-          front: 'Qual a cor da luz de navegação no bordo de boreste?',
-          back: 'Luz verde contínua com setor de visibilidade de 112,5 graus.',
-          frontImage: '',
-          backImage: '',
-          srs: { reps: 6, interval: 45, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 7, incorrect: 0 } }
-        }
-      ]
+      cards: []
     };
 
     let currentFilter = { subjectId: 'all', subtopicId: 'all' };
@@ -947,10 +1059,14 @@
           }
         }
 
-        if (loaded && loaded.subjects && loaded.cards) {
+        if (loaded && loaded.subjects && loaded.cards && loaded.cards.length > 0) {
           appData = loaded;
         } else {
-          await DB.save(appData);
+          // Primeiro acesso sem dados locais: tenta carregar baralhos-padrao.json automaticamente
+          const fetched = await fetchDefaultDeck(false);
+          if (!fetched) {
+            await DB.save(appData);
+          }
         }
       } catch (e) {
         console.error('Falha ao inicializar IndexedDB:', e);
@@ -1146,7 +1262,7 @@
       let filtered = appData.cards.filter(c => {
         const matchesSubject = currentFilter.subjectId === 'all' || c.subjectId === currentFilter.subjectId;
         const matchesSubtopic = currentFilter.subtopicId === 'all' || c.subtopicId === currentFilter.subtopicId;
-        const matchesSearch = c.front.toLowerCase().includes(search) || (c.back && c.back.toLowerCase().includes(search));
+        const matchesSearch = (c.front || '').toLowerCase().includes(search) || (c.back && c.back.toLowerCase().includes(search));
         return matchesSubject && matchesSubtopic && matchesSearch;
       });
 
@@ -1241,7 +1357,7 @@
           frontImage: card.frontImage || '',
           backImage: card.backImage || '',
           srsKey: 'srs',
-          srsState: card.srs || { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } }
+          srsState: card.srs || resetSrsState()
         });
         return views;
       }
@@ -1264,7 +1380,7 @@
           frontImage: card.frontImage || '',
           backImage: card.backImage || '',
           srsKey: 'c1',
-          srsState: (card.clozeStates && card.clozeStates.c1) || { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } }
+          srsState: (card.clozeStates && card.clozeStates.c1) || resetSrsState()
         });
         return views;
       }
@@ -1286,7 +1402,7 @@
 
         const backText = revealedPhrase + (card.back ? `<div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 font-normal italic">${escapeHtml(card.back)}</div>` : '');
 
-        const srsState = (card.clozeStates && card.clozeStates[tag]) || { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } };
+        const srsState = (card.clozeStates && card.clozeStates[tag]) || resetSrsState();
 
         views.push({
           cardId: card.id,
@@ -1431,12 +1547,12 @@
       if (cardRef) {
         let state;
         if (currentItem.type === 'basico') {
-          if (!cardRef.srs) cardRef.srs = { reps: 0, interval: 0, easeFactor: 2.5, dueDate: null, stats: { correct: 0, incorrect: 0 } };
+          if (!cardRef.srs) cardRef.srs = resetSrsState();
           state = cardRef.srs;
         } else {
           if (!cardRef.clozeStates) cardRef.clozeStates = {};
           if (!cardRef.clozeStates[currentItem.srsKey]) {
-            cardRef.clozeStates[currentItem.srsKey] = { reps: 0, interval: 0, easeFactor: 2.5, dueDate: null, stats: { correct: 0, incorrect: 0 } };
+            cardRef.clozeStates[currentItem.srsKey] = resetSrsState();
           }
           state = cardRef.clozeStates[currentItem.srsKey];
         }
@@ -1695,9 +1811,7 @@
             frente: c.front,
             verso: c.back || "",
             frontImage: c.frontImage || "",
-            backImage: c.backImage || "",
-            srs: c.srs || null,
-            clozeStates: c.clozeStates || null
+            backImage: c.backImage || ""
           };
         })
       };
@@ -1791,38 +1905,17 @@
             if (!confirm('ATENÇÃO: A opção "Substituir tudo" apagará todas as matérias e cartões atuais. Deseja continuar?')) {
               return;
             }
-            appData.subjects = imported.subjects || [];
-            appData.cards = imported.cards || [];
-          } else {
-            if (imported.subjects) {
-              imported.subjects.forEach(newSub => {
-                let existingSub = appData.subjects.find(s => s.name.toLowerCase() === newSub.name.toLowerCase());
-                if (!existingSub) {
-                  appData.subjects.push(newSub);
-                } else if (newSub.subtopics) {
-                  newSub.subtopics.forEach(newTop => {
-                    if (!existingSub.subtopics.some(t => t.name.toLowerCase() === newTop.name.toLowerCase())) {
-                      existingSub.subtopics.push(newTop);
-                    }
-                  });
-                }
-              });
-            }
-
-            if (imported.cards) {
-              imported.cards.forEach(newCard => {
-                if (!appData.cards.some(c => c.id === newCard.id)) {
-                  appData.cards.push(newCard);
-                }
-              });
-            }
+            appData.subjects = [];
+            appData.cards = [];
           }
+
+          normalizeImportedPayload(imported, appData, false);
 
           await saveState();
           closeBackupModal();
           renderSubjectsList();
           renderCardList();
-          alert(`Backup processado com sucesso no IndexedDB! Modo: ${mode === 'replace' ? 'Substituição Completa' : 'Mesclagem'}.`);
+          alert(`Backup processado com sucesso no IndexedDB! ${appData.cards.length} flashcard(s) no acervo.`);
         } catch (err) {
           alert('Erro ao processar o arquivo de backup: ' + err.message);
         }
@@ -2154,8 +2247,8 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
           frontImage: frontImg,
           backImage: backImg,
           clozeStates: {
-            c1: { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } },
-            c2: { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } }
+            c1: resetSrsState(),
+            c2: resetSrsState()
           }
         };
       }
@@ -2168,14 +2261,13 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
         back: verso,
         frontImage: frontImg,
         backImage: backImg,
-        srs: { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } }
+        srs: resetSrsState()
       };
     }
 
     async function processCsvRowsToCards(rows, defaultSubjectId, defaultSubtopicId) {
       let count = 0;
 
-      // Garante matéria e subtópico caso ainda não existam
       let targetSubject = appData.subjects.find(s => s.id === defaultSubjectId);
       if (!targetSubject) {
         targetSubject = { id: 'sub-' + Date.now(), name: 'Geral', subtopics: [{ id: 'top-' + Date.now(), name: 'Geral' }] };
@@ -2190,7 +2282,6 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
       rows.forEach((cols, idx) => {
         if (!cols || cols.length < 2) return;
 
-        // Ignora linha de cabeçalho padrão do NotebookLM ou Anki
         if (idx === 0) {
           const c0 = cols[0].toLowerCase().trim();
           const c1 = cols[1].toLowerCase().trim();
@@ -2207,7 +2298,6 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
         let frente = '';
         let verso = '';
 
-        // Verifica se é formato de 2 colunas (nativo NotebookLM: Frente, Verso) ou 3+ colunas (Tipo;Frente;Verso)
         const firstColLower = cols[0].toLowerCase().trim();
         if (cols.length >= 3 && (firstColLower === 'basico' || firstColLower === 'basic' || firstColLower === 'cloze')) {
           tipo = firstColLower === 'cloze' ? 'cloze' : 'basico';
@@ -2232,7 +2322,6 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
       const fileInput = document.getElementById('importCsvFileInput');
       const rawText = document.getElementById('importTextarea').value.trim();
 
-      // 1. Prioridade: Arquivo .CSV selecionado no input file
       if (fileInput.files && fileInput.files.length > 0) {
         const file = fileInput.files[0];
         const reader = new FileReader();
@@ -2264,7 +2353,6 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
         return;
       }
 
-      // 2. Fallback: Texto colado na caixa (JSON ou CSV)
       if (!rawText) {
         alert('Selecione um arquivo .CSV do NotebookLM ou cole o conteúdo JSON/CSV na caixa de texto.');
         return;
@@ -2274,7 +2362,6 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
       let lastSubject = null;
       let lastSubtopic = null;
 
-      // Tentativa JSON
       const jsonStart = rawText.indexOf('[');
       const jsonEnd = rawText.lastIndexOf(']');
 
@@ -2329,7 +2416,6 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
         }
       }
 
-      // Tentativa CSV colado diretamente na caixa de texto
       const rows = parseCSVContent(rawText);
       const selectedSubjectId = document.getElementById('importCsvSubject').value;
       const selectedSubtopicId = document.getElementById('importCsvSubtopic').value;
