@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlashCards Hub - Repositório & SRS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-preserve-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .dark .custom-scroll::-webkit-scrollbar-thumb { background: #475569; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Header Superior -->
+  <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+          <i class="fa-solid fa-layer-group text-lg"></i>
+        </div>
+        <div>
+          <h1 class="font-bold text-lg leading-tight flex items-center gap-2">
+            FlashCards Hub <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-semibold">IndexedDB + CSV</span>
+          </h1>
+          <p class="text-xs text-slate-400">Repositório & SRS de Alta Capacidade</p>
+        </div>
+      </div>
+
+      <!-- Navegação Superior & Ações -->
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex gap-1 mr-1">
+          <button id="navBtnRepo" onclick="switchView('repo')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition">
+            <i class="fa-solid fa-folder mr-1"></i> Repositório
+          </button>
+          <button id="navBtnStats" onclick="switchView('stats')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+            <i class="fa-solid fa-chart-pie mr-1"></i> Estatísticas
+          </button>
+        </div>
+
+        <button onclick="openPromptModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-terminal text-indigo-500"></i> <span class="hidden md:inline">Prompt</span>
+        </button>
+
+        <button onclick="openImportModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition shadow-sm">
+          <i class="fa-solid fa-file-import"></i> <span class="hidden sm:inline">Importar</span>
+        </button>
+
+        <button onclick="openBackupModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 transition shadow-sm">
+          <i class="fa-solid fa-file-export text-indigo-500"></i> <span class="hidden sm:inline">Exportar / Backup</span>
+        </button>
+
+        <button onclick="openNewCardModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1.5 transition shadow-sm">
+          <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Novo Card</span>
+        </button>
+
+        <button onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 text-sm">
+          <i id="themeIcon" class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Área Principal -->
+  <div class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 flex flex-col md:flex-row gap-6">
+
+    <!-- Barra Lateral -->
+    <aside id="mainSidebar" class="w-full md:w-80 flex-shrink-0 flex flex-col gap-4">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Navegação do Acervo</span>
+          <button onclick="openNewSubjectModal()" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+            <i class="fa-solid fa-folder-plus"></i> + Matéria
+          </button>
+        </div>
+
+        <button onclick="selectFilter('all', 'all')" id="filter-all" class="w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center justify-between transition bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+          <span class="flex items-center gap-2">
+            <i class="fa-solid fa-inbox text-slate-400"></i> Todos os Flashcards
+          </span>
+          <span id="badge-total-cards" class="text-xs bg-indigo-200/60 dark:bg-indigo-900 px-2 py-0.5 rounded-full font-bold">0</span>
+        </button>
+
+        <div class="mt-4 border-t border-slate-100 dark:border-slate-800 pt-3">
+          <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Matérias & Subtópicos</span>
+          <div id="subjectsList" class="mt-2 space-y-2 max-h-[380px] overflow-y-auto custom-scroll pr-1"></div>
+        </div>
+      </div>
+
+      <!-- Card Rápido de Sessão -->
+      <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-4 shadow-md flex flex-col gap-3">
+        <div class="flex justify-between items-center">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Revisão do Dia</span>
+          <span id="dueTodayCounter" class="bg-amber-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-full">0 pendentes</span>
+        </div>
+        <p class="text-xs text-slate-300 leading-relaxed">
+          Armazenamento seguro em <strong>IndexedDB</strong> com compressão de imagens via Canvas. Limite teto SRS: <strong>45 dias</strong>.
+        </p>
+        <div class="grid grid-cols-2 gap-2 mt-1">
+          <button onclick="startSession('due')" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-bolt"></i> Revisar Hoje
+          </button>
+          <button onclick="startSession('all')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+            <i class="fa-solid fa-shuffle"></i> Prática Livre
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Central -->
+    <main class="flex-1 flex flex-col">
+
+      <!-- View 1: Repositório -->
+      <section id="viewRepo" class="flex flex-col gap-4">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+          <div class="relative w-full sm:w-80">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
+            <input type="text" id="searchInput" oninput="renderCardList()" placeholder="Buscar por termo ou {{lacuna}}..." class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs rounded-xl pl-8 pr-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          </div>
+          <div class="flex items-center gap-2 w-full sm:w-auto justify-end text-xs text-slate-500">
+            <span id="repoSubtitle">Mostrando todos</span>
+            <button onclick="openBackupModalWithCurrentFilter()" title="Exportar seleção" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 font-semibold text-slate-600 dark:text-slate-300 flex items-center gap-1 transition">
+              <i class="fa-solid fa-file-export text-indigo-600 dark:text-indigo-400"></i> Exportar
+            </button>
+          </div>
+        </div>
+
+        <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </section>
+
+      <!-- View 2: Estatísticas -->
+      <section id="viewStats" class="hidden flex flex-col gap-6">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+            <span class="text-slate-400 text-[11px] font-bold uppercase tracking-wider">Taxa de Acerto Geral</span>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="statSuccessRate" class="text-2xl font-black text-emerald-600 dark:text-emerald-400">0%</span>
+              <span id="statTotalReviews" class="text-xs text-slate-400">(0 avaliações)</span>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+            <span class="text-slate-400 text-[11px] font-bold uppercase tracking-wider">Cartões Maduros</span>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="statMatureCards" class="text-2xl font-black text-indigo-600 dark:text-indigo-400">0</span>
+              <span class="text-xs text-slate-400">(int. &ge; 21d)</span>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+            <span class="text-slate-400 text-[11px] font-bold uppercase tracking-wider">No Teto Máximo</span>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="statCappedCards" class="text-2xl font-black text-purple-600 dark:text-purple-400">0</span>
+              <span class="text-xs text-slate-400">(45 dias)</span>
+            </div>
+          </div>
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-4 rounded-2xl shadow-sm">
+            <span class="text-slate-400 text-[11px] font-bold uppercase tracking-wider">Total de Visões Ativas</span>
+            <div class="flex items-baseline gap-2 mt-2">
+              <span id="statTotalViews" class="text-2xl font-black text-slate-800 dark:text-slate-100">0</span>
+              <span class="text-xs text-slate-400">básicos + clozes</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm flex flex-col">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-chart-column text-indigo-500"></i> Taxa de Acerto por Matéria (%)
+            </h4>
+            <div class="relative flex-1 min-h-[240px]">
+              <canvas id="chartSubjectAccuracy"></canvas>
+            </div>
+          </div>
+
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm flex flex-col">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-chart-pie text-emerald-500"></i> Maturação do Acervo (Intervalos)
+            </h4>
+            <div class="relative flex-1 min-h-[240px]">
+              <canvas id="chartMaturity"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Detalhamento por Disciplina</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 font-semibold uppercase text-[10px]">
+                  <th class="py-2.5 px-3">Matéria</th>
+                  <th class="py-2.5 px-3 text-center">Cards / Visões</th>
+                  <th class="py-2.5 px-3 text-center">Acertos</th>
+                  <th class="py-2.5 px-3 text-center">Erros</th>
+                  <th class="py-2.5 px-3 text-center">Taxa de Acerto</th>
+                  <th class="py-2.5 px-3 text-center">Status</th>
+                </tr>
+              </thead>
+              <tbody id="statsTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- View 3: Modo de Estudo SRS -->
+      <section id="viewStudy" class="hidden flex-1 flex flex-col items-center justify-center max-w-2xl mx-auto w-full py-4">
+        <div class="w-full flex items-center justify-between mb-4">
+          <button onclick="exitStudySession()" class="text-xs font-semibold text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 flex items-center gap-1">
+            <i class="fa-solid fa-arrow-left"></i> Sair da Sessão
+          </button>
+          
+          <div class="flex items-center gap-3">
+            <button onclick="openEditCurrentSessionCard()" title="Editar este Flashcard" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-600 transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700">
+              <i class="fa-solid fa-pen-to-square text-indigo-500"></i> <span>Editar Card</span>
+            </button>
+
+            <div class="flex items-center gap-2">
+              <span id="sessionProgressLabel" class="text-xs font-bold text-slate-500">Card 1 de 10</span>
+              <div class="w-28 sm:w-32 bg-slate-200 dark:bg-slate-800 h-2 rounded-full overflow-hidden">
+                <div id="sessionProgressBar" class="bg-indigo-600 h-full w-0 transition-all duration-300"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flashcard 3D Container -->
+        <div class="w-full min-h-[380px] sm:min-h-[440px] perspective-1000 cursor-pointer select-none" onclick="toggleStudyCardFlip()">
+          <div id="cardInner" class="relative w-full h-full duration-500 transform-style-preserve-3d transition-transform min-h-[380px] sm:min-h-[440px]">
+            
+            <!-- Frente -->
+            <div class="absolute inset-0 bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg backface-hidden">
+              <div class="flex items-center justify-between">
+                <span id="cardBadgeType" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">Tipo</span>
+                <span id="cardBreadcrumb" class="text-xs text-slate-400 font-medium truncate max-w-[200px]">Matéria > Tópico</span>
+              </div>
+              
+              <div class="flex-1 flex flex-col items-center justify-center text-center my-3 overflow-y-auto custom-scroll pr-1 gap-3">
+                <div id="cardFrontImageContainer" class="hidden max-h-48 w-full flex items-center justify-center">
+                  <img id="cardFrontImage" class="max-h-48 max-w-full rounded-xl object-contain border border-slate-200 dark:border-slate-700 shadow-sm" alt="Figura da pergunta">
+                </div>
+                <p id="cardFrontText" class="text-base sm:text-lg font-medium leading-relaxed max-w-lg text-slate-800 dark:text-slate-100"></p>
+              </div>
+
+              <div class="text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
+                <i class="fa-regular fa-hand-pointer"></i> Clique ou aperte <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border text-[10px]">Espaço</kbd> para ver a resposta
+              </div>
+            </div>
+
+            <!-- Verso -->
+            <div class="absolute inset-0 bg-white dark:bg-slate-900 border-2 border-indigo-400 dark:border-indigo-600 rounded-3xl p-6 sm:p-8 flex flex-col justify-between shadow-lg backface-hidden rotate-y-180">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">Resposta / Justificativa</span>
+                <span id="cardIntervalHint" class="text-xs text-indigo-500 font-semibold">Repetições: 0</span>
+              </div>
+              
+              <div class="flex-1 flex flex-col items-center justify-center text-center my-3 overflow-y-auto custom-scroll pr-1 gap-3">
+                <div id="cardBackImageContainer" class="hidden max-h-48 w-full flex items-center justify-center">
+                  <img id="cardBackImage" class="max-h-48 max-w-full rounded-xl object-contain border border-slate-200 dark:border-slate-700 shadow-sm" alt="Figura da resposta">
+                </div>
+                <div id="cardBackText" class="text-base sm:text-lg font-medium leading-relaxed max-w-lg text-slate-800 dark:text-slate-100"></div>
+              </div>
+
+              <div class="text-center text-xs text-slate-400 flex items-center justify-center gap-1.5">
+                <i class="fa-regular fa-hand-pointer"></i> Clique ou aperte <kbd class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border text-[10px]">Espaço</kbd> para voltar à pergunta
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Botões SRS -->
+        <div id="srsActions" class="w-full grid grid-cols-2 gap-4 mt-6 opacity-40 pointer-events-none transition-opacity">
+          <button onclick="handleSRS(false); event.stopPropagation();" class="py-3 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-bold text-sm flex flex-col items-center gap-1 transition shadow-sm active:scale-95">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-xmark"></i> Errei <kbd class="text-[10px] bg-rose-200/50 dark:bg-rose-900 px-1 rounded">[1]</kbd></span>
+            <span class="text-[10px] font-normal text-rose-500">Fim da fila da sessão</span>
+          </button>
+          <button onclick="handleSRS(true); event.stopPropagation();" class="py-3 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-bold text-sm flex flex-col items-center gap-1 transition shadow-sm active:scale-95">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-check"></i> Acertei <kbd class="text-[10px] bg-emerald-200/50 dark:bg-emerald-900 px-1 rounded">[2]</kbd></span>
+            <span id="nextIntervalHint" class="text-[10px] font-normal text-emerald-600">+2 dias</span>
+          </button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: Central de Backup & Exportação com Filtros -->
+  <div id="modalBackup" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-file-export"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base">Exportação & Backup</h3>
+            <p class="text-xs text-slate-400">Exporte por matéria/subtópico ou salve o backup completo</p>
+          </div>
+        </div>
+        <button onclick="closeBackupModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="py-4 space-y-4 overflow-y-auto custom-scroll">
+        <!-- 1. Exportação com Seleção -->
+        <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
+              <i class="fa-solid fa-filter mr-1"></i> 1. Exportar por Matéria & Subtópico
+            </span>
+            <span id="exportSelectedCountBadge" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-200/60 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200">
+              0 cards
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Matéria</label>
+              <select id="exportSelectSubject" onchange="onExportSubjectChange()" class="w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-indigo-500 font-medium"></select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Subtópico</label>
+              <select id="exportSelectSubtopic" onchange="updateExportCountPreview()" class="w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-indigo-500 font-medium"></select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-1">
+            <button onclick="downloadFilteredCardsJSON()" class="flex-1 py-2 px-3 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center gap-1.5 shadow-sm transition">
+              <i class="fa-solid fa-code"></i> Exportar Seleção em JSON
+            </button>
+            <button onclick="downloadFilteredCardsCSV()" class="flex-1 py-2 px-3 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center gap-1.5 shadow-sm transition">
+              <i class="fa-solid fa-file-csv"></i> Exportar Seleção em CSV
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. Backup Completo -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <i class="fa-solid fa-database mr-1"></i> 2. Backup Completo do Sistema
+          </span>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Baixa todas as matérias, subtópicos, cards (inclusive imagens salvas) e o histórico SRS acumulado.
+          </p>
+          <div>
+            <button onclick="downloadFullBackupJSON()" class="py-2 px-4 text-xs font-bold rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100 flex items-center gap-2 transition">
+              <i class="fa-solid fa-download"></i> Baixar Backup Completo (.json)
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Restaurar Backup -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+            <i class="fa-solid fa-upload mr-1"></i> 3. Restaurar Backup (.json)
+          </span>
+          <input type="file" id="backupFileInput" accept=".json" class="text-xs text-slate-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-50 file:text-indigo-700 dark:file:bg-indigo-950 dark:file:text-indigo-300 hover:file:bg-indigo-100">
+
+          <div class="flex gap-2 mt-2">
+            <button onclick="restoreBackup('merge')" class="flex-1 py-2 text-xs font-bold rounded-xl border border-indigo-600 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition">
+              Mesclar com acervo atual
+            </button>
+            <button onclick="restoreBackup('replace')" class="flex-1 py-2 text-xs font-bold rounded-xl bg-rose-600 hover:bg-rose-700 text-white transition shadow-sm">
+              Substituir tudo
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+        <button onclick="closeBackupModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edição Rápida de Flashcard (Com Imagens) -->
+  <div id="modalEditCard" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </div>
+          <h3 class="font-bold text-base">Editar Flashcard</h3>
+        </div>
+        <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="py-4 space-y-3 overflow-y-auto custom-scroll">
+        <input type="hidden" id="editCardId">
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-bold uppercase text-slate-400">Matéria</label>
+            <select id="editCardSubject" onchange="updateEditModalSubtopics()" class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-slate-400">Subtópico</label>
+            <select id="editCardSubtopic" class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center">
+            <label id="labelEditFront" class="text-[11px] font-bold uppercase text-slate-400">Texto / Pergunta</label>
+            <div id="editClozeHelpers" class="flex gap-1">
+              <button onclick="insertClozeShortcutEdit(1)" type="button" class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 hover:bg-indigo-200">+ {{c1}}</button>
+              <button onclick="insertClozeShortcutEdit(2)" type="button" class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 hover:bg-indigo-200">+ {{c2}}</button>
+            </div>
+          </div>
+          <textarea id="editCardFront" rows="3" class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500"></textarea>
+          
+          <!-- Imagem da Frente (Edição) -->
+          <div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col gap-1.5">
+            <div class="flex justify-between items-center text-[10px] font-bold uppercase text-slate-400">
+              <span><i class="fa-regular fa-image mr-1"></i> Figura da Frente / Pergunta (Compressão automática)</span>
+              <button type="button" onclick="clearEditImage('front')" class="text-rose-500 hover:underline">Remover</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="file" id="editFrontImageFile" accept="image/*" onchange="processImageFileInput(event, 'editFrontImagePreview', 'editFrontImageData')" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-slate-200 dark:file:bg-slate-700">
+            </div>
+            <input type="hidden" id="editFrontImageData">
+            <div id="editFrontImagePreviewBox" class="hidden mt-1">
+              <img id="editFrontImagePreview" class="max-h-24 rounded-lg border object-contain" alt="Preview Frente">
+            </div>
+          </div>
+        </div>
+
+        <div id="editBackContainer">
+          <label class="text-[11px] font-bold uppercase text-slate-400">Resposta / Justificativa</label>
+          <textarea id="editCardBack" rows="2" class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500"></textarea>
+          
+          <!-- Imagem do Verso (Edição) -->
+          <div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col gap-1.5">
+            <div class="flex justify-between items-center text-[10px] font-bold uppercase text-slate-400">
+              <span><i class="fa-regular fa-image mr-1"></i> Figura do Verso / Resposta (Compressão automática)</span>
+              <button type="button" onclick="clearEditImage('back')" class="text-rose-500 hover:underline">Remover</button>
+            </div>
+            <div class="flex items-center gap-2">
+              <input type="file" id="editBackImageFile" accept="image/*" onchange="processImageFileInput(event, 'editBackImagePreview', 'editBackImageData')" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-slate-200 dark:file:bg-slate-700">
+            </div>
+            <input type="hidden" id="editBackImageData">
+            <div id="editBackImagePreviewBox" class="hidden mt-1">
+              <img id="editBackImagePreview" class="max-h-24 rounded-lg border object-contain" alt="Preview Verso">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-2">
+        <button onclick="closeEditModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-300">Cancelar</button>
+        <button onclick="saveEditedCard()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white">Salvar Alterações</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Prompt Mestre do NotebookLM -->
+  <div id="modalPrompt" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-terminal"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base">Gerador de Prompt NotebookLM</h3>
+            <p class="text-xs text-slate-400">Varredura Sequencial Exaustiva & Formato JSON Nativo</p>
+          </div>
+        </div>
+        <button onclick="closePromptModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="py-4 flex-1 flex flex-col gap-3 overflow-y-auto custom-scroll">
+        <div class="bg-indigo-50/70 dark:bg-indigo-950/40 p-3.5 rounded-2xl border border-indigo-100 dark:border-indigo-900 flex flex-col gap-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+            <i class="fa-solid fa-sliders mr-1"></i> Parâmetros Cadastrados no App:
+          </span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Matéria Cadastrada</label>
+              <select id="promptSelectSubject" onchange="onPromptSubjectChange()" class="w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-indigo-500 font-medium"></select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Subtópico Cadastrado</label>
+              <select id="promptSelectSubtopic" onchange="updatePromptContent()" class="w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-indigo-500 font-medium"></select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Intervalo / Seção Restrita do Texto</label>
+              <input type="text" id="promptInputIntervalo" oninput="updatePromptContent()" value="11.8 OUTROS INSTRUMENTOS DE NAVEGAÇÃO" placeholder="Ex: Seção 11.8 a 11.10 ou Páginas 45-60" class="w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-indigo-500 font-medium">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-slate-500 px-1">
+          <span>Prompt ajustado aos campos do FlashCards Hub:</span>
+          <button id="btnCopyPrompt" onclick="copyMasterPrompt()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold flex items-center gap-1.5 shadow-sm transition">
+            <i class="fa-regular fa-copy"></i> Copiar Prompt
+          </button>
+        </div>
+
+        <textarea id="masterPromptTextarea" readonly rows="13" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs font-mono focus:outline-none text-slate-700 dark:text-slate-300 select-all custom-scroll leading-relaxed"></textarea>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+        <span class="text-[11px] text-slate-400">Copie e cole no NotebookLM. A importação direciona para as pastas certas.</span>
+        <button onclick="closePromptModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Importação com Suporte Nativo a Arquivo CSV do NotebookLM -->
+  <div id="modalImport" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-2xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300 flex items-center justify-center text-sm font-bold">
+            <i class="fa-solid fa-file-import"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base">Importar Flashcards</h3>
+            <p class="text-xs text-slate-400">Arquivo .CSV nativo do NotebookLM, JSON ou colagem de texto</p>
+          </div>
+        </div>
+        <button onclick="closeImportModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-sm">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="py-4 flex-1 flex flex-col gap-4 overflow-y-auto custom-scroll">
+        
+        <!-- Bloco 1: Upload de Arquivo CSV Nativo do NotebookLM -->
+        <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+              <i class="fa-solid fa-file-csv mr-1"></i> Opção 1: Arquivo .CSV Nativo do NotebookLM
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-600 dark:text-slate-400 leading-relaxed">
+            Como o arquivo exportado diretamente do NotebookLM contém apenas as colunas <strong>Frente</strong> e <strong>Verso</strong>, escolha abaixo em qual Matéria e Subtópico os cartões serão salvos:
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Matéria de Destino</label>
+              <select id="importCsvSubject" onchange="onImportCsvSubjectChange()" class="w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-emerald-500 font-medium"></select>
+            </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500 dark:text-slate-400">Subtópico de Destino</label>
+              <select id="importCsvSubtopic" class="w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-emerald-500 font-medium"></select>
+            </div>
+          </div>
+
+          <div class="mt-1">
+            <input type="file" id="importCsvFileInput" accept=".csv" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white hover:file:bg-emerald-700 cursor-pointer">
+          </div>
+        </div>
+
+        <!-- Divisor -->
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+          <span class="flex-shrink mx-3 text-[10px] font-bold uppercase text-slate-400">OU COLE O TEXTO / JSON ABAIXO</span>
+          <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
+        </div>
+
+        <!-- Bloco 2: Colagem de JSON ou CSV em texto -->
+        <div class="flex flex-col gap-2">
+          <div class="flex items-center justify-between text-xs text-slate-500">
+            <span>Opção 2: Colar resposta JSON ou CSV manualmente:</span>
+            <button onclick="closeImportModal(); openPromptModal();" class="text-indigo-600 dark:text-indigo-400 hover:underline font-semibold flex items-center gap-1">
+              <i class="fa-solid fa-circle-question"></i> Ver prompt JSON
+            </button>
+          </div>
+          <textarea id="importTextarea" rows="6" placeholder='Cole aqui o bloco JSON gerado pelo prompt ou linhas em formato Frente,Verso...' class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
+        </div>
+
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-2">
+        <button onclick="closeImportModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancelar</button>
+        <button onclick="executeImport()" class="px-4 py-2 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white shadow-md">Confirmar Importação</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Novo Card Individual (Com Imagens) -->
+  <div id="modalNewCard" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <h3 class="font-bold text-base">Criar Flashcard</h3>
+        <button onclick="closeNewCardModal()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="py-4 space-y-3 overflow-y-auto custom-scroll">
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="text-[11px] font-bold uppercase text-slate-400">Matéria</label>
+            <select id="modalCardSubject" onchange="updateModalSubtopics()" class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold uppercase text-slate-400">Subtópico</label>
+            <select id="modalCardSubtopic" class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-2 text-xs focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+        </div>
+
+        <div>
+          <label class="text-[11px] font-bold uppercase text-slate-400">Tipo de Cartão</label>
+          <div class="flex gap-2 mt-1">
+            <button type="button" onclick="setCardTypeModal('cloze')" id="btnTypeCloze" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-indigo-600 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400">Cloze (Omissão)</button>
+            <button type="button" onclick="setCardTypeModal('basico')" id="btnTypeBasico" class="flex-1 py-1.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500">Básico</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between items-center">
+            <label id="labelFront" class="text-[11px] font-bold uppercase text-slate-400">Texto com Omissão</label>
+            <div id="clozeHelpers" class="flex gap-1">
+              <button onclick="insertClozeShortcut(1)" type="button" class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 hover:bg-indigo-200">+ {{c1}}</button>
+              <button onclick="insertClozeShortcut(2)" type="button" class="px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-100 text-indigo-700 hover:bg-indigo-200">+ {{c2}}</button>
+            </div>
+          </div>
+          <textarea id="modalCardFront" rows="3" placeholder="Ex: No efeito talude, a proa sofre {{c1::repulsão (bank cushion)}} em relação à margem." class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500"></textarea>
+          
+          <!-- Upload de Imagem para Frente -->
+          <div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col gap-1.5">
+            <div class="flex justify-between items-center text-[10px] font-bold uppercase text-slate-400">
+              <span><i class="fa-regular fa-image mr-1"></i> Adicionar Figura na Frente (Compressão automática)</span>
+              <button type="button" onclick="clearNewImage('front')" class="text-rose-500 hover:underline">Remover</button>
+            </div>
+            <input type="file" id="modalCardFrontImageFile" accept="image/*" onchange="processImageFileInput(event, 'newFrontImagePreview', 'modalCardFrontImageData')" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-slate-200 dark:file:bg-slate-700">
+            <input type="hidden" id="modalCardFrontImageData">
+            <div id="newFrontImagePreviewBox" class="hidden mt-1">
+              <img id="newFrontImagePreview" class="max-h-24 rounded-lg border object-contain" alt="Preview Frente">
+            </div>
+          </div>
+        </div>
+
+        <div id="fieldBackContainer" class="hidden">
+          <label class="text-[11px] font-bold uppercase text-slate-400">Resposta / Verso</label>
+          <textarea id="modalCardBack" rows="2" placeholder="Resposta direta ou justificativa..." class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500"></textarea>
+          
+          <!-- Upload de Imagem para Verso -->
+          <div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col gap-1.5">
+            <div class="flex justify-between items-center text-[10px] font-bold uppercase text-slate-400">
+              <span><i class="fa-regular fa-image mr-1"></i> Adicionar Figura no Verso (Compressão automática)</span>
+              <button type="button" onclick="clearNewImage('back')" class="text-rose-500 hover:underline">Remover</button>
+            </div>
+            <input type="file" id="modalCardBackImageFile" accept="image/*" onchange="processImageFileInput(event, 'newBackImagePreview', 'modalCardBackImageData')" class="text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-[10px] file:font-semibold file:bg-slate-200 dark:file:bg-slate-700">
+            <input type="hidden" id="modalCardBackImageData">
+            <div id="newBackImagePreviewBox" class="hidden mt-1">
+              <img id="newBackImagePreview" class="max-h-24 rounded-lg border object-contain" alt="Preview Verso">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-2">
+        <button onclick="closeNewCardModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-300">Cancelar</button>
+        <button onclick="saveNewCard()" class="px-4 py-2 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white">Salvar Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Nova Matéria -->
+  <div id="modalNewSubject" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 class="font-bold text-base mb-3">Nova Matéria</h3>
+      <input type="text" id="newSubjectName" placeholder="Ex: Contabilidade Geral" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500 mb-3">
+      <div class="flex justify-end gap-2">
+        <button onclick="closeNewSubjectModal()" class="px-3 py-1.5 text-xs font-semibold rounded-xl text-slate-500">Cancelar</button>
+        <button onclick="saveNewSubject()" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-indigo-600 text-white">Criar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Novo Subtópico -->
+  <div id="modalNewSubtopic" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-sm w-full p-6 shadow-2xl">
+      <h3 class="font-bold text-base mb-1">Novo Subtópico</h3>
+      <p id="labelParentSubject" class="text-xs text-slate-400 mb-3">Matéria: ...</p>
+      <input type="hidden" id="targetSubjectIdForSubtopic">
+      <input type="text" id="newSubtopicName" placeholder="Ex: Conceitos Básicos" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500 mb-3">
+      <div class="flex justify-end gap-2">
+        <button onclick="closeNewSubtopicModal()" class="px-3 py-1.5 text-xs font-semibold rounded-xl text-slate-500">Cancelar</button>
+        <button onclick="saveNewSubtopic()" class="px-3 py-1.5 text-xs font-bold rounded-xl bg-indigo-600 text-white">Adicionar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // MOTOR DE ARMAZENAMENTO INDEXEDDB
+    // ==========================================
+    const DB_NAME = 'FlashCardsHubDB';
+    const DB_VERSION = 1;
+    const STORE_NAME = 'appStore';
+    const DB_DATA_KEY = 'hub_data';
+    const LEGACY_STORAGE_KEYS = ['flashcards_hub_data_v6', 'flashcards_hub_data_v5', 'flashcards_hub_data_v4', 'flashcards_hub_data_v3', 'flashcards_hub_data_v2', 'flashcards_hub_data_v1'];
+
+    const DB = {
+      dbInstance: null,
+      async getDB() {
+        if (this.dbInstance) return this.dbInstance;
+        return new Promise((resolve, reject) => {
+          const request = indexedDB.open(DB_NAME, DB_VERSION);
+          request.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          request.onsuccess = (e) => {
+            this.dbInstance = e.target.result;
+            resolve(this.dbInstance);
+          };
+          request.onerror = (e) => reject(e.target.error);
+        });
+      },
+      async save(data) {
+        const db = await this.getDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          const store = tx.objectStore(STORE_NAME);
+          const request = store.put(data, DB_DATA_KEY);
+          request.onsuccess = () => resolve();
+          request.onerror = (e) => reject(e.target.error);
+        });
+      },
+      async load() {
+        const db = await this.getDB();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const store = tx.objectStore(STORE_NAME);
+          const request = store.get(DB_DATA_KEY);
+          request.onsuccess = (e) => resolve(e.target.result || null);
+          request.onerror = (e) => reject(e.target.error);
+        });
+      }
+    };
+
+    // ==========================================
+    // COMPRESSÃO AUTOMÁTICA DE IMAGEM VIA CANVAS
+    // ==========================================
+    function compressImage(file, maxWidth = 1000, maxHeight = 1000, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          return resolve('');
+        }
+
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth || height > maxHeight) {
+              if (width / height > maxWidth / maxHeight) {
+                height = Math.round((height * maxWidth) / width);
+                width = maxWidth;
+              } else {
+                width = Math.round((width * maxHeight) / height);
+                height = maxHeight;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const compressedBase64 = canvas.toDataURL('image/jpeg', quality);
+            resolve(compressedBase64);
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processImageFileInput(event, previewId, hiddenInputId) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      try {
+        const compressedBase64 = await compressImage(file, 1000, 1000, 0.72);
+        document.getElementById(hiddenInputId).value = compressedBase64;
+        const preview = document.getElementById(previewId);
+        preview.src = compressedBase64;
+        preview.parentElement.classList.remove('hidden');
+      } catch (err) {
+        console.error('Erro ao comprimir imagem:', err);
+        alert('Não foi possível processar a imagem selecionada.');
+      }
+    }
+
+    // ==========================================
+    // PARSER CSV RFC-4180 (NATIVO NOTEBOOKLM)
+    // ==========================================
+    function parseCSVContent(text) {
+      // Remove UTF-8 BOM se existir
+      const cleanText = text.replace(/^\uFEFF/, '');
+      const rows = [];
+      let currentRow = [];
+      let currentVal = '';
+      let inQuotes = false;
+
+      // Detecta automaticamente se o delimitador dominante é vírgula ou ponto-e-vírgula
+      const firstLine = cleanText.split('\n')[0] || '';
+      const commaCount = (firstLine.match(/,/g) || []).length;
+      const semicolonCount = (firstLine.match(/;/g) || []).length;
+      const delimiter = semicolonCount > commaCount ? ';' : ',';
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const char = cleanText[i];
+        const nextChar = cleanText[i + 1];
+
+        if (inQuotes) {
+          if (char === '"' && nextChar === '"') {
+            currentVal += '"';
+            i++;
+          } else if (char === '"') {
+            inQuotes = false;
+          } else {
+            currentVal += char;
+          }
+        } else {
+          if (char === '"') {
+            inQuotes = true;
+          } else if (char === delimiter) {
+            currentRow.push(currentVal.trim());
+            currentVal = '';
+          } else if (char === '\r' && nextChar === '\n') {
+            currentRow.push(currentVal.trim());
+            if (currentRow.some(cell => cell !== '')) rows.push(currentRow);
+            currentRow = [];
+            currentVal = '';
+            i++;
+          } else if (char === '\n' || char === '\r') {
+            currentRow.push(currentVal.trim());
+            if (currentRow.some(cell => cell !== '')) rows.push(currentRow);
+            currentRow = [];
+            currentVal = '';
+          } else {
+            currentVal += char;
+          }
+        }
+      }
+
+      if (currentVal !== '' || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        if (currentRow.some(cell => cell !== '')) rows.push(currentRow);
+      }
+
+      return rows;
+    }
+
+    // ==========================================
+    // CONFIGURAÇÃO SRS & ESTADO DA APLICAÇÃO
+    // ==========================================
+    const MAX_INTERVAL_DAYS = 45;
+
+    let appData = {
+      subjects: [
+        {
+          id: 'sub-1',
+          name: 'Navegação Costeira',
+          subtopics: [
+            { id: 'top-1', name: 'Instrumentos Náuticos' },
+            { id: 'top-2', name: 'RIPEAM & Balizamento' }
+          ]
+        },
+        {
+          id: 'sub-2',
+          name: 'Manobra do Navio',
+          subtopics: [
+            { id: 'top-3', name: 'Efeitos Hidrodinâmicos e Talude' }
+          ]
+        }
+      ],
+      cards: [
+        {
+          id: 'card-1',
+          subjectId: 'sub-2',
+          subtopicId: 'top-3',
+          type: 'cloze',
+          front: 'No efeito talude, a proa sofre {{c1::repulsão (bank cushion)}} em relação à margem mais próxima.',
+          back: 'Efeito decorrente da zona de sobrepressão hidrodinâmica gerada entre a margem e a bochecha do navio.',
+          frontImage: '',
+          backImage: '',
+          clozeStates: {
+            c1: { reps: 4, interval: 22, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 5, incorrect: 1 } }
+          }
+        },
+        {
+          id: 'card-2',
+          subjectId: 'sub-1',
+          subtopicId: 'top-1',
+          type: 'basico',
+          front: 'Qual a cor da luz de navegação no bordo de boreste?',
+          back: 'Luz verde contínua com setor de visibilidade de 112,5 graus.',
+          frontImage: '',
+          backImage: '',
+          srs: { reps: 6, interval: 45, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 7, incorrect: 0 } }
+        }
+      ]
+    };
+
+    let currentFilter = { subjectId: 'all', subtopicId: 'all' };
+    let sessionQueue = [];
+    let currentSessionIndex = 0;
+    let isFlipped = false;
+    let modalActiveType = 'cloze';
+
+    let accuracyChart = null;
+    let maturityChart = null;
+
+    async function init() {
+      try {
+        let loaded = await DB.load();
+
+        if (!loaded) {
+          for (const key of LEGACY_STORAGE_KEYS) {
+            const legacyData = localStorage.getItem(key);
+            if (legacyData) {
+              try {
+                loaded = JSON.parse(legacyData);
+                await DB.save(loaded);
+                localStorage.removeItem(key);
+                break;
+              } catch (e) {
+                console.warn('Erro ao migrar dados legados:', e);
+              }
+            }
+          }
+        }
+
+        if (loaded && loaded.subjects && loaded.cards) {
+          appData = loaded;
+        } else {
+          await DB.save(appData);
+        }
+      } catch (e) {
+        console.error('Falha ao inicializar IndexedDB:', e);
+      }
+
+      renderSubjectsList();
+      renderCardList();
+      updateDueCounters();
+      setupKeyListeners();
+    }
+
+    async function saveState() {
+      try {
+        await DB.save(appData);
+      } catch (err) {
+        console.error('Erro ao salvar no IndexedDB:', err);
+      }
+      updateDueCounters();
+    }
+
+    // --- CONTROLE DE TELAS ---
+    function switchView(viewName) {
+      const viewRepo = document.getElementById('viewRepo');
+      const viewStats = document.getElementById('viewStats');
+      const viewStudy = document.getElementById('viewStudy');
+      const navRepo = document.getElementById('navBtnRepo');
+      const navStats = document.getElementById('navBtnStats');
+      const sidebar = document.getElementById('mainSidebar');
+
+      if (viewName === 'repo') {
+        viewRepo.classList.remove('hidden');
+        viewStats.classList.add('hidden');
+        viewStudy.classList.add('hidden');
+        sidebar.classList.remove('hidden');
+
+        navRepo.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition';
+        navStats.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+        renderCardList();
+      } else if (viewName === 'stats') {
+        viewRepo.classList.add('hidden');
+        viewStats.classList.remove('hidden');
+        viewStudy.classList.add('hidden');
+        sidebar.classList.remove('hidden');
+
+        navStats.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition';
+        navRepo.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+        renderAnalytics();
+      }
+    }
+
+    function clearNewImage(side) {
+      if (side === 'front') {
+        document.getElementById('modalCardFrontImageFile').value = '';
+        document.getElementById('modalCardFrontImageData').value = '';
+        document.getElementById('newFrontImagePreviewBox').classList.add('hidden');
+        document.getElementById('newFrontImagePreview').src = '';
+      } else {
+        document.getElementById('modalCardBackImageFile').value = '';
+        document.getElementById('modalCardBackImageData').value = '';
+        document.getElementById('newBackImagePreviewBox').classList.add('hidden');
+        document.getElementById('newBackImagePreview').src = '';
+      }
+    }
+
+    function clearEditImage(side) {
+      if (side === 'front') {
+        document.getElementById('editFrontImageFile').value = '';
+        document.getElementById('editFrontImageData').value = '';
+        document.getElementById('editFrontImagePreviewBox').classList.add('hidden');
+        document.getElementById('editFrontImagePreview').src = '';
+      } else {
+        document.getElementById('editBackImageFile').value = '';
+        document.getElementById('editBackImageData').value = '';
+        document.getElementById('editBackImagePreviewBox').classList.add('hidden');
+        document.getElementById('editBackImagePreview').src = '';
+      }
+    }
+
+    // --- NAVEGAÇÃO & EXCLUSÃO ---
+    function renderSubjectsList() {
+      const container = document.getElementById('subjectsList');
+      container.innerHTML = '';
+
+      appData.subjects.forEach(subject => {
+        const totalCardsSub = appData.cards.filter(c => c.subjectId === subject.id).length;
+        const isSubjectActive = currentFilter.subjectId === subject.id && currentFilter.subtopicId === 'all';
+        const div = document.createElement('div');
+        div.className = 'group/sub border border-slate-100 dark:border-slate-800 rounded-xl p-2 bg-slate-50/50 dark:bg-slate-900/50 hover:border-slate-200 dark:hover:border-slate-700 transition';
+
+        let subtopicsHtml = subject.subtopics.map(t => {
+          const count = appData.cards.filter(c => c.subtopicId === t.id).length;
+          const isSelected = currentFilter.subtopicId === t.id;
+          return `
+            <div class="group/top flex items-center justify-between rounded-lg py-0.5 px-1.5 transition ${isSelected ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
+              <button onclick="selectFilter('${subject.id}', '${t.id}')" class="flex-1 text-left py-0.5 text-xs truncate">
+                • ${escapeHtml(t.name)}
+              </button>
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] text-slate-400">${count}</span>
+                <button onclick="deleteSubtopic('${subject.id}', '${t.id}'); event.stopPropagation();" title="Excluir subtópico" class="opacity-0 group-hover/top:opacity-100 text-slate-300 hover:text-rose-500 p-0.5 transition">
+                  <i class="fa-solid fa-xmark text-[11px]"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        div.innerHTML = `
+          <div class="flex items-center justify-between py-1 px-1">
+            <div class="flex-1 cursor-pointer truncate" onclick="selectFilter('${subject.id}', 'all')">
+              <span class="font-bold text-xs truncate ${isSubjectActive ? 'text-indigo-600 dark:text-indigo-400' : 'text-slate-800 dark:text-slate-200'}">${escapeHtml(subject.name)}</span>
+            </div>
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] font-bold bg-slate-200/60 dark:bg-slate-800 px-1.5 py-0.5 rounded-full text-slate-600 dark:text-slate-400">${totalCardsSub}</span>
+              <button onclick="openNewSubtopicModal('${subject.id}', '${escapeHtml(subject.name)}')" title="Adicionar Subtópico" class="text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 p-1 text-xs transition">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+              <button onclick="deleteSubject('${subject.id}'); event.stopPropagation();" title="Excluir Matéria e todos os seus cards" class="opacity-0 group-hover/sub:opacity-100 text-slate-400 hover:text-rose-600 p-1 text-xs transition">
+                <i class="fa-regular fa-trash-can"></i>
+              </button>
+            </div>
+          </div>
+          <div class="mt-1 space-y-0.5 pl-1 border-l-2 border-slate-200 dark:border-slate-800">
+            ${subtopicsHtml}
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('badge-total-cards').innerText = appData.cards.length;
+    }
+
+    function deleteSubject(subjectId) {
+      const subject = appData.subjects.find(s => s.id === subjectId);
+      if (!subject) return;
+
+      const cardsCount = appData.cards.filter(c => c.subjectId === subjectId).length;
+      if (confirm(`Tem certeza que deseja excluir a matéria "${subject.name}"?\nIsso apagará permanentemente todos os seus subtópicos e os ${cardsCount} flashcards associados.`)) {
+        appData.subjects = appData.subjects.filter(s => s.id !== subjectId);
+        appData.cards = appData.cards.filter(c => c.subjectId !== subjectId);
+
+        if (currentFilter.subjectId === subjectId) {
+          currentFilter = { subjectId: 'all', subtopicId: 'all' };
+        }
+
+        saveState();
+        renderSubjectsList();
+        renderCardList();
+        if (!document.getElementById('viewStats').classList.contains('hidden')) renderAnalytics();
+      }
+    }
+
+    function deleteSubtopic(subjectId, subtopicId) {
+      const subject = appData.subjects.find(s => s.id === subjectId);
+      if (!subject) return;
+      const subtopic = subject.subtopics.find(t => t.id === subtopicId);
+      if (!subtopic) return;
+
+      const cardsCount = appData.cards.filter(c => c.subtopicId === subtopicId).length;
+      if (confirm(`Deseja excluir o subtópico "${subtopic.name}"?\n${cardsCount} flashcard(s) vinculados a este subtópico também serão apagados.`)) {
+        subject.subtopics = subject.subtopics.filter(t => t.id !== subtopicId);
+        appData.cards = appData.cards.filter(c => c.subtopicId !== subtopicId);
+
+        if (currentFilter.subtopicId === subtopicId) {
+          currentFilter.subtopicId = 'all';
+        }
+
+        saveState();
+        renderSubjectsList();
+        renderCardList();
+        if (!document.getElementById('viewStats').classList.contains('hidden')) renderAnalytics();
+      }
+    }
+
+    function selectFilter(subjectId, subtopicId) {
+      currentFilter = { subjectId, subtopicId };
+      const btnAll = document.getElementById('filter-all');
+      if (subjectId === 'all') {
+        btnAll.className = 'w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center justify-between transition bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300';
+      } else {
+        btnAll.className = 'w-full text-left px-3 py-2 rounded-xl text-sm font-medium flex items-center justify-between transition hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400';
+      }
+      renderSubjectsList();
+      renderCardList();
+    }
+
+    // --- REPOSITÓRIO DE CARDS ---
+    function renderCardList() {
+      const grid = document.getElementById('cardsGrid');
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      grid.innerHTML = '';
+
+      let filtered = appData.cards.filter(c => {
+        const matchesSubject = currentFilter.subjectId === 'all' || c.subjectId === currentFilter.subjectId;
+        const matchesSubtopic = currentFilter.subtopicId === 'all' || c.subtopicId === currentFilter.subtopicId;
+        const matchesSearch = c.front.toLowerCase().includes(search) || (c.back && c.back.toLowerCase().includes(search));
+        return matchesSubject && matchesSubtopic && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center text-slate-400 text-xs">
+            <i class="fa-solid fa-folder-open text-3xl mb-2 block opacity-40"></i>
+            Nenhum flashcard encontrado com os filtros selecionados.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(card => {
+        const subject = appData.subjects.find(s => s.id === card.subjectId);
+        const subtopic = subject ? subject.subtopics.find(t => t.id === card.subtopicId) : null;
+        const isCloze = card.type === 'cloze';
+
+        const cardEl = document.createElement('div');
+        cardEl.className = 'bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col justify-between hover:border-indigo-300 dark:hover:border-indigo-700 transition';
+
+        cardEl.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between text-[10px] mb-2">
+              <span class="font-bold px-2 py-0.5 rounded-full ${isCloze ? 'bg-purple-100 text-purple-700 dark:bg-purple-950 dark:text-purple-300' : 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'}">
+                ${isCloze ? 'CLOZE' : 'BÁSICO'}
+              </span>
+              <span class="text-slate-400 truncate max-w-[150px]">${subject?.name || ''} > ${subtopic?.name || ''}</span>
+            </div>
+
+            ${card.frontImage ? `
+              <div class="mb-2 max-h-36 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 flex justify-center bg-slate-50 dark:bg-slate-950">
+                <img src="${card.frontImage}" class="max-h-36 object-contain" alt="Figura">
+              </div>` : ''}
+
+            <div class="text-xs font-medium text-slate-800 dark:text-slate-100 leading-relaxed mb-2">
+              ${escapeHtml(card.front)}
+            </div>
+
+            ${card.backImage ? `
+              <div class="my-2 max-h-32 overflow-hidden rounded-lg border border-slate-200 dark:border-slate-700 flex justify-center bg-slate-50 dark:bg-slate-950">
+                <img src="${card.backImage}" class="max-h-32 object-contain" alt="Figura Resposta">
+              </div>` : ''}
+
+            ${card.back ? `<div class="text-xs text-slate-500 border-t border-slate-100 dark:border-slate-800 pt-2 italic">${escapeHtml(card.back)}</div>` : ''}
+          </div>
+          <div class="flex justify-between items-center mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-400">
+            <span class="flex items-center gap-1.5">
+              ${getCardStatusTag(card)}
+              ${card.frontImage || card.backImage ? '<i class="fa-regular fa-image text-indigo-500" title="Possui figura comprimida"></i>' : ''}
+            </span>
+            <div class="flex items-center gap-1">
+              <button onclick="openEditModalForCard('${card.id}')" title="Editar card" class="text-slate-400 hover:text-indigo-600 p-1"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteCard('${card.id}')" title="Excluir card" class="text-rose-500 hover:text-rose-700 p-1"><i class="fa-regular fa-trash-can"></i></button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(cardEl);
+      });
+    }
+
+    function getCardStatusTag(card) {
+      if (card.type === 'cloze') {
+        const keys = Object.keys(card.clozeStates || {});
+        return `${keys.length} omissão(ões)`;
+      }
+      const s = card.srs || { interval: 0, reps: 0 };
+      if (s.reps === 0) return `<span class="text-amber-500 font-bold">Novo</span>`;
+      return s.interval >= MAX_INTERVAL_DAYS ? `<span class="text-purple-500 font-bold">Em 45d (máx)</span>` : `Em ${s.interval}d (${s.reps} rev)`;
+    }
+
+    function deleteCard(id) {
+      if (confirm('Tem certeza que deseja remover este cartão?')) {
+        appData.cards = appData.cards.filter(c => c.id !== id);
+        saveState();
+        renderSubjectsList();
+        renderCardList();
+      }
+    }
+
+    // --- DESDOBRAMENTO CLOZE & SRS ENGINE ---
+    function buildStudyViews(card) {
+      const views = [];
+      if (card.type === 'basico') {
+        views.push({
+          cardId: card.id,
+          type: 'basico',
+          subtopicId: card.subtopicId,
+          subjectId: card.subjectId,
+          frontText: card.front,
+          backText: card.back || '',
+          frontImage: card.frontImage || '',
+          backImage: card.backImage || '',
+          srsKey: 'srs',
+          srsState: card.srs || { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } }
+        });
+        return views;
+      }
+
+      const clozeRegex = /\{\{(c\d+)::(.*?)\}\}/g;
+      const markers = new Set();
+      let match;
+      while ((match = clozeRegex.exec(card.front)) !== null) {
+        markers.add(match[1]);
+      }
+
+      if (markers.size === 0) {
+        views.push({
+          cardId: card.id,
+          type: 'cloze',
+          subtopicId: card.subtopicId,
+          subjectId: card.subjectId,
+          frontText: card.front.replace(/\{\{(.*?)\}\}/g, '<span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200 px-2 py-0.5 rounded font-bold">[ ... ]</span>'),
+          backText: card.front.replace(/\{\{(.*?)\}\}/g, '<span class="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 px-2 py-0.5 rounded font-bold">$1</span>') + (card.back ? `<div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 font-normal italic">${card.back}</div>` : ''),
+          frontImage: card.frontImage || '',
+          backImage: card.backImage || '',
+          srsKey: 'c1',
+          srsState: (card.clozeStates && card.clozeStates.c1) || { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } }
+        });
+        return views;
+      }
+
+      markers.forEach(tag => {
+        const frontText = card.front.replace(/\{\{(c\d+)::(.*?)\}\}/g, (m, cTag, text) => {
+          if (cTag === tag) {
+            return '<span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200 px-2.5 py-0.5 rounded-lg font-bold border border-indigo-300 dark:border-indigo-700">[ ... ]</span>';
+          }
+          return text;
+        });
+
+        const revealedPhrase = card.front.replace(/\{\{(c\d+)::(.*?)\}\}/g, (m, cTag, text) => {
+          if (cTag === tag) {
+            return `<span class="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 px-2.5 py-0.5 rounded-lg font-bold border border-emerald-300 dark:border-emerald-700">${text}</span>`;
+          }
+          return text;
+        });
+
+        const backText = revealedPhrase + (card.back ? `<div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 font-normal italic">${escapeHtml(card.back)}</div>` : '');
+
+        const srsState = (card.clozeStates && card.clozeStates[tag]) || { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } };
+
+        views.push({
+          cardId: card.id,
+          type: 'cloze',
+          clozeTag: tag,
+          subtopicId: card.subtopicId,
+          subjectId: card.subjectId,
+          frontText,
+          backText,
+          frontImage: card.frontImage || '',
+          backImage: card.backImage || '',
+          srsKey: tag,
+          srsState
+        });
+      });
+
+      return views;
+    }
+
+    function updateDueCounters() {
+      let dueCount = 0;
+      const now = new Date();
+
+      appData.cards.forEach(c => {
+        const views = buildStudyViews(c);
+        views.forEach(v => {
+          if (!v.srsState.dueDate || new Date(v.srsState.dueDate) <= now) {
+            dueCount++;
+          }
+        });
+      });
+
+      document.getElementById('dueTodayCounter').innerText = `${dueCount} pendentes`;
+    }
+
+    function startSession(mode) {
+      const allViews = [];
+      appData.cards.forEach(c => {
+        const matchesSub = currentFilter.subjectId === 'all' || c.subjectId === currentFilter.subjectId;
+        const matchesTop = currentFilter.subtopicId === 'all' || c.subtopicId === currentFilter.subtopicId;
+        if (matchesSub && matchesTop) {
+          allViews.push(...buildStudyViews(c));
+        }
+      });
+
+      if (allViews.length === 0) {
+        alert('Não há flashcards nesta seleção.');
+        return;
+      }
+
+      if (mode === 'due') {
+        const now = new Date();
+        sessionQueue = allViews.filter(v => !v.srsState.dueDate || new Date(v.srsState.dueDate) <= now);
+        if (sessionQueue.length === 0) {
+          alert('Parabéns! Todos os cards selecionados estão em dia.');
+          return;
+        }
+      } else {
+        sessionQueue = shuffleArray([...allViews]);
+      }
+
+      currentSessionIndex = 0;
+      document.getElementById('viewRepo').classList.add('hidden');
+      document.getElementById('viewStats').classList.add('hidden');
+      document.getElementById('mainSidebar').classList.add('hidden');
+      document.getElementById('viewStudy').classList.remove('hidden');
+      loadCardInSession();
+    }
+
+    function loadCardInSession() {
+      if (currentSessionIndex >= sessionQueue.length) {
+        alert('Sessão finalizada com sucesso!');
+        exitStudySession();
+        return;
+      }
+
+      isFlipped = false;
+      const cardInner = document.getElementById('cardInner');
+      cardInner.classList.remove('rotate-y-180');
+      document.getElementById('srsActions').classList.add('opacity-40', 'pointer-events-none');
+
+      const item = sessionQueue[currentSessionIndex];
+      const subject = appData.subjects.find(s => s.id === item.subjectId);
+      const subtopic = subject ? subject.subtopics.find(t => t.id === item.subtopicId) : null;
+
+      document.getElementById('cardBreadcrumb').innerText = `${subject?.name || ''} > ${subtopic?.name || ''}`;
+      document.getElementById('cardBadgeType').innerText = item.type === 'cloze' ? `CLOZE [${item.clozeTag}]` : 'BÁSICO';
+
+      document.getElementById('cardFrontText').innerHTML = item.frontText;
+      const frontImgCont = document.getElementById('cardFrontImageContainer');
+      const frontImg = document.getElementById('cardFrontImage');
+      if (item.frontImage) {
+        frontImg.src = item.frontImage;
+        frontImgCont.classList.remove('hidden');
+      } else {
+        frontImgCont.classList.add('hidden');
+        frontImg.src = '';
+      }
+
+      document.getElementById('cardBackText').innerHTML = item.backText;
+      const backImgCont = document.getElementById('cardBackImageContainer');
+      const backImg = document.getElementById('cardBackImage');
+      if (item.backImage) {
+        backImg.src = item.backImage;
+        backImgCont.classList.remove('hidden');
+      } else {
+        backImgCont.classList.add('hidden');
+        backImg.src = '';
+      }
+
+      document.getElementById('cardIntervalHint').innerText = `Repetições anteriores: ${item.srsState.reps}`;
+
+      let nextDays = 2;
+      if (item.srsState.reps > 0) {
+        nextDays = Math.min(Math.round(item.srsState.interval * (item.srsState.easeFactor || 2.5)), MAX_INTERVAL_DAYS);
+      }
+      document.getElementById('nextIntervalHint').innerText = nextDays >= MAX_INTERVAL_DAYS ? `+${MAX_INTERVAL_DAYS} dias (máx)` : `+${nextDays} dias`;
+
+      document.getElementById('sessionProgressLabel').innerText = `Card ${currentSessionIndex + 1} de ${sessionQueue.length}`;
+      const pct = Math.round(((currentSessionIndex) / sessionQueue.length) * 100);
+      document.getElementById('sessionProgressBar').style.width = `${pct}%`;
+    }
+
+    function toggleStudyCardFlip() {
+      isFlipped = !isFlipped;
+      const cardInner = document.getElementById('cardInner');
+      const actions = document.getElementById('srsActions');
+
+      if (isFlipped) {
+        cardInner.classList.add('rotate-y-180');
+        actions.classList.remove('opacity-40', 'pointer-events-none');
+      } else {
+        cardInner.classList.remove('rotate-y-180');
+      }
+    }
+
+    function handleSRS(success) {
+      if (!isFlipped) return;
+      const currentItem = sessionQueue[currentSessionIndex];
+      const cardRef = appData.cards.find(c => c.id === currentItem.cardId);
+
+      if (cardRef) {
+        let state;
+        if (currentItem.type === 'basico') {
+          if (!cardRef.srs) cardRef.srs = { reps: 0, interval: 0, easeFactor: 2.5, dueDate: null, stats: { correct: 0, incorrect: 0 } };
+          state = cardRef.srs;
+        } else {
+          if (!cardRef.clozeStates) cardRef.clozeStates = {};
+          if (!cardRef.clozeStates[currentItem.srsKey]) {
+            cardRef.clozeStates[currentItem.srsKey] = { reps: 0, interval: 0, easeFactor: 2.5, dueDate: null, stats: { correct: 0, incorrect: 0 } };
+          }
+          state = cardRef.clozeStates[currentItem.srsKey];
+        }
+
+        if (!state.stats) state.stats = { correct: 0, incorrect: 0 };
+
+        if (success) {
+          state.stats.correct += 1;
+          if (state.reps === 0) {
+            state.interval = 2;
+          } else {
+            const multiplied = Math.round(state.interval * (state.easeFactor || 2.5));
+            state.interval = Math.min(multiplied, MAX_INTERVAL_DAYS);
+          }
+          state.reps += 1;
+          const nextDate = new Date();
+          nextDate.setDate(nextDate.getDate() + state.interval);
+          state.dueDate = nextDate.toISOString();
+        } else {
+          state.stats.incorrect += 1;
+          state.reps = 0;
+          state.interval = 0;
+          state.dueDate = new Date().toISOString();
+          sessionQueue.push(currentItem);
+        }
+        saveState();
+      }
+
+      currentSessionIndex++;
+      loadCardInSession();
+    }
+
+    function exitStudySession() {
+      document.getElementById('viewStudy').classList.add('hidden');
+      switchView('repo');
+      updateDueCounters();
+    }
+
+    // --- EDIÇÃO DE FLASHCARD ---
+    function openEditCurrentSessionCard() {
+      if (!sessionQueue[currentSessionIndex]) return;
+      const currentItem = sessionQueue[currentSessionIndex];
+      openEditModalForCard(currentItem.cardId);
+    }
+
+    function openEditModalForCard(cardId) {
+      const card = appData.cards.find(c => c.id === cardId);
+      if (!card) return;
+
+      document.getElementById('editCardId').value = card.id;
+
+      const selSub = document.getElementById('editCardSubject');
+      selSub.innerHTML = appData.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+      selSub.value = card.subjectId;
+
+      updateEditModalSubtopics();
+      document.getElementById('editCardSubtopic').value = card.subtopicId;
+
+      document.getElementById('editCardFront').value = card.front;
+      document.getElementById('editCardBack').value = card.back || '';
+
+      document.getElementById('editFrontImageData').value = card.frontImage || '';
+      if (card.frontImage) {
+        document.getElementById('editFrontImagePreview').src = card.frontImage;
+        document.getElementById('editFrontImagePreviewBox').classList.remove('hidden');
+      } else {
+        document.getElementById('editFrontImagePreviewBox').classList.add('hidden');
+      }
+
+      document.getElementById('editBackImageData').value = card.backImage || '';
+      if (card.backImage) {
+        document.getElementById('editBackImagePreview').src = card.backImage;
+        document.getElementById('editBackImagePreviewBox').classList.remove('hidden');
+      } else {
+        document.getElementById('editBackImagePreviewBox').classList.add('hidden');
+      }
+
+      const isCloze = card.type === 'cloze';
+      const clozeHelp = document.getElementById('editClozeHelpers');
+      const labelFront = document.getElementById('labelEditFront');
+
+      if (isCloze) {
+        clozeHelp.classList.remove('hidden');
+        labelFront.innerText = 'Texto com Omissão ({{c1::...}})';
+      } else {
+        clozeHelp.classList.add('hidden');
+        labelFront.innerText = 'Pergunta (Frente)';
+      }
+
+      document.getElementById('modalEditCard').classList.remove('hidden');
+    }
+
+    function updateEditModalSubtopics() {
+      const selSub = document.getElementById('editCardSubject');
+      const selTop = document.getElementById('editCardSubtopic');
+      const subject = appData.subjects.find(s => s.id === selSub.value);
+      if (subject && subject.subtopics.length > 0) {
+        selTop.innerHTML = subject.subtopics.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+      } else {
+        selTop.innerHTML = '<option value="">Sem subtópicos</option>';
+      }
+    }
+
+    function insertClozeShortcutEdit(num) {
+      const textarea = document.getElementById('editCardFront');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const sel = textarea.value.substring(start, end) || 'termo';
+      const replacement = `{{c${num}::${sel}}}`;
+      textarea.value = textarea.value.substring(0, start) + replacement + textarea.value.substring(end);
+      textarea.focus();
+    }
+
+    function closeEditModal() {
+      document.getElementById('modalEditCard').classList.add('hidden');
+    }
+
+    function saveEditedCard() {
+      const cardId = document.getElementById('editCardId').value;
+      const card = appData.cards.find(c => c.id === cardId);
+      if (!card) return;
+
+      const newFront = document.getElementById('editCardFront').value.trim();
+      const newBack = document.getElementById('editCardBack').value.trim();
+      const newSubId = document.getElementById('editCardSubject').value;
+      const newTopId = document.getElementById('editCardSubtopic').value;
+      const newFrontImg = document.getElementById('editFrontImageData').value;
+      const newBackImg = document.getElementById('editBackImageData').value;
+
+      if (!newFront) {
+        alert('O texto do cartão não pode ficar vazio.');
+        return;
+      }
+
+      card.front = newFront;
+      card.back = newBack;
+      card.subjectId = newSubId;
+      card.subtopicId = newTopId;
+      card.frontImage = newFrontImg;
+      card.backImage = newBackImg;
+
+      const isStudying = !document.getElementById('viewStudy').classList.contains('hidden');
+      if (isStudying && sessionQueue[currentSessionIndex] && sessionQueue[currentSessionIndex].cardId === cardId) {
+        const updatedViews = buildStudyViews(card);
+        const currentItem = sessionQueue[currentSessionIndex];
+        const matchingView = updatedViews.find(v => v.srsKey === currentItem.srsKey) || updatedViews[0];
+        if (matchingView) {
+          sessionQueue[currentSessionIndex] = matchingView;
+          loadCardInSession();
+        }
+      }
+
+      saveState();
+      closeEditModal();
+      renderSubjectsList();
+      renderCardList();
+    }
+
+    // --- CENTRAL DE BACKUP & EXPORTAÇÃO ---
+    function openBackupModal() {
+      populateExportSelects();
+      document.getElementById('modalBackup').classList.remove('hidden');
+    }
+
+    function openBackupModalWithCurrentFilter() {
+      openBackupModal();
+      if (currentFilter.subjectId !== 'all') {
+        const selSub = document.getElementById('exportSelectSubject');
+        selSub.value = currentFilter.subjectId;
+        onExportSubjectChange();
+        if (currentFilter.subtopicId !== 'all') {
+          document.getElementById('exportSelectSubtopic').value = currentFilter.subtopicId;
+          updateExportCountPreview();
+        }
+      }
+    }
+
+    function closeBackupModal() {
+      document.getElementById('modalBackup').classList.add('hidden');
+      document.getElementById('backupFileInput').value = '';
+    }
+
+    function populateExportSelects() {
+      const selSub = document.getElementById('exportSelectSubject');
+      let html = '<option value="all">★ Todas as Matérias</option>';
+      appData.subjects.forEach(s => {
+        html += `<option value="${s.id}">${escapeHtml(s.name)}</option>`;
+      });
+      selSub.innerHTML = html;
+      onExportSubjectChange();
+    }
+
+    function onExportSubjectChange() {
+      const selSub = document.getElementById('exportSelectSubject');
+      const selTop = document.getElementById('exportSelectSubtopic');
+      const subjectId = selSub.value;
+
+      if (subjectId === 'all') {
+        selTop.innerHTML = '<option value="all">★ Todos os Subtópicos</option>';
+      } else {
+        const subject = appData.subjects.find(s => s.id === subjectId);
+        let html = '<option value="all">★ Todos os Subtópicos desta matéria</option>';
+        if (subject && subject.subtopics) {
+          subject.subtopics.forEach(t => {
+            html += `<option value="${t.id}">${escapeHtml(t.name)}</option>`;
+          });
+        }
+        selTop.innerHTML = html;
+      }
+      updateExportCountPreview();
+    }
+
+    function getSelectedExportCards() {
+      const targetSub = document.getElementById('exportSelectSubject').value;
+      const targetTop = document.getElementById('exportSelectSubtopic').value;
+
+      return appData.cards.filter(card => {
+        const matchSub = targetSub === 'all' || card.subjectId === targetSub;
+        const matchTop = targetTop === 'all' || card.subtopicId === targetTop;
+        return matchSub && matchTop;
+      });
+    }
+
+    function updateExportCountPreview() {
+      const cards = getSelectedExportCards();
+      document.getElementById('exportSelectedCountBadge').innerText = `${cards.length} card(s) selecionado(s)`;
+    }
+
+    function downloadFilteredCardsJSON() {
+      const selectedCards = getSelectedExportCards();
+      if (selectedCards.length === 0) {
+        alert('Nenhum flashcard encontrado com os filtros selecionados.');
+        return;
+      }
+
+      const selSub = document.getElementById('exportSelectSubject');
+      const selTop = document.getElementById('exportSelectSubtopic');
+      const subject = appData.subjects.find(s => s.id === selSub.value);
+      const subtopic = subject ? subject.subtopics.find(t => t.id === selTop.value) : null;
+
+      const exportPayload = {
+        app: "FlashCards Hub",
+        exportType: "custom_selection",
+        exportedAt: new Date().toISOString(),
+        filtroMateria: subject ? subject.name : "Todas",
+        filtroSubtopico: subtopic ? subtopic.name : "Todos",
+        totalCards: selectedCards.length,
+        cards: selectedCards.map(c => {
+          const s = appData.subjects.find(x => x.id === c.subjectId);
+          const t = s ? s.subtopics.find(y => y.id === c.subtopicId) : null;
+          return {
+            id: c.id,
+            materia: s ? s.name : "Geral",
+            subtopico: t ? t.name : "Geral",
+            tipo: c.type,
+            frente: c.front,
+            verso: c.back || "",
+            frontImage: c.frontImage || "",
+            backImage: c.backImage || "",
+            srs: c.srs || null,
+            clozeStates: c.clozeStates || null
+          };
+        })
+      };
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(exportPayload, null, 2));
+      const downloadAnchor = document.createElement('a');
+      const cleanSubName = (subject ? subject.name : "Todos").replace(/[^a-zA-Z0-9_-]/g, "_");
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `FlashCards_${cleanSubName}_${new Date().toISOString().split('T')[0]}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function downloadFilteredCardsCSV() {
+      const selectedCards = getSelectedExportCards();
+      if (selectedCards.length === 0) {
+        alert('Nenhum flashcard encontrado com os filtros selecionados.');
+        return;
+      }
+
+      const selSub = document.getElementById('exportSelectSubject');
+      const subject = appData.subjects.find(s => s.id === selSub.value);
+
+      let csvContent = "\uFEFFTIPO;MATERIA;SUBTOPICO;FRENTE;VERSO;TEM_IMAGEM\n";
+      selectedCards.forEach(card => {
+        const s = appData.subjects.find(x => x.id === card.subjectId);
+        const t = s ? s.subtopics.find(y => y.id === card.subtopicId) : null;
+
+        const mat = (s ? s.name : 'Geral').replace(/;/g, ',').replace(/\n/g, ' ');
+        const top = (t ? t.name : 'Geral').replace(/;/g, ',').replace(/\n/g, ' ');
+        const frente = (card.front || '').replace(/;/g, ',').replace(/\n/g, ' ');
+        const verso = (card.back || '').replace(/;/g, ',').replace(/\n/g, ' ');
+        const hasImg = (card.frontImage || card.backImage) ? 'SIM' : 'NAO';
+
+        csvContent += `${card.type};${mat};${top};${frente};${verso};${hasImg}\n`;
+      });
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const cleanSubName = (subject ? subject.name : "Todos").replace(/[^a-zA-Z0-9_-]/g, "_");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `FlashCards_${cleanSubName}_${new Date().toISOString().split('T')[0]}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadFullBackupJSON() {
+      const backupPayload = {
+        app: "FlashCards Hub",
+        version: "3.0",
+        storageEngine: "IndexedDB",
+        exportedAt: new Date().toISOString(),
+        subjects: appData.subjects,
+        cards: appData.cards
+      };
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupPayload, null, 2));
+      const downloadAnchor = document.createElement('a');
+      const dateStr = new Date().toISOString().split('T')[0];
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `FlashCardsHub_Backup_${dateStr}.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+    }
+
+    function restoreBackup(mode) {
+      const fileInput = document.getElementById('backupFileInput');
+      if (!fileInput.files || fileInput.files.length === 0) {
+        alert('Selecione um arquivo de backup .json antes de prosseguir.');
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const reader = new FileReader();
+
+      reader.onload = async function(e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+
+          if (!imported.cards && !imported.subjects) {
+            alert('Arquivo de backup inválido ou incompatível.');
+            return;
+          }
+
+          if (mode === 'replace') {
+            if (!confirm('ATENÇÃO: A opção "Substituir tudo" apagará todas as matérias e cartões atuais. Deseja continuar?')) {
+              return;
+            }
+            appData.subjects = imported.subjects || [];
+            appData.cards = imported.cards || [];
+          } else {
+            if (imported.subjects) {
+              imported.subjects.forEach(newSub => {
+                let existingSub = appData.subjects.find(s => s.name.toLowerCase() === newSub.name.toLowerCase());
+                if (!existingSub) {
+                  appData.subjects.push(newSub);
+                } else if (newSub.subtopics) {
+                  newSub.subtopics.forEach(newTop => {
+                    if (!existingSub.subtopics.some(t => t.name.toLowerCase() === newTop.name.toLowerCase())) {
+                      existingSub.subtopics.push(newTop);
+                    }
+                  });
+                }
+              });
+            }
+
+            if (imported.cards) {
+              imported.cards.forEach(newCard => {
+                if (!appData.cards.some(c => c.id === newCard.id)) {
+                  appData.cards.push(newCard);
+                }
+              });
+            }
+          }
+
+          await saveState();
+          closeBackupModal();
+          renderSubjectsList();
+          renderCardList();
+          alert(`Backup processado com sucesso no IndexedDB! Modo: ${mode === 'replace' ? 'Substituição Completa' : 'Mesclagem'}.`);
+        } catch (err) {
+          alert('Erro ao processar o arquivo de backup: ' + err.message);
+        }
+      };
+
+      reader.readAsText(file);
+    }
+
+    // --- ESTATÍSTICAS ---
+    function renderAnalytics() {
+      let totalViews = 0;
+      let totalCorrect = 0;
+      let totalIncorrect = 0;
+      let matureCards = 0;
+      let cappedCards = 0;
+      let countLearning = 0;
+      let countNew = 0;
+
+      const subjectStats = {};
+      appData.subjects.forEach(s => {
+        subjectStats[s.id] = { name: s.name, views: 0, correct: 0, incorrect: 0 };
+      });
+
+      appData.cards.forEach(card => {
+        const views = buildStudyViews(card);
+        views.forEach(v => {
+          totalViews++;
+          const state = v.srsState;
+          const stats = state.stats || { correct: 0, incorrect: 0 };
+          totalCorrect += stats.correct;
+          totalIncorrect += stats.incorrect;
+
+          if (subjectStats[card.subjectId]) {
+            subjectStats[card.subjectId].views++;
+            subjectStats[card.subjectId].correct += stats.correct;
+            subjectStats[card.subjectId].incorrect += stats.incorrect;
+          }
+
+          if (state.reps === 0) {
+            countNew++;
+          } else if (state.interval >= MAX_INTERVAL_DAYS) {
+            cappedCards++;
+            matureCards++;
+          } else if (state.interval >= 21) {
+            matureCards++;
+          } else {
+            countLearning++;
+          }
+        });
+      });
+
+      const totalReviews = totalCorrect + totalIncorrect;
+      const globalRate = totalReviews > 0 ? Math.round((totalCorrect / totalReviews) * 100) : 0;
+
+      document.getElementById('statSuccessRate').innerText = `${globalRate}%`;
+      document.getElementById('statTotalReviews').innerText = `(${totalReviews} avaliações)`;
+      document.getElementById('statMatureCards').innerText = matureCards;
+      document.getElementById('statCappedCards').innerText = cappedCards;
+      document.getElementById('statTotalViews').innerText = totalViews;
+
+      const tbody = document.getElementById('statsTableBody');
+      tbody.innerHTML = '';
+      const subjectLabels = [];
+      const subjectAccuracies = [];
+
+      Object.values(subjectStats).forEach(st => {
+        const subReviews = st.correct + st.incorrect;
+        const subRate = subReviews > 0 ? Math.round((st.correct / subReviews) * 100) : 0;
+
+        subjectLabels.push(st.name);
+        subjectAccuracies.push(subRate);
+
+        let badge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500">Sem dados</span>';
+        if (subReviews > 0) {
+          if (subRate >= 85) badge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">Excelente</span>';
+          else if (subRate >= 70) badge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300">Bom</span>';
+          else badge = '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-700 dark:bg-rose-950 dark:text-rose-300">Atenção</span>';
+        }
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td class="py-2.5 px-3 font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(st.name)}</td>
+          <td class="py-2.5 px-3 text-center text-slate-500">${st.views}</td>
+          <td class="py-2.5 px-3 text-center text-emerald-600 font-medium">${st.correct}</td>
+          <td class="py-2.5 px-3 text-center text-rose-600 font-medium">${st.incorrect}</td>
+          <td class="py-2.5 px-3 text-center font-bold ${subRate >= 75 ? 'text-emerald-500' : 'text-amber-500'}">${subReviews > 0 ? subRate + '%' : '-'}</td>
+          <td class="py-2.5 px-3 text-center">${badge}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderCharts(subjectLabels, subjectAccuracies, [countNew, countLearning, matureCards]);
+    }
+
+    function renderCharts(subjectLabels, subjectAccuracies, maturityData) {
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#94a3b8' : '#64748b';
+      const gridColor = isDark ? '#334155' : '#f1f5f9';
+
+      const ctxAcc = document.getElementById('chartSubjectAccuracy').getContext('2d');
+      if (accuracyChart) accuracyChart.destroy();
+      accuracyChart = new Chart(ctxAcc, {
+        type: 'bar',
+        data: {
+          labels: subjectLabels,
+          datasets: [{
+            label: 'Taxa de Acerto (%)',
+            data: subjectAccuracies,
+            backgroundColor: '#6366f1',
+            borderRadius: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+              max: 100,
+              ticks: { color: textColor, callback: val => val + '%' },
+              grid: { color: gridColor }
+            },
+            x: {
+              ticks: { color: textColor },
+              grid: { display: false }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+
+      const ctxMat = document.getElementById('chartMaturity').getContext('2d');
+      if (maturityChart) maturityChart.destroy();
+      maturityChart = new Chart(ctxMat, {
+        type: 'doughnut',
+        data: {
+          labels: ['Novos (0 rev)', 'Aprendizado (1 a 20d)', 'Maduros (21 a 45d)'],
+          datasets: [{
+            data: maturityData,
+            backgroundColor: ['#94a3b8', '#38bdf8', '#10b981'],
+            borderWidth: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: textColor, boxWidth: 12, padding: 15 }
+            }
+          },
+          cutout: '68%'
+        }
+      });
+    }
+
+    // --- PROMPT MODAL DINÂMICO ---
+    function openPromptModal() {
+      populatePromptSelects();
+      document.getElementById('modalPrompt').classList.remove('hidden');
+    }
+
+    function closePromptModal() {
+      document.getElementById('modalPrompt').classList.add('hidden');
+    }
+
+    function populatePromptSelects() {
+      const selSub = document.getElementById('promptSelectSubject');
+      if (appData.subjects.length === 0) {
+        selSub.innerHTML = '<option value="">(Nenhuma matéria cadastrada)</option>';
+        document.getElementById('promptSelectSubtopic').innerHTML = '<option value="">(Nenhum)</option>';
+        updatePromptContent();
+        return;
+      }
+
+      selSub.innerHTML = appData.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+
+      if (currentFilter.subjectId !== 'all') {
+        selSub.value = currentFilter.subjectId;
+      }
+
+      onPromptSubjectChange();
+    }
+
+    function onPromptSubjectChange() {
+      const selSub = document.getElementById('promptSelectSubject');
+      const selTop = document.getElementById('promptSelectSubtopic');
+      const subject = appData.subjects.find(s => s.id === selSub.value);
+
+      if (subject && subject.subtopics.length > 0) {
+        selTop.innerHTML = subject.subtopics.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+        if (currentFilter.subtopicId !== 'all' && subject.subtopics.some(t => t.id === currentFilter.subtopicId)) {
+          selTop.value = currentFilter.subtopicId;
+        }
+      } else {
+        selTop.innerHTML = '<option value="">Geral</option>';
+      }
+
+      updatePromptContent();
+    }
+
+    function updatePromptContent() {
+      const selSub = document.getElementById('promptSelectSubject');
+      const selTop = document.getElementById('promptSelectSubtopic');
+
+      const subject = appData.subjects.find(s => s.id === selSub.value);
+      const materiaNome = subject ? subject.name : 'Contabilidade Geral e Avançada';
+
+      let subtopicoNome = 'Geral';
+      if (subject) {
+        const subtopic = subject.subtopics.find(t => t.id === selTop.value);
+        if (subtopic) subtopicoNome = subtopic.name;
+        else if (subject.subtopics.length > 0) subtopicoNome = subject.subtopics[0].name;
+      }
+
+      const intervaloNome = document.getElementById('promptInputIntervalo').value.trim() || '11.8 OUTROS INSTRUMENTOS DE NAVEGAÇÃO;';
+
+      const promptTemplate = `Você é um especialista em memorização ativa e flashcards atômicos de alta retenção (SRS com limite de 45 dias) focado na bibliografia técnica do concurso para o repositório FlashCards Hub.
+
+DELIMITAÇÃO OBRIGATÓRIA DA FONTE:
+- MATÉRIA NO APP: ${materiaNome}
+- SUBTÓPICO NO APP: ${subtopicoNome}
+- INTERVALO / SEÇÃO RESTRITA: ${intervaloNome}
+
+MÉTODO DE VARREDURA SEQUENCIAL OBRIGATÓRIO (ZERO OMISSÃO):
+1. Mapeamento de Tópicos: Antes de gerar os cartões, liste em tópicos curtos TODOS os subtítulos, conceitos, fórmulas, tabelas e regras que você identificou rigorosamente nesse intervalo de texto.
+2. Extração Integral: Você está expressamente proibido de resumir, sintetizar ou selecionar apenas "exemplos principais". Para CADA conceito, fórmula empírica, valor numérico, coeficiente, exceção, definição ou regra citada no trecho, DEVE existir ao menos um cartão correspondente.
+3. Fracionamento Atômico: Se um assunto tiver múltiplos requisitos, fatores ou condições, NÃO crie 1 cartão com tudo junto na resposta. Crie cartões individuais independentes (1 fato isolado por cartão) ou use clozes distintos.
+
+REGRAS DE FORMATO DOS CARTÕES NO FLASHCARDS HUB:
+- Os cartões devem ser estritamente dos tipos "basico" ou "cloze":
+  - "basico": "frente" com pergunta técnica direta, assertiva e inequívoca; "verso" com resposta atômica concisa.
+  - "cloze": "frente" com a frase técnica afirmativa onde o termo técnico decisivo, valor numérico ou comportamento físico esteja oculto entre {{c1::termo_chave}} (e {{c2::...}} se houver segunda lacuna); "verso" com a justificativa técnica/contexto.
+  - LIMITE CLOZE: Máximo de 2 omissões por cartão ({{c1::...}} e {{c2::...}}). O sistema desdobra o cartão em dois. NUNCA use {{c3::...}}. Se houver mais dados, crie outro card.
+
+REGRAS ESTRITAS DE SAÍDA JSON:
+Após listar o Mapeamento de Tópicos do item 1, apresente a lista de flashcards EXCLUSIVAMENTE em um bloco de código JSON puro entre colchetes [ ... ], sem textos após o bloco JSON.
+
+ESTRUTURA OBRIGATÓRIA DE CADA OBJETO DO ARRAY JSON:
+[
+  {
+    "tipo": "basico",
+    "materia": "${materiaNome}",
+    "subtopico": "${subtopicoNome}",
+    "frente": "Pergunta atômica e direta?",
+    "verso": "Resposta técnica e concisa extraída da fonte."
+  },
+  {
+    "tipo": "cloze",
+    "materia": "${materiaNome}",
+    "subtopico": "${subtopicoNome}",
+    "frente": "Frase afirmativa com a lacuna crítica entre {{c1::termo_chave}} e opcionalmente {{c2::segundo_termo}}.",
+    "verso": "Justificativa técnica contextual."
+  }
+]
+
+ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nunca use ":="). Não omita nenhum detalhe técnico do trecho delimitado.`;
+
+      document.getElementById('masterPromptTextarea').value = promptTemplate;
+    }
+
+    function copyMasterPrompt() {
+      const textarea = document.getElementById('masterPromptTextarea');
+      textarea.select();
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        const btn = document.getElementById('btnCopyPrompt');
+        btn.innerHTML = '<i class="fa-solid fa-check"></i> Copiado!';
+        btn.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        setTimeout(() => {
+          btn.innerHTML = '<i class="fa-regular fa-copy"></i> Copiar Prompt';
+          btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+          btn.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+        }, 2000);
+      });
+    }
+
+    // --- IMPORTAÇÃO INTELIGENTE (ARQUIVO CSV NATIVO + JSON + TEXTO) ---
+    function openImportModal() {
+      populateImportCsvSelects();
+      document.getElementById('importCsvFileInput').value = '';
+      document.getElementById('importTextarea').value = '';
+      document.getElementById('modalImport').classList.remove('hidden');
+    }
+
+    function closeImportModal() {
+      document.getElementById('modalImport').classList.add('hidden');
+    }
+
+    function populateImportCsvSelects() {
+      const selSub = document.getElementById('importCsvSubject');
+      if (appData.subjects.length === 0) {
+        selSub.innerHTML = '<option value="geral">Geral</option>';
+        document.getElementById('importCsvSubtopic').innerHTML = '<option value="geral">Geral</option>';
+        return;
+      }
+      selSub.innerHTML = appData.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+      if (currentFilter.subjectId !== 'all') {
+        selSub.value = currentFilter.subjectId;
+      }
+      onImportCsvSubjectChange();
+    }
+
+    function onImportCsvSubjectChange() {
+      const selSub = document.getElementById('importCsvSubject');
+      const selTop = document.getElementById('importCsvSubtopic');
+      const subject = appData.subjects.find(s => s.id === selSub.value);
+
+      if (subject && subject.subtopics.length > 0) {
+        selTop.innerHTML = subject.subtopics.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+        if (currentFilter.subtopicId !== 'all' && subject.subtopics.some(t => t.id === currentFilter.subtopicId)) {
+          selTop.value = currentFilter.subtopicId;
+        }
+      } else {
+        selTop.innerHTML = '<option value="geral">Geral</option>';
+      }
+    }
+
+    function createCardObject(subjectId, subtopicId, tipo, frente, verso, frontImg = '', backImg = '') {
+      if (tipo === 'cloze' || frente.includes('{{')) {
+        return {
+          id: 'card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
+          subjectId,
+          subtopicId,
+          type: 'cloze',
+          front: frente,
+          back: verso,
+          frontImage: frontImg,
+          backImage: backImg,
+          clozeStates: {
+            c1: { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } },
+            c2: { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } }
+          }
+        };
+      }
+      return {
+        id: 'card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
+        subjectId,
+        subtopicId,
+        type: 'basico',
+        front: frente,
+        back: verso,
+        frontImage: frontImg,
+        backImage: backImg,
+        srs: { reps: 0, interval: 0, easeFactor: 2.5, dueDate: new Date().toISOString(), stats: { correct: 0, incorrect: 0 } }
+      };
+    }
+
+    async function processCsvRowsToCards(rows, defaultSubjectId, defaultSubtopicId) {
+      let count = 0;
+
+      // Garante matéria e subtópico caso ainda não existam
+      let targetSubject = appData.subjects.find(s => s.id === defaultSubjectId);
+      if (!targetSubject) {
+        targetSubject = { id: 'sub-' + Date.now(), name: 'Geral', subtopics: [{ id: 'top-' + Date.now(), name: 'Geral' }] };
+        appData.subjects.push(targetSubject);
+      }
+      let targetSubtopic = targetSubject.subtopics.find(t => t.id === defaultSubtopicId);
+      if (!targetSubtopic) {
+        targetSubtopic = targetSubject.subtopics[0] || { id: 'top-' + Date.now(), name: 'Geral' };
+        if (!targetSubject.subtopics.includes(targetSubtopic)) targetSubject.subtopics.push(targetSubtopic);
+      }
+
+      rows.forEach((cols, idx) => {
+        if (!cols || cols.length < 2) return;
+
+        // Ignora linha de cabeçalho padrão do NotebookLM ou Anki
+        if (idx === 0) {
+          const c0 = cols[0].toLowerCase().trim();
+          const c1 = cols[1].toLowerCase().trim();
+          if ((c0 === 'front' && c1 === 'back') ||
+              (c0 === 'frente' && c1 === 'verso') ||
+              (c0 === 'question' && c1 === 'answer') ||
+              (c0 === 'pergunta' && c1 === 'resposta') ||
+              (c0 === 'tipo' && (c1 === 'frente' || c1 === 'materia'))) {
+            return;
+          }
+        }
+
+        let tipo = 'basico';
+        let frente = '';
+        let verso = '';
+
+        // Verifica se é formato de 2 colunas (nativo NotebookLM: Frente, Verso) ou 3+ colunas (Tipo;Frente;Verso)
+        const firstColLower = cols[0].toLowerCase().trim();
+        if (cols.length >= 3 && (firstColLower === 'basico' || firstColLower === 'basic' || firstColLower === 'cloze')) {
+          tipo = firstColLower === 'cloze' ? 'cloze' : 'basico';
+          frente = cols[1] || '';
+          verso = cols[2] || '';
+        } else {
+          frente = cols[0] || '';
+          verso = cols[1] || '';
+          if (frente.includes('{{')) tipo = 'cloze';
+        }
+
+        if (!frente.trim()) return;
+
+        appData.cards.push(createCardObject(targetSubject.id, targetSubtopic.id, tipo, frente.trim(), verso.trim()));
+        count++;
+      });
+
+      return { count, subjectId: targetSubject.id, subtopicId: targetSubtopic.id };
+    }
+
+    async function executeImport() {
+      const fileInput = document.getElementById('importCsvFileInput');
+      const rawText = document.getElementById('importTextarea').value.trim();
+
+      // 1. Prioridade: Arquivo .CSV selecionado no input file
+      if (fileInput.files && fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const reader = new FileReader();
+
+        reader.onload = async function(e) {
+          try {
+            const csvText = e.target.result;
+            const rows = parseCSVContent(csvText);
+            const selectedSubjectId = document.getElementById('importCsvSubject').value;
+            const selectedSubtopicId = document.getElementById('importCsvSubtopic').value;
+
+            const result = await processCsvRowsToCards(rows, selectedSubjectId, selectedSubtopicId);
+
+            if (result.count > 0) {
+              await saveState();
+              closeImportModal();
+              renderSubjectsList();
+              selectFilter(result.subjectId, result.subtopicId);
+              alert(`Arquivo CSV do NotebookLM importado com sucesso! ${result.count} flashcards adicionados.`);
+            } else {
+              alert('Nenhum flashcard válido foi encontrado no arquivo CSV. Verifique se o arquivo possui as colunas Frente e Verso.');
+            }
+          } catch (err) {
+            alert('Erro ao ler o arquivo CSV: ' + err.message);
+          }
+        };
+
+        reader.readAsText(file, 'UTF-8');
+        return;
+      }
+
+      // 2. Fallback: Texto colado na caixa (JSON ou CSV)
+      if (!rawText) {
+        alert('Selecione um arquivo .CSV do NotebookLM ou cole o conteúdo JSON/CSV na caixa de texto.');
+        return;
+      }
+
+      let importedCount = 0;
+      let lastSubject = null;
+      let lastSubtopic = null;
+
+      // Tentativa JSON
+      const jsonStart = rawText.indexOf('[');
+      const jsonEnd = rawText.lastIndexOf(']');
+
+      if (jsonStart !== -1 && jsonEnd !== -1 && jsonEnd > jsonStart) {
+        const jsonStr = rawText.substring(jsonStart, jsonEnd + 1);
+        try {
+          const cardsArray = JSON.parse(jsonStr);
+          if (Array.isArray(cardsArray) && cardsArray.length > 0) {
+            cardsArray.forEach(item => {
+              const matNome = (item.materia || item.area || 'Geral').trim();
+              const subNome = (item.subtopico || item.capitulo || 'Geral').trim();
+              let tipo = (item.tipo || 'basico').toLowerCase();
+              if (tipo === 'basic') tipo = 'basico';
+
+              const frente = (item.frente || item.front || '').trim();
+              const verso = (item.verso || item.back || '').trim();
+              const frontImg = (item.frontImage || '').trim();
+              const backImg = (item.backImage || '').trim();
+
+              if (!frente) return;
+
+              let subject = appData.subjects.find(s => s.name.toLowerCase() === matNome.toLowerCase());
+              if (!subject) {
+                subject = { id: 'sub-' + Date.now() + Math.random().toString(36).substr(2, 3), name: matNome, subtopics: [] };
+                appData.subjects.push(subject);
+              }
+
+              let subtopic = subject.subtopics.find(t => t.name.toLowerCase() === subNome.toLowerCase());
+              if (!subtopic) {
+                subtopic = { id: 'top-' + Date.now() + Math.random().toString(36).substr(2, 3), name: subNome };
+                subject.subtopics.push(subtopic);
+              }
+
+              lastSubject = subject;
+              lastSubtopic = subtopic;
+
+              appData.cards.push(createCardObject(subject.id, subtopic.id, tipo, frente, verso, frontImg, backImg));
+              importedCount++;
+            });
+
+            if (importedCount > 0) {
+              await saveState();
+              closeImportModal();
+              renderSubjectsList();
+              if (lastSubject && lastSubtopic) selectFilter(lastSubject.id, lastSubtopic.id);
+              alert(`Importação JSON concluída! ${importedCount} cards adicionados ao acervo.`);
+              return;
+            }
+          }
+        } catch (e) {
+          console.warn('Erro ao parsear JSON. Tentando CSV...', e);
+        }
+      }
+
+      // Tentativa CSV colado diretamente na caixa de texto
+      const rows = parseCSVContent(rawText);
+      const selectedSubjectId = document.getElementById('importCsvSubject').value;
+      const selectedSubtopicId = document.getElementById('importCsvSubtopic').value;
+      const csvResult = await processCsvRowsToCards(rows, selectedSubjectId, selectedSubtopicId);
+
+      if (csvResult.count > 0) {
+        await saveState();
+        closeImportModal();
+        renderSubjectsList();
+        selectFilter(csvResult.subjectId, csvResult.subtopicId);
+        alert(`Importação concluída: ${csvResult.count} cards adicionados.`);
+      } else {
+        alert('Não foi possível identificar flashcards válidos em CSV ou JSON.');
+      }
+    }
+
+    // --- NOVO CARD INDIVIDUAL ---
+    function openNewCardModal() {
+      populateModalSelects();
+      setCardTypeModal('cloze');
+      document.getElementById('modalCardFront').value = '';
+      document.getElementById('modalCardBack').value = '';
+      clearNewImage('front');
+      clearNewImage('back');
+      document.getElementById('modalNewCard').classList.remove('hidden');
+    }
+
+    function closeNewCardModal() {
+      document.getElementById('modalNewCard').classList.add('hidden');
+    }
+
+    function populateModalSelects() {
+      const selSub = document.getElementById('modalCardSubject');
+      selSub.innerHTML = appData.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+      updateModalSubtopics();
+    }
+
+    function updateModalSubtopics() {
+      const selSub = document.getElementById('modalCardSubject');
+      const selTop = document.getElementById('modalCardSubtopic');
+      const subject = appData.subjects.find(s => s.id === selSub.value);
+      if (subject && subject.subtopics.length > 0) {
+        selTop.innerHTML = subject.subtopics.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+      } else {
+        selTop.innerHTML = '<option value="">Sem subtópicos</option>';
+      }
+    }
+
+    function setCardTypeModal(type) {
+      modalActiveType = type;
+      const btnCloze = document.getElementById('btnTypeCloze');
+      const btnBasico = document.getElementById('btnTypeBasico');
+      const clozeHelpers = document.getElementById('clozeHelpers');
+      const backContainer = document.getElementById('fieldBackContainer');
+      const labelFront = document.getElementById('labelFront');
+
+      if (type === 'cloze') {
+        btnCloze.className = 'flex-1 py-1.5 text-xs font-bold rounded-xl border border-indigo-600 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400';
+        btnBasico.className = 'flex-1 py-1.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500';
+        clozeHelpers.classList.remove('hidden');
+        backContainer.classList.remove('hidden');
+        labelFront.innerText = 'Texto com Omissão ({{c1::...}})';
+      } else {
+        btnBasico.className = 'flex-1 py-1.5 text-xs font-bold rounded-xl border border-indigo-600 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400';
+        btnCloze.className = 'flex-1 py-1.5 text-xs font-bold rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500';
+        clozeHelpers.classList.add('hidden');
+        backContainer.classList.remove('hidden');
+        labelFront.innerText = 'Pergunta (Frente)';
+      }
+    }
+
+    function insertClozeShortcut(num) {
+      const textarea = document.getElementById('modalCardFront');
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const sel = textarea.value.substring(start, end) || 'termo';
+      const replacement = `{{c${num}::${sel}}}`;
+      textarea.value = textarea.value.substring(0, start) + replacement + textarea.value.substring(end);
+      textarea.focus();
+    }
+
+    function saveNewCard() {
+      const subjectId = document.getElementById('modalCardSubject').value;
+      const subtopicId = document.getElementById('modalCardSubtopic').value;
+      const front = document.getElementById('modalCardFront').value.trim();
+      const back = document.getElementById('modalCardBack').value.trim();
+      const frontImg = document.getElementById('modalCardFrontImageData').value;
+      const backImg = document.getElementById('modalCardBackImageData').value;
+
+      if (!front) return;
+
+      appData.cards.push(createCardObject(subjectId, subtopicId, modalActiveType, front, back, frontImg, backImg));
+
+      saveState();
+      closeNewCardModal();
+      renderSubjectsList();
+      renderCardList();
+    }
+
+    // --- NOVA MATÉRIA & NOVO SUBTÓPICO ---
+    function openNewSubjectModal() {
+      document.getElementById('newSubjectName').value = '';
+      document.getElementById('modalNewSubject').classList.remove('hidden');
+    }
+    function closeNewSubjectModal() {
+      document.getElementById('modalNewSubject').classList.add('hidden');
+    }
+    function saveNewSubject() {
+      const name = document.getElementById('newSubjectName').value.trim();
+      if (!name) return;
+      appData.subjects.push({
+        id: 'sub-' + Date.now(),
+        name,
+        subtopics: [{ id: 'top-' + Date.now(), name: 'Geral' }]
+      });
+      saveState();
+      closeNewSubjectModal();
+      renderSubjectsList();
+    }
+
+    function openNewSubtopicModal(subjectId, subjectName) {
+      document.getElementById('targetSubjectIdForSubtopic').value = subjectId;
+      document.getElementById('labelParentSubject').innerText = `Matéria: ${subjectName}`;
+      document.getElementById('newSubtopicName').value = '';
+      document.getElementById('modalNewSubtopic').classList.remove('hidden');
+    }
+    function closeNewSubtopicModal() {
+      document.getElementById('modalNewSubtopic').classList.add('hidden');
+    }
+    function saveNewSubtopic() {
+      const subjectId = document.getElementById('targetSubjectIdForSubtopic').value;
+      const name = document.getElementById('newSubtopicName').value.trim();
+      if (!name) return;
+
+      const subject = appData.subjects.find(s => s.id === subjectId);
+      if (subject) {
+        subject.subtopics.push({ id: 'top-' + Date.now(), name });
+        saveState();
+        closeNewSubtopicModal();
+        renderSubjectsList();
+      }
+    }
+
+    // --- ATALHOS DE TECLADO ---
+    function setupKeyListeners() {
+      window.addEventListener('keydown', (e) => {
+        const isStudying = !document.getElementById('viewStudy').classList.contains('hidden');
+        const isModalOpen = !document.getElementById('modalEditCard').classList.contains('hidden') ||
+                            !document.getElementById('modalPrompt').classList.contains('hidden') ||
+                            !document.getElementById('modalImport').classList.contains('hidden') ||
+                            !document.getElementById('modalNewCard').classList.contains('hidden') ||
+                            !document.getElementById('modalBackup').classList.contains('hidden');
+        if (!isStudying || isModalOpen) return;
+
+        if (e.code === 'Space') {
+          e.preventDefault();
+          toggleStudyCardFlip();
+        } else if (e.key === '1') {
+          handleSRS(false);
+        } else if (e.key === '2') {
+          handleSRS(true);
+        } else if (e.key.toLowerCase() === 'e') {
+          openEditCurrentSessionCard();
+        }
+      });
+    }
+
+    // --- UTILITÁRIOS ---
+    function shuffleArray(arr) {
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function escapeHtml(text) {
+      if (!text) return '';
+      const div = document.createElement('div');
+      div.innerText = text;
+      return div.innerHTML;
+    }
+
+    function toggleDarkMode() {
+      document.documentElement.classList.toggle('dark');
+      const icon = document.getElementById('themeIcon');
+      if (document.documentElement.classList.contains('dark')) {
+        icon.className = 'fa-solid fa-sun';
+      } else {
+        icon.className = 'fa-solid fa-moon';
+      }
+      if (!document.getElementById('viewStats').classList.contains('hidden')) {
+        renderAnalytics();
+      }
+    }
+
+    window.onload = init;
+  </script>
+</body>
+</html>
