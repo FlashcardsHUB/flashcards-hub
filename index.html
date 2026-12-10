@@ -21,44 +21,49 @@
 
   <!-- Header Superior -->
   <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-indigo-600 flex-shrink-0 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
           <i class="fa-solid fa-layer-group text-lg"></i>
         </div>
-        <div>
-          <h1 class="font-bold text-lg leading-tight flex items-center gap-2">
-            FlashCards Hub <span class="text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-semibold">IndexedDB + CSV</span>
+        <div class="truncate">
+          <h1 class="font-bold text-base sm:text-lg leading-tight flex items-center gap-2">
+            FlashCards Hub <span class="hidden sm:inline-block text-xs px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300 font-semibold">IndexedDB + GitHub</span>
           </h1>
-          <p class="text-xs text-slate-400">Repositório & SRS de Alta Capacidade</p>
+          <p class="text-[11px] text-slate-400 truncate">Repositório & SRS de Alta Capacidade</p>
         </div>
       </div>
 
       <!-- Navegação Superior & Ações -->
-      <div class="flex items-center gap-2">
-        <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex gap-1 mr-1">
-          <button id="navBtnRepo" onclick="switchView('repo')" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition">
-            <i class="fa-solid fa-folder mr-1"></i> Repositório
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <div class="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex gap-1">
+          <button id="navBtnRepo" onclick="switchView('repo')" class="px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition">
+            <i class="fa-solid fa-folder sm:mr-1"></i> <span class="hidden sm:inline">Repositório</span>
           </button>
-          <button id="navBtnStats" onclick="switchView('stats')" class="px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
-            <i class="fa-solid fa-chart-pie mr-1"></i> Estatísticas
+          <button id="navBtnStats" onclick="switchView('stats')" class="px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition">
+            <i class="fa-solid fa-chart-pie sm:mr-1"></i> <span class="hidden sm:inline">Estatísticas</span>
           </button>
         </div>
 
-        <button onclick="openPromptModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900 flex items-center gap-1.5 transition">
-          <i class="fa-solid fa-terminal text-indigo-500"></i> <span class="hidden md:inline">Prompt</span>
+        <button onclick="openGithubSyncModal()" id="btnGithubHeader" title="Sincronizar com GitHub" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white flex items-center gap-1.5 transition shadow-sm">
+          <i class="fa-brands fa-github"></i> <span class="hidden md:inline">GitHub Sync</span>
+          <span id="githubStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
         </button>
 
-        <button onclick="openImportModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition shadow-sm">
-          <i class="fa-solid fa-file-import"></i> <span class="hidden sm:inline">Importar</span>
+        <button onclick="openPromptModal()" title="Prompt NotebookLM" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100 dark:hover:bg-indigo-900 flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-terminal text-indigo-500"></i> <span class="hidden lg:inline">Prompt</span>
         </button>
 
-        <button onclick="openBackupModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 transition shadow-sm">
-          <i class="fa-solid fa-file-export text-indigo-500"></i> <span class="hidden sm:inline">Exportar / Backup</span>
+        <button onclick="openImportModal()" title="Importar" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white flex items-center gap-1.5 transition shadow-sm">
+          <i class="fa-solid fa-file-import"></i> <span class="hidden md:inline">Importar</span>
         </button>
 
-        <button onclick="openNewCardModal()" class="px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1.5 transition shadow-sm">
-          <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Novo Card</span>
+        <button onclick="openBackupModal()" title="Exportar / Backup" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center gap-1.5 transition shadow-sm">
+          <i class="fa-solid fa-file-export text-indigo-500"></i> <span class="hidden lg:inline">Backup</span>
+        </button>
+
+        <button onclick="openNewCardModal()" title="Novo Card" class="px-2.5 sm:px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white flex items-center gap-1.5 transition shadow-sm">
+          <i class="fa-solid fa-plus"></i> <span class="hidden sm:inline">Novo</span>
         </button>
 
         <button onclick="toggleDarkMode()" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800 text-sm">
@@ -293,6 +298,88 @@
       </section>
 
     </main>
+  </div>
+
+  <!-- MODAL: GitHub Sync Direto (1 Clique) -->
+  <div id="modalGithubSync" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-slate-700 text-white flex items-center justify-center text-base">
+            <i class="fa-brands fa-github"></i>
+          </div>
+          <div>
+            <h3 class="font-bold text-base">Publicar & Sincronizar via GitHub</h3>
+            <p class="text-xs text-slate-400">Atualize o repositório direto de dentro do aplicativo</p>
+          </div>
+        </div>
+        <button onclick="closeGithubSyncModal()" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="py-4 space-y-4 overflow-y-auto custom-scroll">
+        <!-- Credenciais locais -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+              <i class="fa-solid fa-key mr-1 text-indigo-500"></i> Configuração do Repositório
+            </span>
+            <span id="ghBadgeConfigured" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300">Não configurado</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500">Usuário GitHub</label>
+              <input type="text" id="ghOwnerInput" value="flashcardshub" class="w-full mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-indigo-500">
+            </div>
+            <div>
+              <label class="text-[10px] font-bold uppercase text-slate-500">Repositório</label>
+              <input type="text" id="ghRepoInput" value="flashcards-hub" class="w-full mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs focus:ring-2 focus:ring-indigo-500">
+            </div>
+          </div>
+
+          <div>
+            <label class="text-[10px] font-bold uppercase text-slate-500">Personal Access Token (github_pat_... ou ghp_...)</label>
+            <input type="password" id="ghTokenInput" placeholder="Cole seu token aqui (salvo apenas neste aparelho)" class="w-full mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs font-mono focus:ring-2 focus:ring-indigo-500">
+          </div>
+
+          <div class="flex justify-between items-center pt-1">
+            <button onclick="clearGithubConfig()" class="text-[11px] text-rose-500 hover:underline font-medium">Limpar token salvo</button>
+            <button onclick="saveGithubConfig()" class="px-3.5 py-1.5 text-xs font-bold rounded-xl bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 text-white transition">
+              Salvar Configuração Local
+            </button>
+          </div>
+        </div>
+
+        <!-- Ações de Sincronização -->
+        <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 space-y-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 block">
+            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Ações Diretas
+          </span>
+
+          <button id="btnPushGithub" onclick="pushToGithub()" class="w-full py-2.5 px-4 text-xs font-bold rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center gap-2 shadow-sm transition">
+            <i class="fa-solid fa-cloud-arrow-up"></i> Enviar Meus Baralhos para o GitHub (baralhos-padrao.json)
+          </button>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+            Atualiza imediatamente o arquivo <code>baralhos-padrao.json</code> no seu repositório. Em ~1 minuto, qualquer pessoa que abrir seu link (ou clicar em "Puxar Novos Cards") recebe seus baralhos atualizados.
+          </p>
+
+          <div class="border-t border-indigo-200/60 dark:border-indigo-900 pt-2.5 flex gap-2">
+            <button onclick="pullFromGithub('merge')" class="flex-1 py-2 px-3 text-xs font-bold rounded-xl bg-white dark:bg-slate-800 border border-indigo-300 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-50 transition">
+              <i class="fa-solid fa-cloud-arrow-down mr-1"></i> Mesclar do GitHub
+            </button>
+            <button onclick="pullFromGithub('replace')" class="flex-1 py-2 px-3 text-xs font-bold rounded-xl bg-white dark:bg-slate-800 border border-rose-300 dark:border-rose-900 text-rose-600 dark:text-rose-400 hover:bg-rose-50 transition">
+              <i class="fa-solid fa-rotate mr-1"></i> Substituir pelo GitHub
+            </button>
+          </div>
+
+          <div id="ghSyncStatusMsg" class="hidden text-xs font-semibold p-2.5 rounded-xl text-center"></div>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end">
+        <button onclick="closeGithubSyncModal()" class="px-4 py-2 text-xs font-semibold rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Fechar</button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL: Central de Backup & Exportação com Filtros -->
@@ -703,9 +790,207 @@
 
   <script>
     // ==========================================
-    // CONFIGURAÇÃO DO BARALHO PADRÃO (CENÁRIO 3)
+    // CONFIGURAÇÃO DO BARALHO PADRÃO & GITHUB API
     // ==========================================
     const DEFAULT_DECK_FILE = './baralhos-padrao.json';
+    const GH_CONFIG_KEY = 'flashcardshub_gh_config_v1';
+
+    function getGithubConfig() {
+      try {
+        const raw = localStorage.getItem(GH_CONFIG_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { owner: 'flashcardshub', repo: 'flashcards-hub', token: '', path: 'baralhos-padrao.json' };
+    }
+
+    function updateGithubStatusUI() {
+      const cfg = getGithubConfig();
+      const dot = document.getElementById('githubStatusDot');
+      const badge = document.getElementById('ghBadgeConfigured');
+      if (cfg.token && cfg.token.trim().length > 10) {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        if (badge) {
+          badge.innerText = 'Conectado';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+        }
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        if (badge) {
+          badge.innerText = 'Não configurado';
+          badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300';
+        }
+      }
+    }
+
+    function openGithubSyncModal() {
+      const cfg = getGithubConfig();
+      document.getElementById('ghOwnerInput').value = cfg.owner || 'flashcardshub';
+      document.getElementById('ghRepoInput').value = cfg.repo || 'flashcards-hub';
+      document.getElementById('ghTokenInput').value = cfg.token || '';
+      const msgEl = document.getElementById('ghSyncStatusMsg');
+      msgEl.classList.add('hidden');
+      updateGithubStatusUI();
+      document.getElementById('modalGithubSync').classList.remove('hidden');
+    }
+
+    function closeGithubSyncModal() {
+      document.getElementById('modalGithubSync').classList.add('hidden');
+    }
+
+    function showGhStatus(text, isError = false) {
+      const msgEl = document.getElementById('ghSyncStatusMsg');
+      msgEl.innerText = text;
+      msgEl.className = isError
+        ? 'text-xs font-semibold p-2.5 rounded-xl text-center bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300'
+        : 'text-xs font-semibold p-2.5 rounded-xl text-center bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300';
+      msgEl.classList.remove('hidden');
+    }
+
+    function saveGithubConfig() {
+      const owner = document.getElementById('ghOwnerInput').value.trim();
+      const repo = document.getElementById('ghRepoInput').value.trim();
+      const token = document.getElementById('ghTokenInput').value.trim();
+
+      if (!owner || !repo || !token) {
+        showGhStatus('Preencha usuário, repositório e token.', true);
+        return;
+      }
+
+      localStorage.setItem(GH_CONFIG_KEY, JSON.stringify({
+        owner,
+        repo,
+        token,
+        path: 'baralhos-padrao.json'
+      }));
+      updateGithubStatusUI();
+      showGhStatus('Configuração salva localmente neste aparelho!');
+    }
+
+    function clearGithubConfig() {
+      localStorage.removeItem(GH_CONFIG_KEY);
+      document.getElementById('ghTokenInput').value = '';
+      updateGithubStatusUI();
+      showGhStatus('Token removido deste navegador.', false);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binString = '';
+      for (let i = 0; i < bytes.byteLength; i++) {
+        binString += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binString);
+    }
+
+    async function pushToGithub() {
+      const cfg = getGithubConfig();
+      if (!cfg.token) {
+        saveGithubConfig();
+      }
+      const currentCfg = getGithubConfig();
+      if (!currentCfg.token) return;
+
+      const btn = document.getElementById('btnPushGithub');
+      const originalHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Enviando ao GitHub...';
+
+      try {
+        const apiUrl = `https://api.github.com/repos/${currentCfg.owner}/${currentCfg.repo}/contents/${currentCfg.path || 'baralhos-padrao.json'}`;
+        const headers = {
+          'Authorization': `Bearer ${currentCfg.token}`,
+          'Accept': 'application/vnd.github+json',
+          'Content-Type': 'application/json'
+        };
+
+        // 1. Busca SHA atual do arquivo (necessário para sobrescrever no GitHub)
+        let sha = null;
+        const getRes = await fetch(apiUrl, { headers });
+        if (getRes.ok) {
+          const fileInfo = await getRes.json();
+          sha = fileInfo.sha;
+        } else if (getRes.status !== 404) {
+          const errData = await getRes.json().catch(() => ({}));
+          throw new Error(errData.message || `Erro HTTP ${getRes.status} ao verificar arquivo.`);
+        }
+
+        // 2. Monta o JSON completo para publicação
+        const payload = {
+          app: 'FlashCards Hub',
+          version: '3.1',
+          updatedAt: new Date().toISOString(),
+          subjects: appData.subjects,
+          cards: appData.cards
+        };
+
+        const contentBase64 = utf8ToBase64(JSON.stringify(payload, null, 2));
+        const body = {
+          message: `Atualiza baralhos via FlashCards Hub (${appData.cards.length} cards)`,
+          content: contentBase64
+        };
+        if (sha) body.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers,
+          body: JSON.stringify(body)
+        });
+
+        if (!putRes.ok) {
+          const errPut = await putRes.json().catch(() => ({}));
+          throw new Error(errPut.message || `Falha ao salvar (HTTP ${putRes.status}).`);
+        }
+
+        showGhStatus(`Publicado com sucesso! ${appData.cards.length} flashcards enviados para o GitHub.`);
+      } catch (err) {
+        showGhStatus('Erro: ' + err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalHtml;
+      }
+    }
+
+    async function pullFromGithub(mode) {
+      const cfg = getGithubConfig();
+      try {
+        showGhStatus('Buscando dados mais recentes do GitHub...');
+        let remoteData = null;
+
+        if (cfg.token) {
+          const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path || 'baralhos-padrao.json'}`;
+          const res = await fetch(apiUrl, {
+            headers: {
+              'Authorization': `Bearer ${cfg.token}`,
+              'Accept': 'application/vnd.github.raw+json'
+            }
+          });
+          if (res.ok) {
+            remoteData = await res.json();
+          }
+        }
+
+        if (!remoteData) {
+          const pubRes = await fetch(DEFAULT_DECK_FILE + '?t=' + Date.now());
+          if (!pubRes.ok) throw new Error('Arquivo não encontrado no servidor.');
+          remoteData = await pubRes.json();
+        }
+
+        if (mode === 'replace') {
+          if (!confirm('Isso substituirá os cartões locais pelos do GitHub. Continuar?')) return;
+          appData = { subjects: [], cards: [] };
+        }
+
+        const added = normalizeImportedPayload(remoteData, appData, mode === 'replace');
+        await saveState();
+        renderSubjectsList();
+        renderCardList();
+        showGhStatus(mode === 'replace'
+          ? `Acervo substituído! ${appData.cards.length} flashcards carregados.`
+          : `Mesclagem concluída! ${added} novo(s) card(s) adicionado(s).`);
+      } catch (err) {
+        showGhStatus('Erro ao baixar: ' + err.message, true);
+      }
+    }
 
     // ==========================================
     // MOTOR DE ARMAZENAMENTO INDEXEDDB
@@ -1040,6 +1325,7 @@
     let maturityChart = null;
 
     async function init() {
+      updateGithubStatusUI();
       try {
         let loaded = await DB.load();
 
@@ -1062,7 +1348,6 @@
         if (loaded && loaded.subjects && loaded.cards && loaded.cards.length > 0) {
           appData = loaded;
         } else {
-          // Primeiro acesso sem dados locais: tenta carregar baralhos-padrao.json automaticamente
           const fetched = await fetchDefaultDeck(false);
           if (!fetched) {
             await DB.save(appData);
@@ -1102,8 +1387,8 @@
         viewStudy.classList.add('hidden');
         sidebar.classList.remove('hidden');
 
-        navRepo.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition';
-        navStats.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+        navRepo.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition';
+        navStats.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
         renderCardList();
       } else if (viewName === 'stats') {
         viewRepo.classList.add('hidden');
@@ -1111,8 +1396,8 @@
         viewStudy.classList.add('hidden');
         sidebar.classList.remove('hidden');
 
-        navStats.className = 'px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition';
-        navRepo.className = 'px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
+        navStats.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition';
+        navRepo.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
         renderAnalytics();
       }
     }
@@ -1865,7 +2150,7 @@
     function downloadFullBackupJSON() {
       const backupPayload = {
         app: "FlashCards Hub",
-        version: "3.0",
+        version: "3.1",
         storageEngine: "IndexedDB",
         exportedAt: new Date().toISOString(),
         subjects: appData.subjects,
@@ -2567,7 +2852,8 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
                             !document.getElementById('modalPrompt').classList.contains('hidden') ||
                             !document.getElementById('modalImport').classList.contains('hidden') ||
                             !document.getElementById('modalNewCard').classList.contains('hidden') ||
-                            !document.getElementById('modalBackup').classList.contains('hidden');
+                            !document.getElementById('modalBackup').classList.contains('hidden') ||
+                            !document.getElementById('modalGithubSync').classList.contains('hidden');
         if (!isStudying || isModalOpen) return;
 
         if (e.code === 'Space') {
