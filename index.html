@@ -311,15 +311,21 @@
           </div>
         </div>
 
-        <!-- Botões SRS -->
-        <div id="srsActions" class="w-full grid grid-cols-2 gap-4 mt-6 opacity-40 pointer-events-none transition-opacity">
-          <button onclick="handleSRS(false); event.stopPropagation();" class="py-3 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-bold text-sm flex flex-col items-center gap-1 transition shadow-sm active:scale-95">
+        <!-- Botões SRS (3 opções: Errei, Mais ou Menos, Acertei) -->
+        <div id="srsActions" class="w-full grid grid-cols-3 gap-2.5 sm:gap-4 mt-6 opacity-40 pointer-events-none transition-opacity">
+          <button onclick="handleSRS('again'); event.stopPropagation();" class="py-3 px-2 sm:px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 dark:bg-rose-950/40 dark:hover:bg-rose-950/70 dark:text-rose-300 border border-rose-200 dark:border-rose-900 font-bold text-xs sm:text-sm flex flex-col items-center gap-1 transition shadow-sm active:scale-95">
             <span class="flex items-center gap-1.5"><i class="fa-solid fa-xmark"></i> Errei <kbd class="text-[10px] bg-rose-200/50 dark:bg-rose-900 px-1 rounded">[1]</kbd></span>
-            <span class="text-[10px] font-normal text-rose-500">Fim da fila da sessão</span>
+            <span class="text-[10px] font-normal text-rose-500 text-center">Fim da fila da sessão</span>
           </button>
-          <button onclick="handleSRS(true); event.stopPropagation();" class="py-3 px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-bold text-sm flex flex-col items-center gap-1 transition shadow-sm active:scale-95">
-            <span class="flex items-center gap-1.5"><i class="fa-solid fa-check"></i> Acertei <kbd class="text-[10px] bg-emerald-200/50 dark:bg-emerald-900 px-1 rounded">[2]</kbd></span>
-            <span id="nextIntervalHint" class="text-[10px] font-normal text-emerald-600">+2 dias</span>
+
+          <button onclick="handleSRS('hard'); event.stopPropagation();" class="py-3 px-2 sm:px-4 rounded-2xl bg-amber-50 hover:bg-amber-100 text-amber-800 dark:bg-amber-950/40 dark:hover:bg-amber-950/70 dark:text-amber-300 border border-amber-200 dark:border-amber-900 font-bold text-xs sm:text-sm flex flex-col items-center gap-1 transition shadow-sm active:scale-95">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-minus"></i> Mais ou Menos <kbd class="text-[10px] bg-amber-200/60 dark:bg-amber-900 px-1 rounded">[2]</kbd></span>
+            <span class="text-[10px] font-normal text-amber-600 dark:text-amber-400 text-center">+1 dia (amanhã)</span>
+          </button>
+
+          <button onclick="handleSRS('good'); event.stopPropagation();" class="py-3 px-2 sm:px-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 dark:bg-emerald-950/40 dark:hover:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-900 font-bold text-xs sm:text-sm flex flex-col items-center gap-1 transition shadow-sm active:scale-95">
+            <span class="flex items-center gap-1.5"><i class="fa-solid fa-check"></i> Acertei <kbd class="text-[10px] bg-emerald-200/50 dark:bg-emerald-900 px-1 rounded">[3]</kbd></span>
+            <span id="nextIntervalHint" class="text-[10px] font-normal text-emerald-600 text-center">+3 dias</span>
           </button>
         </div>
       </section>
@@ -928,7 +934,7 @@
 
         const payload = {
           app: 'FlashCards Hub',
-          version: '3.2',
+          version: '3.3',
           updatedAt: new Date().toISOString(),
           subjects: appData.subjects,
           cards: appData.cards
@@ -1311,6 +1317,7 @@
     // CONFIGURAÇÃO SRS & ESTADO DA APLICAÇÃO
     // ==========================================
     const MAX_INTERVAL_DAYS = 45;
+    const FIRST_GOOD_INTERVAL_DAYS = 3;
 
     let appData = {
       subjects: [
@@ -1800,7 +1807,6 @@
           alert('Parabéns! Todos os cards novos e vencidos de hoje nesta seleção já foram concluídos.\n\nSe quiser continuar estudando os cartões futuros, use "Ordem de Espaçamento" ou "Todos".');
           return;
         }
-        // Ordena: primeiro os já estudados e vencidos (mais atrasados primeiro), depois os novos (zerados)
         sessionQueue = dueViews.sort((a, b) => {
           const repsA = a.srsState.reps || 0;
           const repsB = b.srsState.reps || 0;
@@ -1812,7 +1818,6 @@
         });
         if (modeBadge) modeBadge.innerText = 'Revisar Hoje';
       } else if (mode === 'spaced') {
-        // Ordena por ordem de espaçamento: menor intervalo / vencimento mais próximo primeiro
         sessionQueue = [...scopedViews].sort((a, b) => {
           const intA = a.srsState.interval || 0;
           const intB = b.srsState.interval || 0;
@@ -1823,7 +1828,6 @@
         });
         if (modeBadge) modeBadge.innerText = 'Ordem de Espaçamento';
       } else {
-        // Prática Livre: todos embaralhados
         sessionQueue = shuffleArray([...scopedViews]);
         if (modeBadge) modeBadge.innerText = 'Prática Livre (Todos)';
       }
@@ -1880,9 +1884,10 @@
       const intervalInfo = item.srsState.reps > 0 ? ` • Intervalo: ${item.srsState.interval}d` : ' • Novo';
       document.getElementById('cardIntervalHint').innerText = `Repetições: ${item.srsState.reps}${intervalInfo}`;
 
-      let nextDays = 2;
+      let nextDays = FIRST_GOOD_INTERVAL_DAYS;
       if (item.srsState.reps > 0) {
-        nextDays = Math.min(Math.round(item.srsState.interval * (item.srsState.easeFactor || 2.5)), MAX_INTERVAL_DAYS);
+        const baseInterval = item.srsState.interval > 0 ? item.srsState.interval : 1;
+        nextDays = Math.min(Math.round(baseInterval * (item.srsState.easeFactor || 2.5)), MAX_INTERVAL_DAYS);
       }
       document.getElementById('nextIntervalHint').innerText = nextDays >= MAX_INTERVAL_DAYS ? `+${MAX_INTERVAL_DAYS} dias (máx)` : `+${nextDays} dias`;
 
@@ -1904,7 +1909,7 @@
       }
     }
 
-    function handleSRS(success) {
+    function handleSRS(rating) {
       if (!isFlipped) return;
       const currentItem = sessionQueue[currentSessionIndex];
       const cardRef = appData.cards.find(c => c.id === currentItem.cardId);
@@ -1924,19 +1929,30 @@
 
         if (!state.stats) state.stats = { correct: 0, incorrect: 0 };
 
-        if (success) {
+        if (rating === 'good') {
+          // Acertei: 3 dias no primeiro acerto, depois multiplica até o teto de 45 dias
           state.stats.correct += 1;
           if (state.reps === 0) {
-            state.interval = 2;
+            state.interval = FIRST_GOOD_INTERVAL_DAYS;
           } else {
-            const multiplied = Math.round(state.interval * (state.easeFactor || 2.5));
+            const baseInterval = state.interval > 0 ? state.interval : 1;
+            const multiplied = Math.round(baseInterval * (state.easeFactor || 2.5));
             state.interval = Math.min(multiplied, MAX_INTERVAL_DAYS);
           }
           state.reps += 1;
           const nextDate = new Date();
           nextDate.setDate(nextDate.getDate() + state.interval);
           state.dueDate = nextDate.toISOString();
+        } else if (rating === 'hard') {
+          // Mais ou Menos: joga o cartão para o dia seguinte (+1 dia)
+          state.stats.correct += 1;
+          state.interval = 1;
+          state.reps = Math.max(1, (state.reps || 0) + 1);
+          const nextDate = new Date();
+          nextDate.setDate(nextDate.getDate() + 1);
+          state.dueDate = nextDate.toISOString();
         } else {
+          // Errei: zera espaçamento e joga para o fim da fila da sessão
           state.stats.incorrect += 1;
           state.reps = 0;
           state.interval = 0;
@@ -2230,7 +2246,7 @@
     function downloadFullBackupJSON() {
       const backupPayload = {
         app: "FlashCards Hub",
-        version: "3.2",
+        version: "3.3",
         storageEngine: "IndexedDB",
         exportedAt: new Date().toISOString(),
         subjects: appData.subjects,
@@ -2946,9 +2962,11 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
           e.preventDefault();
           toggleStudyCardFlip();
         } else if (e.key === '1') {
-          handleSRS(false);
+          handleSRS('again');
         } else if (e.key === '2') {
-          handleSRS(true);
+          handleSRS('hard');
+        } else if (e.key === '3') {
+          handleSRS('good');
         } else if (e.key.toLowerCase() === 'e') {
           openEditCurrentSessionCard();
         }
