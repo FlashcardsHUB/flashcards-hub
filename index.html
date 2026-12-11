@@ -106,20 +106,25 @@
 
       <!-- Card Rápido de Sessão -->
       <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white rounded-2xl p-4 shadow-md flex flex-col gap-3">
-        <div class="flex justify-between items-center">
-          <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Revisão do Dia</span>
-          <span id="dueTodayCounter" class="bg-amber-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-full">0 pendentes</span>
+        <div class="flex justify-between items-center gap-2">
+          <span id="sidebarSessionScope" class="text-xs font-bold uppercase tracking-wider text-indigo-200 truncate">Revisão: Acervo Geral</span>
+          <span id="dueTodayCounter" class="bg-amber-400 text-slate-950 font-black text-xs px-2 py-0.5 rounded-full flex-shrink-0">0 pendentes</span>
         </div>
-        <p class="text-xs text-slate-300 leading-relaxed">
-          Armazenamento seguro em <strong>IndexedDB</strong> com compressão de imagens via Canvas. Limite teto SRS: <strong>45 dias</strong>.
+        <p id="dueBreakdownText" class="text-[11px] text-slate-300 leading-relaxed">
+          0 novos (zerados) + 0 vencidos hoje na seleção atual. Limite SRS: <strong>45 dias</strong>.
         </p>
-        <div class="grid grid-cols-2 gap-2 mt-1">
-          <button onclick="startSession('due')" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-bolt"></i> Revisar Hoje
+        <div class="flex flex-col gap-2 mt-1">
+          <button onclick="startSession('due')" class="w-full px-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-sm">
+            <i class="fa-solid fa-bolt"></i> Revisar Hoje (Novos + Vencidos)
           </button>
-          <button onclick="startSession('all')" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
-            <i class="fa-solid fa-shuffle"></i> Prática Livre
-          </button>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="startSession('spaced')" title="Estudar todos da seleção ordenados pelo menor espaçamento/vencimento" class="px-2.5 py-2 rounded-xl bg-indigo-500/30 hover:bg-indigo-500/40 border border-indigo-400/30 text-white font-semibold text-[11px] flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-arrow-down-short-wide"></i> Por Espaçamento
+            </button>
+            <button onclick="startSession('all')" title="Estudar todos os cards da seleção embaralhados" class="px-2.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-[11px] flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-shuffle"></i> Prática Livre
+            </button>
+          </div>
         </div>
       </div>
     </aside>
@@ -129,6 +134,26 @@
 
       <!-- View 1: Repositório -->
       <section id="viewRepo" class="flex flex-col gap-4">
+        <!-- Barra de Ação Rápida de Estudo da Seleção Atual -->
+        <div class="bg-gradient-to-r from-indigo-600 to-indigo-800 text-white rounded-2xl p-4 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3">
+          <div class="min-w-0">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-200 block">Seleção Atual para Estudo</span>
+            <h2 id="activeFilterTitle" class="font-bold text-sm sm:text-base truncate">Todos os Flashcards</h2>
+            <p id="activeFilterStats" class="text-xs text-indigo-100 mt-0.5">0 novos • 0 vencidos hoje • 0 no total</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 w-full lg:w-auto">
+            <button onclick="startSession('due')" class="flex-1 sm:flex-none px-3.5 py-2 rounded-xl bg-amber-400 hover:bg-amber-500 text-slate-950 font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-sm">
+              <i class="fa-solid fa-bolt"></i> Revisar Hoje (<span id="topDueBadge">0</span>)
+            </button>
+            <button onclick="startSession('spaced')" class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-arrow-down-short-wide"></i> Ordem de Espaçamento
+            </button>
+            <button onclick="startSession('all')" class="flex-1 sm:flex-none px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+              <i class="fa-solid fa-shuffle"></i> Todos (<span id="topTotalBadge">0</span>)
+            </button>
+          </div>
+        </div>
+
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
           <div class="relative w-full sm:w-80">
             <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-xs"></i>
@@ -226,6 +251,8 @@
           </button>
           
           <div class="flex items-center gap-3">
+            <span id="sessionModeBadge" class="hidden sm:inline-block text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">Modo</span>
+
             <button onclick="openEditCurrentSessionCard()" title="Editar este Flashcard" class="px-2.5 py-1 text-xs font-semibold rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 hover:text-indigo-600 transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700">
               <i class="fa-solid fa-pen-to-square text-indigo-500"></i> <span>Editar Card</span>
             </button>
@@ -317,7 +344,6 @@
       </div>
 
       <div class="py-4 space-y-4 overflow-y-auto custom-scroll">
-        <!-- Credenciais locais -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
@@ -350,7 +376,6 @@
           </div>
         </div>
 
-        <!-- Ações de Sincronização -->
         <div class="p-4 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-200 dark:border-indigo-900 space-y-3">
           <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300 block">
             <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Ações Diretas
@@ -399,7 +424,6 @@
       </div>
 
       <div class="py-4 space-y-4 overflow-y-auto custom-scroll">
-        <!-- 1. Exportação com Seleção -->
         <div class="p-4 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-700 dark:text-indigo-300">
@@ -431,7 +455,6 @@
           </div>
         </div>
 
-        <!-- 2. Backup Completo -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col gap-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
             <i class="fa-solid fa-database mr-1"></i> 2. Backup Completo do Sistema
@@ -449,7 +472,6 @@
           </div>
         </div>
 
-        <!-- 3. Restaurar Backup -->
         <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col gap-2">
           <span class="text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
             <i class="fa-solid fa-upload mr-1"></i> 3. Restaurar Backup (.json)
@@ -510,7 +532,6 @@
           </div>
           <textarea id="editCardFront" rows="3" class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500"></textarea>
           
-          <!-- Imagem da Frente (Edição) -->
           <div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col gap-1.5">
             <div class="flex justify-between items-center text-[10px] font-bold uppercase text-slate-400">
               <span><i class="fa-regular fa-image mr-1"></i> Figura da Frente / Pergunta (Compressão automática)</span>
@@ -530,7 +551,6 @@
           <label class="text-[11px] font-bold uppercase text-slate-400">Resposta / Justificativa</label>
           <textarea id="editCardBack" rows="2" class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500"></textarea>
           
-          <!-- Imagem do Verso (Edição) -->
           <div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col gap-1.5">
             <div class="flex justify-between items-center text-[10px] font-bold uppercase text-slate-400">
               <span><i class="fa-regular fa-image mr-1"></i> Figura do Verso / Resposta (Compressão automática)</span>
@@ -629,8 +649,6 @@
       </div>
 
       <div class="py-4 flex-1 flex flex-col gap-4 overflow-y-auto custom-scroll">
-        
-        <!-- Bloco 1: Upload de Arquivo CSV Nativo do NotebookLM -->
         <div class="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900 flex flex-col gap-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
@@ -657,14 +675,12 @@
           </div>
         </div>
 
-        <!-- Divisor -->
         <div class="relative flex py-1 items-center">
           <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
           <span class="flex-shrink mx-3 text-[10px] font-bold uppercase text-slate-400">OU COLE O TEXTO / JSON ABAIXO</span>
           <div class="flex-grow border-t border-slate-200 dark:border-slate-800"></div>
         </div>
 
-        <!-- Bloco 2: Colagem de JSON ou CSV em texto -->
         <div class="flex flex-col gap-2">
           <div class="flex items-center justify-between text-xs text-slate-500">
             <span>Opção 2: Colar resposta JSON ou CSV manualmente:</span>
@@ -674,7 +690,6 @@
           </div>
           <textarea id="importTextarea" rows="6" placeholder='Cole aqui o bloco JSON gerado pelo prompt ou linhas em formato Frente,Verso...' class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-emerald-500"></textarea>
         </div>
-
       </div>
 
       <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex justify-end gap-2">
@@ -722,7 +737,6 @@
           </div>
           <textarea id="modalCardFront" rows="3" placeholder="Ex: No efeito talude, a proa sofre {{c1::repulsão (bank cushion)}} em relação à margem." class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500"></textarea>
           
-          <!-- Upload de Imagem para Frente -->
           <div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col gap-1.5">
             <div class="flex justify-between items-center text-[10px] font-bold uppercase text-slate-400">
               <span><i class="fa-regular fa-image mr-1"></i> Adicionar Figura na Frente (Compressão automática)</span>
@@ -740,7 +754,6 @@
           <label class="text-[11px] font-bold uppercase text-slate-400">Resposta / Verso</label>
           <textarea id="modalCardBack" rows="2" placeholder="Resposta direta ou justificativa..." class="w-full mt-1 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs focus:ring-2 focus:ring-indigo-500"></textarea>
           
-          <!-- Upload de Imagem para Verso -->
           <div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-col gap-1.5">
             <div class="flex justify-between items-center text-[10px] font-bold uppercase text-slate-400">
               <span><i class="fa-regular fa-image mr-1"></i> Adicionar Figura no Verso (Compressão automática)</span>
@@ -903,7 +916,6 @@
           'Content-Type': 'application/json'
         };
 
-        // 1. Busca SHA atual do arquivo (necessário para sobrescrever no GitHub)
         let sha = null;
         const getRes = await fetch(apiUrl, { headers });
         if (getRes.ok) {
@@ -914,10 +926,9 @@
           throw new Error(errData.message || `Erro HTTP ${getRes.status} ao verificar arquivo.`);
         }
 
-        // 2. Monta o JSON completo para publicação
         const payload = {
           app: 'FlashCards Hub',
-          version: '3.1',
+          version: '3.2',
           updatedAt: new Date().toISOString(),
           subjects: appData.subjects,
           cards: appData.cards
@@ -1390,6 +1401,7 @@
         navRepo.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-300 transition';
         navStats.className = 'px-2.5 sm:px-3 py-1.5 text-xs font-bold rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 transition';
         renderCardList();
+        updateDueCounters();
       } else if (viewName === 'stats') {
         viewRepo.classList.add('hidden');
         viewStats.classList.remove('hidden');
@@ -1536,6 +1548,7 @@
       }
       renderSubjectsList();
       renderCardList();
+      updateDueCounters();
     }
 
     // --- REPOSITÓRIO DE CARDS ---
@@ -1550,6 +1563,8 @@
         const matchesSearch = (c.front || '').toLowerCase().includes(search) || (c.back && c.back.toLowerCase().includes(search));
         return matchesSubject && matchesSubtopic && matchesSearch;
       });
+
+      document.getElementById('repoSubtitle').innerText = `Mostrando ${filtered.length} flashcard(s)`;
 
       if (filtered.length === 0) {
         grid.innerHTML = `
@@ -1707,46 +1722,110 @@
       return views;
     }
 
-    function updateDueCounters() {
-      let dueCount = 0;
-      const now = new Date();
-
-      appData.cards.forEach(c => {
-        const views = buildStudyViews(c);
-        views.forEach(v => {
-          if (!v.srsState.dueDate || new Date(v.srsState.dueDate) <= now) {
-            dueCount++;
-          }
-        });
-      });
-
-      document.getElementById('dueTodayCounter').innerText = `${dueCount} pendentes`;
-    }
-
-    function startSession(mode) {
-      const allViews = [];
+    function getFilteredViews() {
+      const views = [];
       appData.cards.forEach(c => {
         const matchesSub = currentFilter.subjectId === 'all' || c.subjectId === currentFilter.subjectId;
         const matchesTop = currentFilter.subtopicId === 'all' || c.subtopicId === currentFilter.subtopicId;
         if (matchesSub && matchesTop) {
-          allViews.push(...buildStudyViews(c));
+          views.push(...buildStudyViews(c));
+        }
+      });
+      return views;
+    }
+
+    function isViewDueToday(view, endOfToday) {
+      const s = view.srsState || {};
+      if (!s.reps || s.reps === 0) return true;
+      if (!s.dueDate) return true;
+      return new Date(s.dueDate) <= endOfToday;
+    }
+
+    function updateDueCounters() {
+      const endOfToday = new Date();
+      endOfToday.setHours(23, 59, 59, 999);
+
+      const scopedViews = getFilteredViews();
+      let newCount = 0;
+      let dueRevCount = 0;
+
+      scopedViews.forEach(v => {
+        const s = v.srsState || {};
+        if (!s.reps || s.reps === 0) {
+          newCount++;
+        } else if (!s.dueDate || new Date(s.dueDate) <= endOfToday) {
+          dueRevCount++;
         }
       });
 
-      if (allViews.length === 0) {
+      const totalDue = newCount + dueRevCount;
+
+      let scopeLabel = 'Todos os Flashcards';
+      if (currentFilter.subjectId !== 'all') {
+        const sub = appData.subjects.find(s => s.id === currentFilter.subjectId);
+        if (sub) {
+          scopeLabel = sub.name;
+          if (currentFilter.subtopicId !== 'all') {
+            const top = sub.subtopics.find(t => t.id === currentFilter.subtopicId);
+            if (top) scopeLabel += ` > ${top.name}`;
+          }
+        }
+      }
+
+      document.getElementById('dueTodayCounter').innerText = `${totalDue} pendentes`;
+      document.getElementById('sidebarSessionScope').innerText = currentFilter.subjectId === 'all' ? 'Revisão: Acervo Geral' : `Revisão: ${scopeLabel}`;
+      document.getElementById('dueBreakdownText').innerHTML = `<strong>${newCount}</strong> novos (zerados) + <strong>${dueRevCount}</strong> vencidos hoje na seleção. Limite SRS: <strong>45 dias</strong>.`;
+
+      document.getElementById('activeFilterTitle').innerText = scopeLabel;
+      document.getElementById('activeFilterStats').innerText = `${newCount} novos (zerados) • ${dueRevCount} vencidos hoje • ${scopedViews.length} visões no total`;
+      document.getElementById('topDueBadge').innerText = totalDue;
+      document.getElementById('topTotalBadge').innerText = scopedViews.length;
+    }
+
+    function startSession(mode) {
+      const scopedViews = getFilteredViews();
+
+      if (scopedViews.length === 0) {
         alert('Não há flashcards nesta seleção.');
         return;
       }
 
+      const endOfToday = new Date();
+      endOfToday.setHours(23, 59, 59, 999);
+      const modeBadge = document.getElementById('sessionModeBadge');
+
       if (mode === 'due') {
-        const now = new Date();
-        sessionQueue = allViews.filter(v => !v.srsState.dueDate || new Date(v.srsState.dueDate) <= now);
-        if (sessionQueue.length === 0) {
-          alert('Parabéns! Todos os cards selecionados estão em dia.');
+        const dueViews = scopedViews.filter(v => isViewDueToday(v, endOfToday));
+        if (dueViews.length === 0) {
+          alert('Parabéns! Todos os cards novos e vencidos de hoje nesta seleção já foram concluídos.\n\nSe quiser continuar estudando os cartões futuros, use "Ordem de Espaçamento" ou "Todos".');
           return;
         }
+        // Ordena: primeiro os já estudados e vencidos (mais atrasados primeiro), depois os novos (zerados)
+        sessionQueue = dueViews.sort((a, b) => {
+          const repsA = a.srsState.reps || 0;
+          const repsB = b.srsState.reps || 0;
+          if (repsA > 0 && repsB === 0) return -1;
+          if (repsA === 0 && repsB > 0) return 1;
+          const dateA = a.srsState.dueDate ? new Date(a.srsState.dueDate).getTime() : 0;
+          const dateB = b.srsState.dueDate ? new Date(b.srsState.dueDate).getTime() : 0;
+          return dateA - dateB;
+        });
+        if (modeBadge) modeBadge.innerText = 'Revisar Hoje';
+      } else if (mode === 'spaced') {
+        // Ordena por ordem de espaçamento: menor intervalo / vencimento mais próximo primeiro
+        sessionQueue = [...scopedViews].sort((a, b) => {
+          const intA = a.srsState.interval || 0;
+          const intB = b.srsState.interval || 0;
+          if (intA !== intB) return intA - intB;
+          const dateA = a.srsState.dueDate ? new Date(a.srsState.dueDate).getTime() : 0;
+          const dateB = b.srsState.dueDate ? new Date(b.srsState.dueDate).getTime() : 0;
+          return dateA - dateB;
+        });
+        if (modeBadge) modeBadge.innerText = 'Ordem de Espaçamento';
       } else {
-        sessionQueue = shuffleArray([...allViews]);
+        // Prática Livre: todos embaralhados
+        sessionQueue = shuffleArray([...scopedViews]);
+        if (modeBadge) modeBadge.innerText = 'Prática Livre (Todos)';
       }
 
       currentSessionIndex = 0;
@@ -1798,7 +1877,8 @@
         backImg.src = '';
       }
 
-      document.getElementById('cardIntervalHint').innerText = `Repetições anteriores: ${item.srsState.reps}`;
+      const intervalInfo = item.srsState.reps > 0 ? ` • Intervalo: ${item.srsState.interval}d` : ' • Novo';
+      document.getElementById('cardIntervalHint').innerText = `Repetições: ${item.srsState.reps}${intervalInfo}`;
 
       let nextDays = 2;
       if (item.srsState.reps > 0) {
@@ -2150,7 +2230,7 @@
     function downloadFullBackupJSON() {
       const backupPayload = {
         app: "FlashCards Hub",
-        version: "3.1",
+        version: "3.2",
         storageEngine: "IndexedDB",
         exportedAt: new Date().toISOString(),
         subjects: appData.subjects,
@@ -2735,7 +2815,13 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
     function populateModalSelects() {
       const selSub = document.getElementById('modalCardSubject');
       selSub.innerHTML = appData.subjects.map(s => `<option value="${s.id}">${escapeHtml(s.name)}</option>`).join('');
+      if (currentFilter.subjectId !== 'all') {
+        selSub.value = currentFilter.subjectId;
+      }
       updateModalSubtopics();
+      if (currentFilter.subtopicId !== 'all') {
+        document.getElementById('modalCardSubtopic').value = currentFilter.subtopicId;
+      }
     }
 
     function updateModalSubtopics() {
