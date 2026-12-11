@@ -934,7 +934,7 @@
 
         const payload = {
           app: 'FlashCards Hub',
-          version: '3.3',
+          version: '3.4',
           updatedAt: new Date().toISOString(),
           subjects: appData.subjects,
           cards: appData.cards
@@ -1120,10 +1120,14 @@
           }
 
           const cardType = (rawCard.type || rawCard.tipo || 'basico').toLowerCase();
-          const frontText = rawCard.front ?? rawCard.frente ?? '';
+          let frontText = rawCard.front ?? rawCard.frente ?? '';
           const backText = rawCard.back ?? rawCard.verso ?? '';
 
           if (!frontText.trim()) return;
+
+          if (/\{\{(?!c\d+::)(.*?)\}\}/.test(frontText)) {
+            frontText = frontText.replace(/\{\{(?!c\d+::)(.*?)\}\}/g, '{{c1::$1}}');
+          }
 
           const cardId = rawCard.id || ('card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5));
           if (targetData.cards.some(c => c.id === cardId)) return;
@@ -1503,7 +1507,7 @@
       document.getElementById('badge-total-cards').innerText = appData.cards.length;
     }
 
-    function deleteSubject(subjectId) {
+    async function deleteSubject(subjectId) {
       const subject = appData.subjects.find(s => s.id === subjectId);
       if (!subject) return;
 
@@ -1516,14 +1520,14 @@
           currentFilter = { subjectId: 'all', subtopicId: 'all' };
         }
 
-        saveState();
+        await saveState();
         renderSubjectsList();
         renderCardList();
         if (!document.getElementById('viewStats').classList.contains('hidden')) renderAnalytics();
       }
     }
 
-    function deleteSubtopic(subjectId, subtopicId) {
+    async function deleteSubtopic(subjectId, subtopicId) {
       const subject = appData.subjects.find(s => s.id === subjectId);
       if (!subject) return;
       const subtopic = subject.subtopics.find(t => t.id === subtopicId);
@@ -1538,7 +1542,7 @@
           currentFilter.subtopicId = 'all';
         }
 
-        saveState();
+        await saveState();
         renderSubjectsList();
         renderCardList();
         if (!document.getElementById('viewStats').classList.contains('hidden')) renderAnalytics();
@@ -1641,10 +1645,10 @@
       return s.interval >= MAX_INTERVAL_DAYS ? `<span class="text-purple-500 font-bold">Em 45d (máx)</span>` : `Em ${s.interval}d (${s.reps} rev)`;
     }
 
-    function deleteCard(id) {
+    async function deleteCard(id) {
       if (confirm('Tem certeza que deseja remover este cartão?')) {
         appData.cards = appData.cards.filter(c => c.id !== id);
-        saveState();
+        await saveState();
         renderSubjectsList();
         renderCardList();
       }
@@ -1654,6 +1658,7 @@
     function buildStudyViews(card) {
       const views = [];
       if (card.type === 'basico') {
+        if (!card.srs) card.srs = resetSrsState();
         views.push({
           cardId: card.id,
           type: 'basico',
@@ -1664,10 +1669,17 @@
           frontImage: card.frontImage || '',
           backImage: card.backImage || '',
           srsKey: 'srs',
-          srsState: card.srs || resetSrsState()
+          srsState: card.srs
         });
         return views;
       }
+
+      // Normaliza {{termo}} sem c1:: para {{c1::termo}} para manter chave única no SRS
+      if (/\{\{(?!c\d+::)(.*?)\}\}/.test(card.front)) {
+        card.front = card.front.replace(/\{\{(?!c\d+::)(.*?)\}\}/g, '{{c1::$1}}');
+      }
+
+      if (!card.clozeStates) card.clozeStates = {};
 
       const clozeRegex = /\{\{(c\d+)::(.*?)\}\}/g;
       const markers = new Set();
@@ -1677,22 +1689,28 @@
       }
 
       if (markers.size === 0) {
+        if (!card.clozeStates.c1) card.clozeStates.c1 = resetSrsState();
         views.push({
           cardId: card.id,
           type: 'cloze',
+          clozeTag: 'c1',
           subtopicId: card.subtopicId,
           subjectId: card.subjectId,
-          frontText: card.front.replace(/\{\{(.*?)\}\}/g, '<span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200 px-2 py-0.5 rounded font-bold">[ ... ]</span>'),
-          backText: card.front.replace(/\{\{(.*?)\}\}/g, '<span class="bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200 px-2 py-0.5 rounded font-bold">$1</span>') + (card.back ? `<div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 font-normal italic">${card.back}</div>` : ''),
+          frontText: card.front,
+          backText: card.front + (card.back ? `<div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 font-normal italic">${escapeHtml(card.back)}</div>` : ''),
           frontImage: card.frontImage || '',
           backImage: card.backImage || '',
           srsKey: 'c1',
-          srsState: (card.clozeStates && card.clozeStates.c1) || resetSrsState()
+          srsState: card.clozeStates.c1
         });
         return views;
       }
 
       markers.forEach(tag => {
+        if (!card.clozeStates[tag]) {
+          card.clozeStates[tag] = resetSrsState();
+        }
+
         const frontText = card.front.replace(/\{\{(c\d+)::(.*?)\}\}/g, (m, cTag, text) => {
           if (cTag === tag) {
             return '<span class="bg-indigo-100 text-indigo-800 dark:bg-indigo-950 dark:text-indigo-200 px-2.5 py-0.5 rounded-lg font-bold border border-indigo-300 dark:border-indigo-700">[ ... ]</span>';
@@ -1709,8 +1727,6 @@
 
         const backText = revealedPhrase + (card.back ? `<div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 font-normal italic">${escapeHtml(card.back)}</div>` : '');
 
-        const srsState = (card.clozeStates && card.clozeStates[tag]) || resetSrsState();
-
         views.push({
           cardId: card.id,
           type: 'cloze',
@@ -1722,7 +1738,7 @@
           frontImage: card.frontImage || '',
           backImage: card.backImage || '',
           srsKey: tag,
-          srsState
+          srsState: card.clozeStates[tag]
         });
       });
 
@@ -1909,7 +1925,7 @@
       }
     }
 
-    function handleSRS(rating) {
+    async function handleSRS(rating) {
       if (!isFlipped) return;
       const currentItem = sessionQueue[currentSessionIndex];
       const cardRef = appData.cards.find(c => c.id === currentItem.cardId);
@@ -1921,10 +1937,11 @@
           state = cardRef.srs;
         } else {
           if (!cardRef.clozeStates) cardRef.clozeStates = {};
-          if (!cardRef.clozeStates[currentItem.srsKey]) {
-            cardRef.clozeStates[currentItem.srsKey] = resetSrsState();
+          const key = currentItem.srsKey || currentItem.clozeTag || 'c1';
+          if (!cardRef.clozeStates[key]) {
+            cardRef.clozeStates[key] = resetSrsState();
           }
-          state = cardRef.clozeStates[currentItem.srsKey];
+          state = cardRef.clozeStates[key];
         }
 
         if (!state.stats) state.stats = { correct: 0, incorrect: 0 };
@@ -1959,14 +1976,16 @@
           state.dueDate = new Date().toISOString();
           sessionQueue.push(currentItem);
         }
-        saveState();
+
+        await saveState();
       }
 
       currentSessionIndex++;
       loadCardInSession();
     }
 
-    function exitStudySession() {
+    async function exitStudySession() {
+      await saveState();
       document.getElementById('viewStudy').classList.add('hidden');
       switchView('repo');
       updateDueCounters();
@@ -2051,7 +2070,7 @@
       document.getElementById('modalEditCard').classList.add('hidden');
     }
 
-    function saveEditedCard() {
+    async function saveEditedCard() {
       const cardId = document.getElementById('editCardId').value;
       const card = appData.cards.find(c => c.id === cardId);
       if (!card) return;
@@ -2086,7 +2105,7 @@
         }
       }
 
-      saveState();
+      await saveState();
       closeEditModal();
       renderSubjectsList();
       renderCardList();
@@ -2246,7 +2265,7 @@
     function downloadFullBackupJSON() {
       const backupPayload = {
         app: "FlashCards Hub",
-        version: "3.3",
+        version: "3.4",
         storageEngine: "IndexedDB",
         exportedAt: new Date().toISOString(),
         subjects: appData.subjects,
@@ -2617,6 +2636,10 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
     }
 
     function createCardObject(subjectId, subtopicId, tipo, frente, verso, frontImg = '', backImg = '') {
+      if (/\{\{(?!c\d+::)(.*?)\}\}/.test(frente)) {
+        frente = frente.replace(/\{\{(?!c\d+::)(.*?)\}\}/g, '{{c1::$1}}');
+      }
+
       if (tipo === 'cloze' || frente.includes('{{')) {
         return {
           id: 'card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5),
@@ -2884,7 +2907,7 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
       textarea.focus();
     }
 
-    function saveNewCard() {
+    async function saveNewCard() {
       const subjectId = document.getElementById('modalCardSubject').value;
       const subtopicId = document.getElementById('modalCardSubtopic').value;
       const front = document.getElementById('modalCardFront').value.trim();
@@ -2896,7 +2919,7 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
 
       appData.cards.push(createCardObject(subjectId, subtopicId, modalActiveType, front, back, frontImg, backImg));
 
-      saveState();
+      await saveState();
       closeNewCardModal();
       renderSubjectsList();
       renderCardList();
@@ -2910,7 +2933,7 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
     function closeNewSubjectModal() {
       document.getElementById('modalNewSubject').classList.add('hidden');
     }
-    function saveNewSubject() {
+    async function saveNewSubject() {
       const name = document.getElementById('newSubjectName').value.trim();
       if (!name) return;
       appData.subjects.push({
@@ -2918,7 +2941,7 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
         name,
         subtopics: [{ id: 'top-' + Date.now(), name: 'Geral' }]
       });
-      saveState();
+      await saveState();
       closeNewSubjectModal();
       renderSubjectsList();
     }
@@ -2932,7 +2955,7 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
     function closeNewSubtopicModal() {
       document.getElementById('modalNewSubtopic').classList.add('hidden');
     }
-    function saveNewSubtopic() {
+    async function saveNewSubtopic() {
       const subjectId = document.getElementById('targetSubjectIdForSubtopic').value;
       const name = document.getElementById('newSubtopicName').value.trim();
       if (!name) return;
@@ -2940,7 +2963,7 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
       const subject = appData.subjects.find(s => s.id === subjectId);
       if (subject) {
         subject.subtopics.push({ id: 'top-' + Date.now(), name });
-        saveState();
+        await saveState();
         closeNewSubtopicModal();
         renderSubjectsList();
       }
