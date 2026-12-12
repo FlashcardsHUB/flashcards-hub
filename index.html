@@ -392,7 +392,7 @@
             <i class="fa-solid fa-cloud-arrow-up"></i> Enviar Meus Baralhos para o GitHub (baralhos-padrao.json)
           </button>
           <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-            Atualiza imediatamente o arquivo <code>baralhos-padrao.json</code> no seu repositório. Em ~1 minuto, qualquer pessoa que abrir seu link (ou clicar em "Puxar Novos Cards") recebe seus baralhos atualizados.
+            Atualiza imediatamente o arquivo <code>baralhos-padrao.json</code> no seu repositório. Reconhece cards novos, alterados e subtópicos mantendo o seu progresso SRS intacto.
           </p>
 
           <div class="border-t border-indigo-200/60 dark:border-indigo-900 pt-2.5 flex gap-2">
@@ -934,7 +934,7 @@
 
         const payload = {
           app: 'FlashCards Hub',
-          version: '3.4',
+          version: '3.5',
           updatedAt: new Date().toISOString(),
           subjects: appData.subjects,
           cards: appData.cards
@@ -987,7 +987,7 @@
         }
 
         if (!remoteData) {
-          const pubRes = await fetch(DEFAULT_DECK_FILE + '?t=' + Date.now());
+          const pubRes = await fetch(DEFAULT_DECK_FILE + '?t=' + Date.now(), { cache: 'no-store' });
           if (!pubRes.ok) throw new Error('Arquivo não encontrado no servidor.');
           remoteData = await pubRes.json();
         }
@@ -997,13 +997,18 @@
           appData = { subjects: [], cards: [] };
         }
 
-        const added = normalizeImportedPayload(remoteData, appData, mode === 'replace');
+        const stats = normalizeImportedPayload(remoteData, appData, mode === 'replace');
         await saveState();
         renderSubjectsList();
         renderCardList();
-        showGhStatus(mode === 'replace'
-          ? `Acervo substituído! ${appData.cards.length} flashcards carregados.`
-          : `Mesclagem concluída! ${added} novo(s) card(s) adicionado(s).`);
+
+        if (mode === 'replace') {
+          showGhStatus(`Acervo substituído! ${appData.cards.length} flashcards carregados.`);
+        } else {
+          showGhStatus(
+            `Sincronizado! +${stats.added} novo(s), ${stats.updated} alterado(s), ${stats.newSubtopics} novo(s) subtópico(s).`
+          );
+        }
       } catch (err) {
         showGhStatus('Erro ao baixar: ' + err.message, true);
       }
@@ -1060,7 +1065,7 @@
     };
 
     // ==========================================
-    // NORMALIZAÇÃO & ZERAGEM DE PROGRESSO SRS
+    // NORMALIZAÇÃO & SINCRONIZAÇÃO INTELIGENTE
     // ==========================================
     function resetSrsState() {
       return {
@@ -1072,87 +1077,221 @@
       };
     }
 
-    function normalizeImportedPayload(imported, targetData, resetProgress = false) {
-      if (imported.subjects && Array.isArray(imported.subjects)) {
-        imported.subjects.forEach(newSub => {
-          let existingSub = targetData.subjects.find(s => s.name.toLowerCase() === newSub.name.toLowerCase());
-          if (!existingSub) {
-            targetData.subjects.push({
-              id: newSub.id || ('sub-' + Date.now() + Math.random().toString(36).substr(2, 3)),
-              name: newSub.name,
-              subtopics: Array.isArray(newSub.subtopics) ? [...newSub.subtopics] : []
-            });
-          } else if (Array.isArray(newSub.subtopics)) {
-            newSub.subtopics.forEach(newTop => {
-              if (!existingSub.subtopics.some(t => t.name.toLowerCase() === newTop.name.toLowerCase())) {
-                existingSub.subtopics.push({
-                  id: newTop.id || ('top-' + Date.now() + Math.random().toString(36).substr(2, 3)),
-                  name: newTop.name
-                });
-              }
-            });
-          }
-        });
+    function ensureClozeStates(existingStates, frontText, resetProgress) {
+      const base = (!resetProgress && existingStates && typeof existingStates === 'object')
+        ? { ...existingStates }
+        : {};
+
+      const clozeRegex = /\{\{(c\d+)::(.*?)\}\}/g;
+      let match;
+      let foundAny = false;
+      while ((match = clozeRegex.exec(frontText)) !== null) {
+        foundAny = true;
+        const tag = match[1];
+        if (!base[tag]) {
+          base[tag] = resetSrsState();
+        }
       }
+      if (!foundAny) {
+        if (!base.c1) base.c1 = resetSrsState();
+        if (!base.c2) base.c2 = resetSrsState();
+      }
+      return base;
+    }
 
+    function normalizeImportedPayload(imported, targetData, resetProgress = false) {
       let addedCount = 0;
-      if (imported.cards && Array.isArray(imported.cards)) {
-        imported.cards.forEach(rawCard => {
-          let subjectId = rawCard.subjectId;
-          let subtopicId = rawCard.subtopicId;
+      let updatedCount = 0;
+      let newSubtopicsCount = 0;
 
-          const subjectExists = targetData.subjects.some(s => s.id === subjectId);
-          if (!subjectId || !subjectExists) {
-            const matName = (rawCard.materia || 'Geral').trim();
-            const topName = (rawCard.subtopico || 'Geral').trim();
-            let sub = targetData.subjects.find(s => s.name.toLowerCase() === matName.toLowerCase());
-            if (!sub) {
-              sub = { id: 'sub-' + Date.now() + Math.random().toString(36).substr(2, 3), name: matName, subtopics: [] };
-              targetData.subjects.push(sub);
+      // Aceita tanto { subjects, cards } quanto um array direto [ { id, materia, subtopico, ... } ]
+      const importedSubjects = Array.isArray(imported) ? [] : (Array.isArray(imported.subjects) ? imported.subjects : []);
+      const importedCards = Array.isArray(imported) ? imported : (Array.isArray(imported.cards) ? imported.cards : []);
+
+      // Mapeia IDs remotos de matérias e subtópicos para os IDs locais equivalentes (por ID ou por Nome)
+      const subjectIdMap = {};
+      const subtopicIdMap = {};
+
+      importedSubjects.forEach(newSub => {
+        if (!newSub || !newSub.name) return;
+        let existingSub = targetData.subjects.find(
+          s => (newSub.id && s.id === newSub.id) || s.name.trim().toLowerCase() === newSub.name.trim().toLowerCase()
+        );
+
+        if (!existingSub) {
+          existingSub = {
+            id: newSub.id || ('sub-' + Date.now() + Math.random().toString(36).substr(2, 3)),
+            name: newSub.name.trim(),
+            subtopics: []
+          };
+          targetData.subjects.push(existingSub);
+        }
+
+        if (newSub.id) subjectIdMap[newSub.id] = existingSub.id;
+
+        if (Array.isArray(newSub.subtopics)) {
+          newSub.subtopics.forEach(newTop => {
+            if (!newTop || !newTop.name) return;
+            let existingTop = existingSub.subtopics.find(
+              t => (newTop.id && t.id === newTop.id) || t.name.trim().toLowerCase() === newTop.name.trim().toLowerCase()
+            );
+
+            if (!existingTop) {
+              existingTop = {
+                id: newTop.id || ('top-' + Date.now() + Math.random().toString(36).substr(2, 3)),
+                name: newTop.name.trim()
+              };
+              existingSub.subtopics.push(existingTop);
+              newSubtopicsCount++;
             }
-            let top = sub.subtopics.find(t => t.name.toLowerCase() === topName.toLowerCase());
-            if (!top) {
-              top = { id: 'top-' + Date.now() + Math.random().toString(36).substr(2, 3), name: topName };
-              sub.subtopics.push(top);
-            }
-            subjectId = sub.id;
-            subtopicId = top.id;
+
+            if (newTop.id) subtopicIdMap[newTop.id] = existingTop.id;
+          });
+        }
+      });
+
+      // Processa cada card (insere novos e atualiza alterados preservando progresso SRS)
+      importedCards.forEach(rawCard => {
+        if (!rawCard) return;
+
+        let resolvedSubject = null;
+        let resolvedSubtopic = null;
+
+        // 1. Prioriza nomes explícitos (materia / subtopico) se vierem no JSON
+        if (rawCard.materia) {
+          const matName = String(rawCard.materia).trim();
+          resolvedSubject = targetData.subjects.find(s => s.name.trim().toLowerCase() === matName.toLowerCase());
+          if (!resolvedSubject) {
+            resolvedSubject = {
+              id: rawCard.subjectId || ('sub-' + Date.now() + Math.random().toString(36).substr(2, 3)),
+              name: matName,
+              subtopics: []
+            };
+            targetData.subjects.push(resolvedSubject);
           }
 
-          const cardType = (rawCard.type || rawCard.tipo || 'basico').toLowerCase();
-          let frontText = rawCard.front ?? rawCard.frente ?? '';
-          const backText = rawCard.back ?? rawCard.verso ?? '';
+          const topName = String(rawCard.subtopico || 'Geral').trim();
+          resolvedSubtopic = resolvedSubject.subtopics.find(t => t.name.trim().toLowerCase() === topName.toLowerCase());
+          if (!resolvedSubtopic) {
+            resolvedSubtopic = {
+              id: rawCard.subtopicId || ('top-' + Date.now() + Math.random().toString(36).substr(2, 3)),
+              name: topName
+            };
+            resolvedSubject.subtopics.push(resolvedSubtopic);
+            newSubtopicsCount++;
+          }
+        } else {
+          // 2. Caso contrário, resolve pelos IDs mapeados de subjects/subtopics
+          const mappedSubId = subjectIdMap[rawCard.subjectId] || rawCard.subjectId;
+          resolvedSubject = targetData.subjects.find(s => s.id === mappedSubId);
 
-          if (!frontText.trim()) return;
-
-          if (/\{\{(?!c\d+::)(.*?)\}\}/.test(frontText)) {
-            frontText = frontText.replace(/\{\{(?!c\d+::)(.*?)\}\}/g, '{{c1::$1}}');
+          if (!resolvedSubject) {
+            resolvedSubject = targetData.subjects.find(s => s.name.trim().toLowerCase() === 'geral');
+            if (!resolvedSubject) {
+              resolvedSubject = { id: 'sub-geral', name: 'Geral', subtopics: [] };
+              targetData.subjects.push(resolvedSubject);
+            }
           }
 
-          const cardId = rawCard.id || ('card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5));
-          if (targetData.cards.some(c => c.id === cardId)) return;
+          const mappedTopId = subtopicIdMap[rawCard.subtopicId] || rawCard.subtopicId;
+          resolvedSubtopic = resolvedSubject.subtopics.find(t => t.id === mappedTopId);
 
-          const normalizedCard = {
+          // Procura também se o subtópico remoto existia em outra matéria no payload e traz o nome
+          if (!resolvedSubtopic && rawCard.subtopicId) {
+            for (const s of importedSubjects) {
+              const foundTop = (s.subtopics || []).find(t => t.id === rawCard.subtopicId);
+              if (foundTop) {
+                resolvedSubtopic = resolvedSubject.subtopics.find(t => t.name.trim().toLowerCase() === foundTop.name.trim().toLowerCase());
+                if (!resolvedSubtopic) {
+                  resolvedSubtopic = { id: foundTop.id, name: foundTop.name.trim() };
+                  resolvedSubject.subtopics.push(resolvedSubtopic);
+                  newSubtopicsCount++;
+                }
+                break;
+              }
+            }
+          }
+
+          if (!resolvedSubtopic) {
+            resolvedSubtopic = resolvedSubject.subtopics[0];
+            if (!resolvedSubtopic) {
+              resolvedSubtopic = { id: 'top-' + Date.now() + Math.random().toString(36).substr(2, 3), name: 'Geral' };
+              resolvedSubject.subtopics.push(resolvedSubtopic);
+              newSubtopicsCount++;
+            }
+          }
+        }
+
+        const subjectId = resolvedSubject.id;
+        const subtopicId = resolvedSubtopic.id;
+
+        const rawType = String(rawCard.type || rawCard.tipo || 'basico').toLowerCase();
+        let frontText = String(rawCard.front ?? rawCard.frente ?? '');
+        const backText = String(rawCard.back ?? rawCard.verso ?? '');
+        const frontImage = rawCard.frontImage || '';
+        const backImage = rawCard.backImage || '';
+
+        if (!frontText.trim()) return;
+
+        if (/\{\{(?!c\d+::)(.*?)\}\}/.test(frontText)) {
+          frontText = frontText.replace(/\{\{(?!c\d+::)(.*?)\}\}/g, '{{c1::$1}}');
+        }
+
+        const normalizedType = (rawType === 'cloze' || frontText.includes('{{')) ? 'cloze' : 'basico';
+        const cardId = rawCard.id ? String(rawCard.id) : ('card-' + Date.now() + '-' + Math.random().toString(36).substr(2, 5));
+
+        const existingIndex = targetData.cards.findIndex(c => String(c.id) === cardId);
+
+        if (existingIndex === -1) {
+          // CARD NOVO
+          targetData.cards.push({
             id: cardId,
             subjectId,
             subtopicId,
-            type: cardType === 'cloze' || frontText.includes('{{') ? 'cloze' : 'basico',
+            type: normalizedType,
             front: frontText,
             back: backText,
-            frontImage: rawCard.frontImage || '',
-            backImage: rawCard.backImage || '',
+            frontImage,
+            backImage,
             srs: resetProgress || !rawCard.srs ? resetSrsState() : rawCard.srs,
-            clozeStates: resetProgress || !rawCard.clozeStates
-              ? { c1: resetSrsState(), c2: resetSrsState() }
-              : rawCard.clozeStates
-          };
-
-          targetData.cards.push(normalizedCard);
+            clozeStates: ensureClozeStates(rawCard.clozeStates, frontText, resetProgress)
+          });
           addedCount++;
-        });
-      }
+        } else {
+          // CARD JÁ EXISTENTE: verifica se houve qualquer mudança no conteúdo, imagens, tipo, matéria ou subtópico
+          const existing = targetData.cards[existingIndex];
+          const wasModified =
+            existing.subjectId !== subjectId ||
+            existing.subtopicId !== subtopicId ||
+            existing.type !== normalizedType ||
+            (existing.front || '') !== frontText ||
+            (existing.back || '') !== backText ||
+            (existing.frontImage || '') !== frontImage ||
+            (existing.backImage || '') !== backImage;
 
-      return addedCount;
+          if (wasModified) {
+            targetData.cards[existingIndex] = {
+              ...existing,
+              subjectId,
+              subtopicId,
+              type: normalizedType,
+              front: frontText,
+              back: backText,
+              frontImage,
+              backImage,
+              srs: existing.srs || resetSrsState(),
+              clozeStates: ensureClozeStates(existing.clozeStates, frontText, false)
+            };
+            updatedCount++;
+          }
+        }
+      });
+
+      return {
+        added: addedCount,
+        updated: updatedCount,
+        newSubtopics: newSubtopicsCount
+      };
     }
 
     async function fetchDefaultDeck(isManualSync = false) {
@@ -1160,25 +1299,29 @@
       if (banner) banner.classList.remove('hidden');
 
       try {
-        const response = await fetch(DEFAULT_DECK_FILE + '?t=' + Date.now());
+        const response = await fetch(DEFAULT_DECK_FILE + '?t=' + Date.now(), { cache: 'no-store' });
         if (!response.ok) return false;
 
         const remoteData = await response.json();
-        if (!remoteData || (!remoteData.cards && !remoteData.subjects)) return false;
+        const isValidArray = Array.isArray(remoteData) && remoteData.length > 0;
+        const isValidObject = remoteData && (remoteData.cards || remoteData.subjects);
+        if (!isValidArray && !isValidObject) return false;
 
         if (!isManualSync) {
           appData = { subjects: [], cards: [] };
         }
 
-        const added = normalizeImportedPayload(remoteData, appData, true);
+        // Na sincronização manual, resetProgress = false preserva o progresso SRS dos cards existentes
+        const stats = normalizeImportedPayload(remoteData, appData, !isManualSync);
         await DB.save(appData);
 
         if (isManualSync) {
           renderSubjectsList();
           renderCardList();
-          alert(added > 0
-            ? `${added} novo(s) flashcard(s) adicionado(s) sem alterar seu progresso atual!`
-            : 'Seu acervo já está atualizado com todos os cartões do link.');
+          const hasChanges = stats.added > 0 || stats.updated > 0 || stats.newSubtopics > 0;
+          alert(hasChanges
+            ? `Sincronização concluída sem alterar seu progresso SRS!\n• Novos cards: ${stats.added}\n• Cards atualizados: ${stats.updated}\n• Novos subtópicos: ${stats.newSubtopics}`
+            : 'Seu acervo já está 100% atualizado com o GitHub.');
         }
         return true;
       } catch (err) {
@@ -1470,7 +1613,7 @@
           return `
             <div class="group/top flex items-center justify-between rounded-lg py-0.5 px-1.5 transition ${isSelected ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-bold' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}">
               <button onclick="selectFilter('${subject.id}', '${t.id}')" class="flex-1 text-left py-0.5 text-xs truncate">
-                • ${escapeHtml(t.name)}
+- ${escapeHtml(t.name)}
               </button>
               <div class="flex items-center gap-1.5">
                 <span class="text-[10px] text-slate-400">${count}</span>
@@ -2263,7 +2406,7 @@
     function downloadFullBackupJSON() {
       const backupPayload = {
         app: "FlashCards Hub",
-        version: "3.4",
+        version: "3.5",
         storageEngine: "IndexedDB",
         exportedAt: new Date().toISOString(),
         subjects: appData.subjects,
@@ -2293,8 +2436,10 @@
       reader.onload = async function(e) {
         try {
           const imported = JSON.parse(e.target.result);
+          const isValidArray = Array.isArray(imported) && imported.length > 0;
+          const isValidObject = imported && (imported.cards || imported.subjects);
 
-          if (!imported.cards && !imported.subjects) {
+          if (!isValidArray && !isValidObject) {
             alert('Arquivo de backup inválido ou incompatível.');
             return;
           }
@@ -2307,13 +2452,13 @@
             appData.cards = [];
           }
 
-          normalizeImportedPayload(imported, appData, false);
+          const stats = normalizeImportedPayload(imported, appData, false);
 
           await saveState();
           closeBackupModal();
           renderSubjectsList();
           renderCardList();
-          alert(`Backup processado com sucesso no IndexedDB! ${appData.cards.length} flashcard(s) no acervo.`);
+          alert(`Backup processado com sucesso!\n• Novos: ${stats.added}\n• Atualizados: ${stats.updated}\n• Novos subtópicos: ${stats.newSubtopics}\n• Total no acervo: ${appData.cards.length}`);
         } catch (err) {
           alert('Erro ao processar o arquivo de backup: ' + err.message);
         }
@@ -2648,10 +2793,7 @@ ATENÇÃO: Use sempre dois-pontos simples ":" para atribuir valores no JSON (nun
           back: verso,
           frontImage: frontImg,
           backImage: backImg,
-          clozeStates: {
-            c1: resetSrsState(),
-            c2: resetSrsState()
-          }
+          clozeStates: ensureClozeStates(null, frente, true)
         };
       }
       return {
