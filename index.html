@@ -579,8 +579,7 @@
       </div>
     </div>
   </div>
-
-  <!-- MODAL: Prompt Mestre do NotebookLM -->
+ <!-- MODAL: Prompt Mestre do NotebookLM -->
   <div id="modalPrompt" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-3xl w-full p-6 shadow-2xl flex flex-col max-h-[90vh]">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -915,7 +914,8 @@
       btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Enviando ao GitHub...';
 
       try {
-        const apiUrl = `https://api.github.com/repos/${currentCfg.owner}/${currentCfg.repo}/contents/${currentCfg.path || 'baralhos-padrao.json'}`;
+        const filePath = currentCfg.path || 'baralhos-padrao.json';
+        const apiUrl = `https://api.github.com/repos/${currentCfg.owner}/${currentCfg.repo}/contents/${filePath}`;
         const headers = {
           'Authorization': `Bearer ${currentCfg.token}`,
           'Accept': 'application/vnd.github+json',
@@ -923,18 +923,32 @@
         };
 
         let sha = null;
-        const getRes = await fetch(apiUrl, { headers });
+
+        // 1. Tenta obter o SHA via Contents API (sem cache)
+        const getRes = await fetch(`${apiUrl}?t=${Date.now()}`, { headers, cache: 'no-store' });
         if (getRes.ok) {
           const fileInfo = await getRes.json();
-          sha = fileInfo.sha;
-        } else if (getRes.status !== 404) {
-          const errData = await getRes.json().catch(() => ({}));
-          throw new Error(errData.message || `Erro HTTP ${getRes.status} ao verificar arquivo.`);
+          sha = fileInfo.sha || null;
+        }
+
+        // 2. Fallback via Git Trees API (funciona mesmo quando o JSON ultrapassa 1 MB)
+        if (!sha) {
+          const repoRes = await fetch(`https://api.github.com/repos/${currentCfg.owner}/${currentCfg.repo}`, { headers });
+          if (repoRes.ok) {
+            const repoData = await repoRes.json();
+            const defaultBranch = repoData.default_branch || 'main';
+            const treeRes = await fetch(`https://api.github.com/repos/${currentCfg.owner}/${currentCfg.repo}/git/trees/${defaultBranch}?t=${Date.now()}`, { headers, cache: 'no-store' });
+            if (treeRes.ok) {
+              const treeData = await treeRes.json();
+              const targetNode = (treeData.tree || []).find(item => item.path === filePath);
+              if (targetNode) sha = targetNode.sha;
+            }
+          }
         }
 
         const payload = {
           app: 'FlashCards Hub',
-          version: '3.5',
+          version: '3.6',
           updatedAt: new Date().toISOString(),
           subjects: appData.subjects,
           cards: appData.cards
@@ -975,11 +989,12 @@
 
         if (cfg.token) {
           const apiUrl = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/contents/${cfg.path || 'baralhos-padrao.json'}`;
-          const res = await fetch(apiUrl, {
+          const res = await fetch(`${apiUrl}?t=${Date.now()}`, {
             headers: {
               'Authorization': `Bearer ${cfg.token}`,
               'Accept': 'application/vnd.github.raw+json'
-            }
+            },
+            cache: 'no-store'
           });
           if (res.ok) {
             remoteData = await res.json();
@@ -1104,11 +1119,9 @@
       let updatedCount = 0;
       let newSubtopicsCount = 0;
 
-      // Aceita tanto { subjects, cards } quanto um array direto [ { id, materia, subtopico, ... } ]
       const importedSubjects = Array.isArray(imported) ? [] : (Array.isArray(imported.subjects) ? imported.subjects : []);
       const importedCards = Array.isArray(imported) ? imported : (Array.isArray(imported.cards) ? imported.cards : []);
 
-      // Mapeia IDs remotos de matérias e subtópicos para os IDs locais equivalentes (por ID ou por Nome)
       const subjectIdMap = {};
       const subtopicIdMap = {};
 
@@ -1150,14 +1163,12 @@
         }
       });
 
-      // Processa cada card (insere novos e atualiza alterados preservando progresso SRS)
       importedCards.forEach(rawCard => {
         if (!rawCard) return;
 
         let resolvedSubject = null;
         let resolvedSubtopic = null;
 
-        // 1. Prioriza nomes explícitos (materia / subtopico) se vierem no JSON
         if (rawCard.materia) {
           const matName = String(rawCard.materia).trim();
           resolvedSubject = targetData.subjects.find(s => s.name.trim().toLowerCase() === matName.toLowerCase());
@@ -1181,7 +1192,6 @@
             newSubtopicsCount++;
           }
         } else {
-          // 2. Caso contrário, resolve pelos IDs mapeados de subjects/subtopics
           const mappedSubId = subjectIdMap[rawCard.subjectId] || rawCard.subjectId;
           resolvedSubject = targetData.subjects.find(s => s.id === mappedSubId);
 
@@ -1196,7 +1206,6 @@
           const mappedTopId = subtopicIdMap[rawCard.subtopicId] || rawCard.subtopicId;
           resolvedSubtopic = resolvedSubject.subtopics.find(t => t.id === mappedTopId);
 
-          // Procura também se o subtópico remoto existia em outra matéria no payload e traz o nome
           if (!resolvedSubtopic && rawCard.subtopicId) {
             for (const s of importedSubjects) {
               const foundTop = (s.subtopics || []).find(t => t.id === rawCard.subtopicId);
@@ -1243,7 +1252,6 @@
         const existingIndex = targetData.cards.findIndex(c => String(c.id) === cardId);
 
         if (existingIndex === -1) {
-          // CARD NOVO
           targetData.cards.push({
             id: cardId,
             subjectId,
@@ -1258,7 +1266,6 @@
           });
           addedCount++;
         } else {
-          // CARD JÁ EXISTENTE: verifica se houve qualquer mudança no conteúdo, imagens, tipo, matéria ou subtópico
           const existing = targetData.cards[existingIndex];
           const wasModified =
             existing.subjectId !== subjectId ||
@@ -1311,7 +1318,6 @@
           appData = { subjects: [], cards: [] };
         }
 
-        // Na sincronização manual, resetProgress = false preserva o progresso SRS dos cards existentes
         const stats = normalizeImportedPayload(remoteData, appData, !isManualSync);
         await DB.save(appData);
 
@@ -2406,7 +2412,7 @@
     function downloadFullBackupJSON() {
       const backupPayload = {
         app: "FlashCards Hub",
-        version: "3.5",
+        version: "3.6",
         storageEngine: "IndexedDB",
         exportedAt: new Date().toISOString(),
         subjects: appData.subjects,
