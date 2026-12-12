@@ -1,8 +1,7 @@
 {
   "app": "FlashCards Hub",
   "version": "3.6",
-  "storageEngine": "IndexedDB",
-  "exportedAt": "2026-12-12T09:55:17.649Z",
+  "updatedAt": "2026-12-12T10:03:11.695Z",
   "subjects": [
     {
       "id": "sub-1793357892463bw5",
