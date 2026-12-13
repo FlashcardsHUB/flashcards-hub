@@ -1,7 +1,7 @@
 {
   "app": "FlashCards Hub",
   "version": "3.6",
-  "updatedAt": "2026-12-12T10:04:38.657Z",
+  "updatedAt": "2026-12-13T09:18:10.903Z",
   "subjects": [
     {
       "id": "sub-1793357892463bw5",
@@ -390,6 +390,20 @@
         {
           "id": "top-1796806928275",
           "name": "Lei 9.784/99 - Processo Administrativo Federal"
+        }
+      ]
+    },
+    {
+      "id": "sub-1797153128379",
+      "name": "Língua Portuguesa",
+      "subtopics": [
+        {
+          "id": "top-1797153143895",
+          "name": "Fonética"
+        },
+        {
+          "id": "top-1797153239923",
+          "name": "Morfologia"
         }
       ]
     }
@@ -140798,6 +140812,3068 @@
           "interval": 0,
           "easeFactor": 2.5,
           "dueDate": "2026-12-12T09:39:15.699Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-v7j70",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Na separação silábica da Língua Portuguesa, a regra fundamental é que toda sílaba deve conter pelo menos uma {{c1::vogal}}.",
+      "back": "Princípio básico da divisão silábica apresentado no início do tópico de Fonética.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-tmsvl",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "basico",
+      "front": "Como se classificam as palavras quanto à posição da sílaba acentuada (tônica)?",
+      "back": "Oxítona (última sílaba), Paroxítona (penúltima sílaba) e Proparoxítona (antepenúltima sílaba).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:13:42.468Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-akpas",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Na separação silábica, o {{c1::ditongo}} ocorre quando vogal + semivogal permanecem juntas na mesma sílaba, enquanto o {{c2::hiato}} ocorre quando duas vogais juntas se separam em sílabas distintas.",
+      "back": "Distinção fonética e silábica entre ditongo e hiato.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-e8iut",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "O princípio geral da acentuação gráfica é o da {{c1::economicidade}}, pelo qual se acentua a {{c2::menor quantidade de palavras possível}}.",
+      "back": "Lógica estrutural que explica por que as paroxítonas (maior grupo) seguem regra inversa às oxítonas.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-t8c46",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "basico",
+      "front": "Qual é a ordem de tamanho dos três grupos de palavras na Língua Portuguesa segundo o princípio da economicidade?",
+      "back": "Proparoxítona (menor grupo) < Oxítona (grupo intermediário) < Paroxítona (maior grupo, aprox. 70%).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:13:42.468Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-iqk5x",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "basico",
+      "front": "Quais são as quatro terminações mais frequentes da Língua Portuguesa usadas como referência nas regras de acentuação?",
+      "back": "a(s), e(s), o(s) e em(ens).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:13:42.468Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-zlk1m",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Na verificação das terminações de acentuação, deve-se observar se há acento gráfico na letra final; por exemplo, a palavra 'órfã' {{c1::não termina em 'a'}}, mas sim em {{c2::'ã'}}.",
+      "back": "Pegadinha clássica sobre a terminação real de palavras paroxítonas com til.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-te9u2",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Pela Regra de Ouro 1, {{c1::toda proparoxítona}} é acentuada, por constituir o {{c2::menor grupo possível}} da Língua Portuguesa.",
+      "back": "Primeira regra de ouro da acentuação gráfica.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-gcrbu",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Pela Regra de Ouro 2, {{c1::acentuam-se}} as oxítonas terminadas em a(s), e(s), o(s), em(ens), enquanto {{c2::não se acentuam}} as paroxítonas com essas mesmas terminações.",
+      "back": "Regra de simetria inversa entre oxítonas (grupo intermediário) e paroxítonas (maior grupo).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-upymc",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Pela Regra de Ouro 3, quando uma paroxítona termina em vogal + semivogal, o {{c1::ditongo}} é considerado sua terminação (ex.: -io(s), -ie(s), -ia(s)), razão pela qual palavras como {{c2::bactéria, série e necessário}} são acentuadas.",
+      "back": "Explicação da acentuação das paroxítonas terminadas em ditongo (não terminam em 'a', 'e' ou 'o').",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-fcsk3",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Pela Regra Especial 1, acentuam-se os {{c1::monossílabos tônicos}} terminados em {{c2::a(s), e(s), o(s)}} (ex.: chá, fé, só, pé), não devendo ser confundidos com a Regra de Ouro 2 (oxítonas).",
+      "back": "Regra específica para monossílabos tônicos (note que 'em/ens' não integra esta regra).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-ya8xz",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Pela Regra Especial 2 (Novo Acordo), acentuam-se os ditongos abertos {{c1::éu(s), éi(s) e ói(s)}} quando estiverem em posição {{c2::oxítona}} (ex.: chapéu, pastéis, corrói, herói) e também em monossílabos como 'céu'.",
+      "back": "Acentuação dos ditongos abertos após o Novo Acordo Ortográfico (não se confunde com a Regra Especial 1).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-6l6p2",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "basico",
+      "front": "O que ocorreu com o acento dos ditongos abertos éi(s) e ói(s) em palavras paroxítonas após o Novo Acordo (ex.: ideia, boia, geleia, assembleia)?",
+      "back": "O acento caiu, passando essas palavras a seguir a Regra de Ouro 3 (paroxítonas terminadas em 'a' não são acentuadas).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:13:42.468Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-gysjj",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Pela Regra Especial 3 (Regra do Hiato), acentuam-se as vogais {{c1::I e U}} quando forem a {{c2::segunda vogal de um hiato}} (ex.: sa-ú-de, pa-ís).",
+      "back": "Regra geral de acentuação do hiato.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-5n35f",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Pelo Novo Acordo, quando o hiato (I ou U) for antecedido por {{c1::ditongo}}, as palavras {{c2::paroxítonas}} perdem o acento (ex.: feiura, baiuca), mas as oxítonas mantêm o acento (ex.: Piauí, país).",
+      "back": "Exceção introduzida pelo Novo Acordo na Regra do Hiato.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-jtx84",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "cloze",
+      "front": "Pela Regra Especial 4, todos os acentos em {{c1::vogais redobradas}} foram {{c2::retirados}} pelo Novo Acordo Ortográfico (ex.: voo, leem, creem, enjoo).",
+      "back": "Supressão integral do acento circunflexo nos hiatos com vogais dobradas ('oo' e 'ee').",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:13:42.468Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-j62au",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "basico",
+      "front": "Por que alguns acentos diferenciais foram retirados e quais cinco pares tiveram o acento eliminado pelo Novo Acordo?",
+      "back": "Foram retirados por diferenciarem palavras de classes gramaticais distintas: para/pára, pelo/pêlo, pela/péla, pera/pêra e polo/pólo.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:13:42.468Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153222468-8397v",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153143895",
+      "type": "basico",
+      "front": "Quais pares de acento diferencial foram mantidos pelo Novo Acordo (incluindo seus derivados) e qual é a justificativa apresentada na fonte?",
+      "back": "Foram mantidos por possuírem a mesma classe gramatical (para diferenciá-las): tem/têm (mantém/mantêm), vem/vêm (intervém/intervêm), pode/pôde e por/pôr.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:13:42.468Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-tn2vt",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O advérbio é uma palavra {{c1::invariável}} que modifica o sentido do verbo (expressando {{c2::circunstâncias}}), do adjetivo ou do próprio advérbio (acrescentando ideia de intensidade).",
+      "back": "Definição morfológica e funções semânticas do advérbio.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-dm1bd",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são os sete valores semânticos dos advérbios listados na fonte e por que não se deve apenas decorá-los?",
+      "back": "Afirmação, dúvida, intensidade, lugar, modo, negação e tempo. Não se deve decorar porque o mesmo advérbio pode apresentar diferentes ideias a depender do contexto.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-ute3j",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O {{c1::artigo}}, vindo antes de um substantivo, indica se ele é empregado de maneira definida (o, a, os, as) ou indefinida (um, uma, uns, umas), indicando simultaneamente {{c2::gênero e número}}.",
+      "back": "Função determinativa e flexional do artigo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-3smcu",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são os três usos especiais do artigo exemplificados na fonte?",
+      "back": "1) Universalizar ('a vida é bela'); 2) Adjetivar/realçar ('ele é o cara'); 3) Substantivar qualquer classe ('o andar daquele cavalo é magnífico').",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-mjleh",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na flexão de substantivos compostos, pela Regra Geral, se o termo é formado por classes variáveis ({{c1::substantivos, adjetivos, numerais e pronomes}}, exceto verbo), {{c2::ambos}} variam (ex.: couves-flores, quintas-feiras, altos-relevos).",
+      "back": "Regra Geral da flexão de número dos substantivos compostos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-u8dna",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Pela Regra 2 da flexão de substantivos compostos, {{c1::classes invariáveis e verbos}} não variam em número (ex.: {{c2::beija-flores, alto-falantes, ave-marias}}).",
+      "back": "Invariabilidade de verbos e classes invariáveis na composição.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-zjkt6",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Pela Regra 3, em substantivos compostos formados por {{c1::Subst1 + Preposição + Subst2}}, apenas {{c2::Subst1}} varia para o plural (ex.: pés-de-moleque, estrelas-do-mar, mulas-sem-cabeça).",
+      "back": "Flexão de substantivos compostos ligados por preposição.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-6avdd",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Pela Regra 4, quando o composto é formado por {{c1::substantivo + substantivo que especifica o primeiro}}, apenas o {{c2::primeiro elemento}} passa para o plural (ex.: canetas-tinteiro, salários-família, bananas-prata).",
+      "back": "Flexão de substantivos compostos com segundo substantivo determinante/especificador.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-dcajk",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na semântica do adjetivo, o adjetivo de valor {{c1::objetivo (relacional)}} expressa um fato sem opinião (ex.: Justiça Penal, teclado azul), enquanto o de valor {{c2::subjetivo (opinativo)}} carrega a avaliação de quem fala (ex.: Justiça injusta, teclado feio).",
+      "back": "Classificação semântica entre adjetivo objetivo e subjetivo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-2r1rs",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Quanto à indispensabilidade, o adjetivo dispensável tem valor {{c1::explicativo}} (ex.: homem mortal), enquanto o adjetivo indispensável tem valor {{c2::restritivo}} (ex.: homem bom).",
+      "back": "Distinção entre adjetivo explicativo e restritivo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-1tgod",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "A {{c1::locução adjetiva}} é uma expressão com valor de adjetivo, geralmente na forma Preposição + Substantivo (ex.: rapaz da Alemanha = rapaz alemão), exercendo sintaticamente a função de {{c2::adjunto adnominal}}.",
+      "back": "Estrutura morfológica e função sintática da locução adjetiva.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-zszjj",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são os três efeitos possíveis da inversão de ordem entre substantivo e adjetivo em um sintagma nominal?",
+      "back": "1) Classe não altera e sentido não altera (Menino bom x Bom menino); 2) Classe não altera e sentido modifica (Menino pobre = fato x Pobre menino = opinião); 3) Classe modifica e sentido sempre se altera (Menino doente x Doente menino).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-jx5e0",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "No Modo Indicativo, o {{c1::Presente}} pode indicar fato que ocorre no momento da fala, hábito/rotina, fato permanente, fato pontual, {{c2::futuro próximo}} ('a prova inicia à noite') ou presente histórico ('em 1945 termina a guerra').",
+      "back": "Valores semânticos e estilísticos do Presente do Indicativo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-e4n17",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O {{c1::Pretérito Perfeito simples}} indica fato perfeitamente acabado no passado, enquanto o {{c2::Pretérito Perfeito composto}} (ter/haver no presente + particípio) indica ação que começa no passado e se prolonga até o presente (ex.: Tenho resolvido).",
+      "back": "Diferença entre pretérito perfeito simples e composto do indicativo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-3g6bj",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são os três empregos do Pretérito Imperfeito do Indicativo apresentados na fonte?",
+      "back": "1) Fatos repetidos, frequentes ou habituais no passado ('Nós pulávamos corda'); 2) Ação contínua que estava ocorrendo quando outra ocorreu ('Ele estava bebendo quando o copo caiu'); 3) Ação planejada/esperada que não se realizou ('Ele pretendia dormir hoje').",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-stioq",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O {{c1::Pretérito mais-que-perfeito}} indica duas ações terminadas no passado em que uma terminou antes da outra, sendo identificado pela terminação em {{c2::-RA}} ('passara') ou pela locução 'tinha/havia + particípio'.",
+      "back": "Valor temporal e formas simples/composta do pretérito mais-que-perfeito do indicativo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-vaebw",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O {{c1::Futuro do Presente}} indica fato futuro ao momento da fala (certo ou com incerteza/dúvida); já o {{c2::Futuro do Pretérito}} (-RIA) indica fato futuro em relação a outro fato ocorrido no passado, incerteza/dúvida jornalística ou educação em pedidos.",
+      "back": "Empregos do Futuro do Presente e do Futuro do Pretérito no Indicativo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-ixbwe",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "No Modo Subjuntivo, o {{c1::Presente}} (-A/-E) indica possibilidade/incerteza no futuro ou no presente, enquanto o {{c2::Pretérito Imperfeito}} (-SSE) indica ação posterior a outra ou condição/hipótese/desejo.",
+      "back": "Valores e desinências características do Presente e do Pretérito Imperfeito do Subjuntivo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-hpp7m",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Como se conjugam no Futuro do Subjuntivo os cinco 'verbos perigosos' listados na fonte (e seus derivados)?",
+      "back": "Propor -> Propuser; Entreter -> Entretiver; Ver -> Vir; Vir -> Vier; Fazer -> Fizer (a mesma lógica vale para derivados de pôr, ter, ver e vir).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-jmyp8",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Qual é o conceito de Verbo de Ligação e quais são os cinco tipos de estado que ele pode indicar?",
+      "back": "Ligam uma característica ao sujeito indicando estado (não ação): permanente ('é feliz'), transitório ('anda feliz'), aparente ('parece feliz'), continuidade ('continua feliz') e mutatório ('ficou feliz'). A classificação depende do contexto (ex.: 'andou 15km' é nocional).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-jjaaw",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O verbo {{c1::APRAZER}} conjuga-se da mesma forma que {{c2::HAVER}} (ex.: caso eu aprouvesse, quando eles aprouverem, se nós aprouvéssemos).",
+      "back": "Modelo de conjugação do verbo irregular aprazer.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-s4igh",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são as peculiaridades de conjugação do verbo defectivo REAVER?",
+      "back": "No presente do indicativo conjuga-se apenas em 'nós' e 'vós'; no imperativo afirmativo apenas em 'vós'; no presente do subjuntivo e no imperativo negativo não se conjuga.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-qde7j",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O verbo {{c1::REQUERER}} conjuga-se como BEBER com adição de um {{c2::'i'}} nos presentes do indicativo e do subjuntivo ('eu requeiro', 'que eu requeira').",
+      "back": "Regra prática de conjugação do verbo requerer.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-l4kc7",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Os verbos terminados em {{c1::-IAR}} são regulares, exceto os seis do grupo {{c2::MARIO}} (Mediar, Ansiar, Remediar, Intermediar, Incendiar e Odiar), que se conjugam como o verbo PASSEAR.",
+      "back": "Exceção clássica de conjugação dos verbos terminados em -IAR.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-p1vyd",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Como se classificam os verbos derivados terminados em -PÔR, -VIR, -VER e -TER?",
+      "back": "Seguem integralmente a conjugação dos verbos primitivos: PÔR ('transpuseram'), VIR ('interveio', 'proviesse'), VER ('reviram') e TER ('detiveram').",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-dozov",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Os pronomes {{c1::indefinidos}} referem-se a substantivo com sentido vago na 3ª pessoa; as palavras 'certo', 'vários' e 'bastante' são pronomes indefinidos quando vêm {{c2::antes}} do substantivo e adjetivos quando vêm depois.",
+      "back": "Critério posicional para diferenciar pronome indefinido de adjetivo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-dkn5r",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nos pronomes pessoais, os {{c1::retos}} exercem função de sujeito (e podem virar oblíquos tônicos quando preposicionados: ele, ela, nós, vós), enquanto os {{c2::oblíquos}} exercem em geral função de complemento (tônicos são sempre preposicionados).",
+      "back": "Função sintática dos pronomes pessoais retos e oblíquos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-fhlum",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na substituição pronominal de complementos, usa-se {{c1::o, a, os, as}} para Objeto Direto (sem preposição) e {{c2::lhe, lhes}} (ou tônicos preposicionados) para Objeto Indireto (com preposição), sendo proibido trocar 'o' por 'lhe' ou 'ele' (ex.: 'Mandei-o sair').",
+      "back": "Regra de substituição de complementos verbais por pronomes oblíquos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-jh69s",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nos pronomes de tratamento, emprega-se {{c1::VOSSA}} quando nos dirigimos diretamente à pessoa (com quem se fala) e {{c2::SUA}} quando nos referimos a ela (de quem se fala), devendo o verbo e os pronomes concordar na 3ª pessoa ('você').",
+      "back": "Uso correto de Vossa vs. Sua e concordância dos pronomes de tratamento.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-bgi8l",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são as três proibições absolutas de colocação pronominal apresentadas na fonte?",
+      "back": "1) Iniciar oração com pronome oblíquo átono ('Empresta-me...'); 2) Ênclise após futuro do presente e futuro do pretérito (usar mesóclise: 'Emprestar-lhe-ei'); 3) Ênclise após particípio ('Tinha-lhe emprestado' ou 'Tinha lhe emprestado').",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-65oub",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Pela Regra Geral da colocação pronominal, havendo {{c1::palavra invariável}} (palavra atrativa: advérbio, preposição, conjunção subordinativa etc.) antes do verbo, a {{c2::próclise é obrigatória}} (outras, certas, muitas, os quais, cujas também são atrativos quando variáveis).",
+      "back": "Regra da palavra atrativa na próclise obrigatória.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-6uswh",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são os dois casos especiais em que se admite tanto a próclise quanto a ênclise?",
+      "back": "1) Após infinitivo ('Para enviar-me' ou 'Para me enviar'); 2) Após conjunção coordenativa ('Chegou e se deitou' ou 'Chegou e deitou-se').",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-lsumd",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Os pronomes oblíquos átonos podem assumir valor {{c1::possessivo}}, como em 'Beijou-me a mão' (= 'Beijou a {{c2::minha}} mão') e 'Roubaram-lhe a carteira' (= 'Roubaram a sua carteira').",
+      "back": "Valor possessivo dos pronomes oblíquos átonos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-k3ub2",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nos pronomes demonstrativos, {{c1::Isto/Este(s)/Esta(s)}} indicam perto do falante, presente e informação futura no texto; {{c2::Isso/Esse(s)/Essa(s)}} indicam perto do ouvinte, passado não distante e informação passada no texto.",
+      "back": "Uso dos demonstrativos no espaço, no tempo e no texto (Aquilo/Aquele indica distante de ambos, passado/futuro distante e o mais distante entre 2 antecedentes).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-c7tvs",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Qual é a diferença entre as funções textuais anafórica, catafórica e exofórica dos pronomes?",
+      "back": "Anafórica: retoma informações já mencionadas antes no texto; Catafórica: aponta para informações que virão adiante; Exofórica: busca informações fora do texto (dedutíveis pelo contexto).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-4ep47",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nos pronomes relativos, {{c1::QUE / O QUAL}} são coringas (coisa ou pessoa, mas não substituem 'cujo'); {{c2::QUEM}} refere-se a pessoa e é sempre antecedido de preposição.",
+      "back": "Regras de emprego de que, o qual e quem.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-e8uhh",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O pronome relativo {{c1::CUJO}} fica entre dois substantivos indicando posse, pode vir preposicionado se o verbo pedir e {{c2::nunca}} aceita artigo depois.",
+      "back": "Restrição gramatical clássica do pronome relativo cujo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-lq8zi",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Diferencie o uso dos pronomes relativos ONDE, AONDE, DONDE, COMO, QUANDO e QUANTO, e indique a regra de regência com pronome relativo.",
+      "back": "ONDE: lugar físico (senão usar 'em que'); AONDE: movimento em direção a; DONDE: origem/procedência; COMO: antecedente modo/maneira/forma; QUANDO: tempo (= 'no qual'); QUANTO: quantidade. Regência: olhar o que vem após para flexionar e colocar eventual preposição antes do pronome.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-x2vbj",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "As conjunções {{c1::coordenativas}} ligam duas orações independentes entre si, dividindo-se em aditivas, adversativas, alternativas, conclusivas e explicativas; já as {{c2::subordinativas}} ligam duas orações dependentes (integrantes e adverbiais).",
+      "back": "Divisão estrutural das conjunções na Língua Portuguesa.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-7o2lm",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nas conjunções coordenativas adversativas, {{c1::'mas'}} é a única que não aceita ficar deslocada entre vírgulas; nas alternativas, o conectivo 'ou' também pode ter valor de {{c2::inclusão}} (como na lógica); e as explicativas costumam ser antecedidas de verbo no imperativo.",
+      "back": "Três observações de prova sobre conjunções adversativas, alternativas e explicativas.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-bimm2",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nas conjunções coordenativas, {{c1::'pois'}} tem valor {{c2::conclusivo}} quando está deslocado (entre vírgulas) e valor explicativo quando está no início da oração.",
+      "back": "Dupla classificação da conjunção 'pois' conforme sua posição sintática.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-hkvzk",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Entre as subordinativas adverbiais, {{c1::'na medida em que'}} é conjunção causal (não substituível por 'à medida que', que é {{c2::proporcional}}).",
+      "back": "Diferenciação clássica entre 'na medida em que' (causa) e 'à medida que' (proporção).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-90mbf",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "As conjunções {{c1::concessivas}} (embora, ainda que, conquanto, posto que, não obstante) levam o verbo para o modo {{c2::subjuntivo}}, e podem ser substituídas por 'apesar de / a despeito de' (que levam o verbo para o infinitivo).",
+      "back": "Regra verbal das orações concessivas e diferenciação de 'não obstante' (se subjuntivo, é concessiva; senão, adversativa).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:15:19.179Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153319179-zenbt",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são os dois valores possíveis de 'desde que', o cuidado com 'acaso' nas condicionais e como identificar a conjunção integrante?",
+      "back": "'Desde que' pode ser temporal (marco inicial) ou condicional (hipótese); 'acaso' não é conectivo condicional; e a conjunção integrante (que/se) introduz oração subordinada substantiva sempre que a oração puder ser substituída por 'ISTO'.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:15:19.179Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-4mn7q",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são as nove classes gramaticais listadas no início do capítulo de Morfologia?",
+      "back": "Substantivo, Artigo, Adjetivo, Numeral, Pronome, Verbos, Advérbio, Preposição e Conjunção.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:16:15.907Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-975ot",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na classificação semântica dos advérbios, termos como {{c1::acaso, porventura e quiçá}} expressam dúvida, enquanto {{c2::debalde, depressa e devagar}} expressam modo.",
+      "back": "Exemplos específicos de advérbios de dúvida e de modo apresentados no quadro da fonte.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-gblyd",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O {{c1::adjetivo}} é a palavra que expressa uma qualidade ou característica do ser e sempre se refere a um {{c2::substantivo}}.",
+      "back": "Definição morfológica fundamental do adjetivo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-i2fk1",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "No Modo {{c1::Imperativo}}, o imperativo {{c2::negativo}} é sempre antecedido por advérbio de negação (não, nunca, jamais), mantendo a terminação das formas do subjuntivo (ex.: não nades, não nademos, não nadeis).",
+      "back": "Característica formal do Modo Imperativo Negativo em contraste com o Afirmativo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-veee7",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "No Presente do Indicativo, qual é a diferença entre fato permanente e fato pontual exemplificada na fonte?",
+      "back": "Fato permanente expressa verdade constante ('a luz viaja a 300 mil km por hora'); fato pontual expressa situação momentânea ('hoje ela está cansada').",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:16:15.907Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-oa0ti",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "No contraste modal, 'Quem se {{c1::esforça}} conquista seus objetivos' está no Indicativo (expressando {{c2::certeza}}), enquanto 'Quem se esforce conquista seus objetivos' está no Subjuntivo (expressando dúvida).",
+      "back": "Distinção semântica entre Modo Indicativo e Modo Subjuntivo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-gjf44",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Os {{c1::verbos impessoais}} caracterizam as orações de {{c2::sujeito inexistente}}, permanecendo sempre na 3ª pessoa do singular.",
+      "back": "Relação entre verbos impessoais e classificação do sujeito.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-x7fez",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Qual é a forma correta no pretérito perfeito do indicativo para os verbos TRANSPOR, REVER e DETER na 3ª pessoa do plural?",
+      "back": "Eles transpuseram (nunca 'transporam'), eles reviram (nunca 'reveram') e eles detiveram (nunca 'deteram').",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:16:15.907Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-dyrz3",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Entre os pronomes pessoais oblíquos {{c1::tônicos}} (sempre preposicionados) estão mim, comigo, ti, contigo, si, conosco e convosco, além dos pronomes retos {{c2::ele(s), ela(s), nós e vós}} quando preposicionados.",
+      "back": "Composição do quadro de pronomes pessoais oblíquos tônicos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-h85bi",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Em concordância com pronomes de tratamento como 'Vossa Excelência', o verbo e os pronomes possessivos ficam na {{c1::3ª pessoa}} (ex.: 'Vossa Excelência deve saber... já tomou conhecimento... de {{c2::seus}} empreendimentos').",
+      "back": "Regra de concordância verbal e pronominal com pronomes de tratamento (evitar 2ª pessoa do plural como 'deveis' ou 'vosso').",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-3qz2g",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Pelas proibições de colocação pronominal, com verbo no {{c1::futuro do presente ou do pretérito}} sem palavra atrativa usa-se sempre a {{c2::mesóclise}} (ex.: 'Emprestar-lhe-ei', e nunca 'Emprestarei-te').",
+      "back": "Obrigatoriedade da mesóclise diante da proibição de ênclise após futuros.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-qcryp",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na proibição de ênclise após {{c1::particípio}} (-ido/-ado), é incorreto dizer 'Tinha emprestado-lhe', devendo-se usar {{c2::'Tinha-lhe emprestado' ou 'Tinha lhe emprestado'}}.",
+      "back": "Formas corretas de colocação pronominal em locuções com particípio.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-dgxez",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais palavras variáveis são expressamente apontadas na fonte como fatores atrativos de próclise?",
+      "back": "Outras, certas, muitas, os quais e cujas (atraem o pronome para antes do verbo mesmo quando variáveis).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:16:15.907Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-t85kc",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nos pronomes demonstrativos, {{c1::Aquilo / Aquele(s) / Aquela(s)}} indicam no espaço algo {{c2::distante de ambos}} os interlocutores, no tempo passado ou futuro distante, e no texto retomam o mais distante entre dois antecedentes.",
+      "back": "Emprego dos demonstrativos de 3ª pessoa nas dimensões espacial, temporal e textual.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-8bbtv",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nas conjunções coordenativas {{c1::aditivas}} (e, nem, não só... mas/como/senão, bem como, mas ainda, tampouco), 'nem' equivale a 'e não', 'tampouco' equivale a 'nem', e a conjunção pode trazer também sentido de {{c2::sequência cronológica}}.",
+      "back": "Valores e equivalências das conjunções coordenativas aditivas.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-kikz9",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "A conjunção {{c1::'e'}} pode atuar como coordenativa {{c2::adversativa}} quando liga orações opostas (com valor de contraste, compensação ou ressalva).",
+      "back": "Valor adversativo contextual da conjunção 'e'.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-ozn5m",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são as conjunções coordenativas alternativas e conclusivas listadas na fonte?",
+      "back": "Alternativas: ou, ou...ou, ora...ora, já...já, quer...quer, seja...seja. Conclusivas: logo, pois (deslocado entre vírgulas), portanto, destarte, por conseguinte, por isso, assim.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:16:15.907Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-rkdws",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "As conjunções subordinativas {{c1::causais}} (porque, como = porque, pois que, uma vez que, na medida em que, já que, visto que, porquanto) introduzem a oração que é {{c2::causa}} da oração principal (que exprime a consequência).",
+      "back": "Relação lógica de causa e efeito nas orações subordinadas adverbiais causais.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-2tpi4",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "As conjunções subordinativas {{c1::consecutivas}} (de sorte que, de modo que, de forma que, sem que = que não, e 'que' antecedido de {{c2::tal, tão, tanto, tamanho}}) introduzem a oração que exprime a consequência da principal.",
+      "back": "Identificação e conectivos das orações subordinadas adverbiais consecutivas.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-dqwsl",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Entre as conjunções subordinativas {{c1::temporais}}, {{c2::'enquanto'}} indica simultaneidade e 'mal' equivale a 'logo que' (ex.: 'Mal tinha chegado, fui bombardeado por perguntas').",
+      "back": "Valores específicos de conectivos temporais destacados na fonte.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-qp3ra",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "As conjunções subordinativas {{c1::conformativas}} (conforme, segundo, consoante e como = conforme) indicam acordo entre ações/fatos, enquanto as {{c2::comparativas}} (como, assim como, tal qual, tanto quanto, mais/menos que) estabelecem comparação.",
+      "back": "Distinção entre conjunções conformativas e comparativas (ambas usam 'como').",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-ad7s4",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nas conjunções subordinativas {{c1::condicionais}} (se, caso, contanto que, a menos que, a não ser que), a locução {{c2::'salvo se'}} equivale a 'se não', e 'quando' pode equivaler a 'se'.",
+      "back": "Equivalências específicas de conectivos condicionais.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-l79t2",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "As conjunções subordinativas {{c1::finais}} (para, para que, a fim de que, {{c2::porque = para que}}, que, com o fito de) introduzem oração que indica finalidade ou objetivo da principal.",
+      "back": "Conectivos finais e o uso final da conjunção 'porque' (ex.: 'Você estuda porque quer passar').",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153375907-9vcvh",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "As conjunções subordinativas {{c1::proporcionais}} (à medida que, à proporção que, ao passo que, quanto mais/menos... menos/mais) estabelecem relação de proporcionalidade {{c2::direta ou inversa}} com a oração principal.",
+      "back": "Conectivos e tipos de relação das orações subordinadas adverbiais proporcionais.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:16:15.907Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459978-sgj3l",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na classificação dos advérbios, quase todos os termos terminados em {{c1::-mente}} (como fielmente e levemente) expressam {{c2::modo}}, assim como 'assim', 'debalde', 'depressa', 'devagar', 'mal', 'melhor' e 'pior'.",
+      "back": "Identificação morfológica e semântica dos advérbios de modo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.978Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-4bfjr",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "A palavra {{c1::'bem'}} pode figurar tanto como advérbio de {{c2::modo}} quanto como advérbio de intensidade, a depender do contexto frasal (além de outros termos como 'bastante', 'demais', 'mais', 'menos', 'pouco', 'muito', 'quanto', 'quão', 'quase', 'tanto' e 'tão').",
+      "back": "Polissemia contextual dos advérbios destacada no quadro da página 04.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-1kl2x",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são os advérbios de afirmação e de negação listados no quadro de Morfologia?",
+      "back": "Afirmação: sim, certamente, efetivamente, realmente, etc. Negação: não.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:17:39.979Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-2iivc",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na flexão de substantivos compostos, termos formados por {{c1::advérbio + adjetivo}} (como alto-falante -> alto-falantes) e por {{c2::interjeição + substantivo}} (como ave-maria -> ave-marias) têm apenas o segundo elemento flexionado.",
+      "back": "Aplicação da Regra 2 (classes invariáveis não variam em número).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-ufxv1",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na inversão de ordem do sintagma nominal, a troca de 'Menino pobre' por 'Pobre menino' {{c1::não altera a classe}} gramatical, mas modifica o sentido de {{c2::objetivo (fato: sem dinheiro) para subjetivo (opinião: coitado)}}.",
+      "back": "Efeito semântico sem mudança de classe morfológica no sintagma nominal.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-wh7mf",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na inversão de ordem do sintagma nominal, quando a troca modifica a {{c1::classe gramatical}} (como em 'Menino doente' x 'Doente menino'), o {{c2::sentido}} também se altera obrigatoriamente.",
+      "back": "Regra absoluta da alteração de classe na inversão do sintagma nominal.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-ox19c",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "No Modo Imperativo Afirmativo, as formas para 'tu' e 'vós' dos verbos nadar, correr e sair são, respectivamente: nada/nadai, {{c1::corre/correi}} e {{c2::sai/saí}}.",
+      "back": "Formas de 2ª pessoa no imperativo afirmativo segundo o quadro verbal.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-tupsb",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais oito verbos são citados na fonte como exemplos de Verbos de Ligação?",
+      "back": "Ser, estar, parecer, ficar, tornar-se, continuar, andar e permanecer.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:17:39.979Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-obfbj",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "O verbo {{c1::andar}} funciona como verbo de ligação (estado transitório) em 'Ele anda triste', mas atua como verbo {{c2::nocional}} (indica ação) em 'Ele andou 15km ontem'.",
+      "back": "Necessidade de análise contextual para classificar verbos de ligação.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-yyl80",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais dez verbos derivados de PÔR são listados no quadro de verbos irregulares da fonte?",
+      "back": "Entrepor, supor, compor, repor, opor, transpor, interpor, dispor, impor e sobrepor.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:17:39.979Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-paky9",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais cinco verbos terminados em -VIR são citados na tabela de verbos irregulares e qual é a forma correta de INTERVIR e CONVIR na 3ª pessoa do singular do pretérito perfeito?",
+      "back": "Provir, intervir, convir, advir e sobrevir. Formas corretas: 'Ele interveio' e 'Ele conveio' (e no imperfeito do subjuntivo: 'Se ele proviesse').",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:17:39.979Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-92pb0",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais cinco verbos terminados em -VER e quais nove verbos terminados em -TER são listados na tabela de verbos irregulares?",
+      "back": "Terminados em -VER: telever, rever, antever, prever e entrever. Terminados em -TER: deter, entreter, manter, obter, reter, abster, conter, ater e suster.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:17:39.979Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-vkmv1",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Os verbos do grupo MARIO ({{c1::mediar, ansiar, remediar, intermediar, incendiar e odiar}}) são exceções entre os terminados em -IAR e conjugam-se como o verbo {{c2::PASSEAR}}.",
+      "back": "Lista completa dos verbos irregulares em -IAR.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-rudrx",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "No quadro dos pronomes pessoais, os pronomes oblíquos {{c1::átonos}} correspondentes a 'ele' e 'eles' são {{c2::se, o, a, lhe / se, os, as, lhes}} (enquanto para eu, tu, nós e vós são me, te, nos e vos).",
+      "back": "Correspondência completa dos pronomes oblíquos átonos por pessoa gramatical.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-y2rbz",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na substituição de Objeto Direto seguido de infinitivo, a construção culta correta é {{c1::'Mandei-o sair'}}, sendo incorretas as formas {{c2::'Mandei-lhe sair' e 'Mandei ele sair'}}.",
+      "back": "Proibição de trocar o pronome 'o' por 'lhe' ou 'ele' em construções causativas.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-fiq93",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na colocação pronominal, a {{c1::próclise}} (antes do verbo) associa-se a 'primeiro', a {{c2::mesóclise}} (no meio do verbo) a 'meio', e a ênclise (após o verbo) a 'end'.",
+      "back": "Mnemônico posicional da colocação pronominal apresentado na fonte.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-ax8yq",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são os pronomes possessivos de 1ª, 2ª e 3ª pessoas?",
+      "back": "1ª pessoa: meu(s), minha(s), nosso(s), nossa(s). 2ª pessoa: teu(s), tua(s), vosso(s), vossa(s). 3ª pessoa: seu(s), sua(s).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:17:39.979Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-w59xt",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Na regência com pronome relativo, deve-se primeiro olhar o que vem {{c1::após}} o pronome para definir gênero/número e, caso o termo peça preposição, colocá-la {{c2::antes}} do pronome relativo.",
+      "back": "Passo a passo de análise sintática da regência com pronome relativo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-74bv9",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são todas as conjunções coordenativas adversativas listadas na fonte?",
+      "back": "Mas, porém, todavia, no entanto, contudo, entretanto, não obstante e 'e' (quando liga orações opostas).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:17:39.979Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-entvd",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "Nas orações subordinadas adverbiais, a oração {{c1::causal}} introduz a causa da principal (que é a consequência), ao passo que a oração {{c2::consecutiva}} introduz a consequência da principal (que é a causa).",
+      "back": "Inversão estrutural da relação de causa e efeito entre causais e consecutivas.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-3urbj",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "basico",
+      "front": "Quais são as nove conjunções ou locuções subordinativas concessivas listadas no quadro da fonte?",
+      "back": "Ainda que, apesar de, embora, mesmo que, conquanto, se bem que, por mais que, posto que e não obstante (quando acompanhada de verbo no subjuntivo).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-13T09:17:39.979Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797153459979-vujqf",
+      "subjectId": "sub-1797153128379",
+      "subtopicId": "top-1797153239923",
+      "type": "cloze",
+      "front": "As conjunções subordinativas {{c1::integrantes}} (que/se) introduzem uma oração subordinada {{c2::substantiva}}, a qual exerce função sintática típica de substantivo, como sujeito, objeto ou complemento.",
+      "back": "Papel sintático das orações introduzidas por conjunções integrantes.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-13T09:17:39.979Z",
           "stats": {
             "correct": 0,
             "incorrect": 0
