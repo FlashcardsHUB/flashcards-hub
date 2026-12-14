@@ -1,7 +1,7 @@
 {
   "app": "FlashCards Hub",
   "version": "3.6",
-  "updatedAt": "2026-12-13T09:18:10.903Z",
+  "updatedAt": "2026-12-14T09:23:55.601Z",
   "subjects": [
     {
       "id": "sub-1793357892463bw5",
@@ -390,6 +390,22 @@
         {
           "id": "top-1796806928275",
           "name": "Lei 9.784/99 - Processo Administrativo Federal"
+        },
+        {
+          "id": "top-1797239528558",
+          "name": "Bens Públicos"
+        },
+        {
+          "id": "top-1797239644990",
+          "name": "Intervenção do Estado na Propriedade Privada"
+        },
+        {
+          "id": "top-1797239915653",
+          "name": "Lei 12.527/12 - Acesso à Informação"
+        },
+        {
+          "id": "top-1797240123460",
+          "name": "Agentes Públicos - Parte Constitucional"
         }
       ]
     },
@@ -404,6 +420,130 @@
         {
           "id": "top-1797153239923",
           "name": "Morfologia"
+        }
+      ]
+    },
+    {
+      "id": "sub-1797153915241",
+      "name": "Macroeconomia",
+      "subtopics": [
+        {
+          "id": "top-1797153951233",
+          "name": "Agregados Macroeconômicos"
+        },
+        {
+          "id": "top-1797153968241",
+          "name": "Produto"
+        },
+        {
+          "id": "top-1797153983569",
+          "name": "Balanço de Pagamentos"
+        },
+        {
+          "id": "top-1797153999921",
+          "name": "Modelos Clássicos x Keynes"
+        },
+        {
+          "id": "top-1797154012864",
+          "name": "Modelo Keynesiano"
+        },
+        {
+          "id": "top-1797154021912",
+          "name": "Teoria Monetária"
+        },
+        {
+          "id": "top-1797154040161",
+          "name": "Taxa de Câmbio e Regimes Cambiais"
+        }
+      ]
+    },
+    {
+      "id": "sub-1797154052584",
+      "name": "Microeconomia",
+      "subtopics": [
+        {
+          "id": "top-1797154067024",
+          "name": "Estrutura da Microeconomia"
+        },
+        {
+          "id": "top-1797154076816",
+          "name": "Conceitos Básicos"
+        },
+        {
+          "id": "top-1797154086856",
+          "name": "Oferta e Demanda"
+        },
+        {
+          "id": "top-1797154095400",
+          "name": "Elasticidade"
+        },
+        {
+          "id": "top-1797154102904",
+          "name": "Teoria do Consumidor"
+        },
+        {
+          "id": "top-1797154113888",
+          "name": "Teoria da Produção"
+        },
+        {
+          "id": "top-1797154123616",
+          "name": "Estruturas de Mercado"
+        },
+        {
+          "id": "top-1797154144480",
+          "name": "Eficiência Econômica"
+        }
+      ]
+    },
+    {
+      "id": "sub-1797154155312",
+      "name": "Finanças Públicas",
+      "subtopics": [
+        {
+          "id": "top-1797154179392",
+          "name": "Fluxo Circular da Renda Expandido"
+        },
+        {
+          "id": "top-1797154192720",
+          "name": "Funções do Governo na Economia"
+        },
+        {
+          "id": "top-1797154212304",
+          "name": "Função Alocativa - Falhas de Mercado"
+        },
+        {
+          "id": "top-1797154223480",
+          "name": "Função Distributiva"
+        },
+        {
+          "id": "top-1797154238967",
+          "name": "Função Estabilizadora"
+        },
+        {
+          "id": "top-1797154253959",
+          "name": "Déficit e Dívida Pública"
+        }
+      ]
+    },
+    {
+      "id": "sub-1797154925382",
+      "name": "Administração Pública",
+      "subtopics": [
+        {
+          "id": "top-1797154969589",
+          "name": "Modelos Teóricos e Evolução da Adm. Pública no Brasil"
+        },
+        {
+          "id": "top-1797155011765",
+          "name": "Convergências e Diferenças entre a Gestão Pública e Privada"
+        },
+        {
+          "id": "top-1797155026821",
+          "name": "Governabilidade e Governança"
+        },
+        {
+          "id": "top-1797155037413",
+          "name": "Governo Eletrônico"
         }
       ]
     }
@@ -143874,6 +144014,4756 @@
           "interval": 0,
           "easeFactor": 2.5,
           "dueDate": "2026-12-13T09:17:39.979Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-87fz3",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Segundo o art. 98 do Código Civil, são públicos os bens do domínio nacional pertencentes às {{c1::pessoas jurídicas de direito público interno}} (U, E, DF, M + T, AUT e FUND); todos os outros são {{c2::particulares}}, seja qual for a pessoa a que pertencerem.",
+      "back": "Critério legal de definição dos bens públicos no Código Civil.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-z6ikz",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Quanto às estatais, os bens de EP/SEM exploradoras de {{c1::atividade econômica}} são bens {{c2::privados}}, enquanto os de EP/SEM prestadoras de serviço público são bens públicos.",
+      "back": "Distinção do regime patrimonial das Empresas Públicas e Sociedades de Economia Mista.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-iuwqv",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "basico",
+      "front": "O que estabelece o Enunciado 287 sobre o critério do art. 98 do Código Civil?",
+      "back": "O art. 98 do CC não exaure a enumeração dos bens públicos, podendo também ser classificado como bem público o bem pertencente a pessoa jurídica de direito privado que esteja afetado à prestação de serviços públicos.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:13:38.270Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-yw5ne",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Os bens de {{c1::uso comum do povo}} (ex.: rios, mares, estradas, ruas e praças) têm uso que, conforme o art. 103 do CC, pode ser {{c2::gratuito ou retribuído}} (ex.: pedágios, venda de ingresso em museus).",
+      "back": "Conceito e possibilidade de remuneração pelo uso comum de bens públicos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-07w3h",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Os bens de {{c1::uso especial}} são os edifícios ou terrenos destinados a serviço ou estabelecimento da Administração, incluindo também os {{c2::bens móveis}} (como veículos oficiais), e encontram-se afetados.",
+      "back": "Abrangência dos bens públicos de uso especial (art. 99, II, CC).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-v32ep",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Os bens {{c1::dominicais}} constituem o patrimônio das pessoas jurídicas de direito público como objeto de direito pessoal ou real, sendo {{c2::não afetados}} (ex.: mar territorial, terrenos de marinha e terras devolutas).",
+      "back": "Definição, status de afetação e exemplos dos bens dominicais (art. 99, III, CC).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-3tr66",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Nos termos do parágrafo único do art. 99 do CC, salvo disposição em contrário, são considerados {{c1::dominicais}} os bens pertencentes às pessoas jurídicas de direito público a que se tenha dado {{c2::estrutura de direito privado}}.",
+      "back": "Regra residual sobre bens de entidades públicas estruturadas sob o regime privado.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-zpc63",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "basico",
+      "front": "Quais bens públicos pertencem à titularidade da União (bens federais) segundo a fonte?",
+      "back": "Terras devolutas indispensáveis à defesa das fronteiras; lagos e rios que banhem mais de um Estado; ilhas fluviais e lacustres nas fronteiras; ilhas oceânicas e marítimas (exceto as que sejam sede de Municípios); plataforma continental; terrenos de marinha; mar territorial; e terras indígenas.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:13:38.270Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-tch52",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "basico",
+      "front": "Quais bens públicos pertencem à titularidade dos Estados?",
+      "back": "Ilhas marítimas, ilhas fluviais e lacustres e terras devolutas, desde que não pertençam à União.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:13:38.270Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-9oliv",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Embora não haja previsão expressa na Constituição Federal para bens {{c1::municipais}}, pertencem aos Municípios, como regra, as ruas e praças, bem como as {{c2::ilhas marítimas que sejam sede de Município}} (ex.: Florianópolis e Ilhabela).",
+      "back": "Titularidade dos bens públicos municipais e exceção constitucional das ilhas sede de Município.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-eysfk",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Pela característica da {{c1::inalienabilidade relativa}}, os bens de uso comum e os de uso especial são {{c2::inalienáveis}} enquanto conservarem essa qualificação (afetados, art. 100), ao passo que os dominicais (desafetados) podem ser alienados observadas as exigências legais (art. 101).",
+      "back": "Regime de alienabilidade condicionado à afetação do bem público.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-r7wrn",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "A alienação de bens públicos {{c1::imóveis}} dependerá de {{c2::prévia autorização legislativa}} e, via de regra, quando alienados para entidades privadas, será feita mediante leilão.",
+      "back": "Requisitos formais e licitatórios para alienação de imóveis públicos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-ayd97",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Pela característica da {{c1::imprescritibilidade}} (art. 102, CC), todos os bens públicos — inclusive os {{c2::dominicais}} — não estão sujeitos a usucapião (prescrição aquisitiva).",
+      "back": "Vedação absoluta à aquisição de bens públicos por usucapião.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-3df91",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Pela característica da {{c1::impenhorabilidade}}, não há excussão de bens públicos, sendo os créditos contra a Fazenda Pública satisfeitos por meio do regime de {{c2::precatórios}} (art. 100).",
+      "back": "Impossibilidade de penhora de bens públicos e forma constitucional de pagamento de dívidas fazendárias.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-v5m7j",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Pela característica da {{c1::não-onerabilidade}}, os bens públicos não podem ser gravados com qualquer tipo de {{c2::garantia real}} em favor de terceiros, como hipoteca e anticrese.",
+      "back": "Proibição de oneração real sobre bens públicos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-jb8mf",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Na aquisição de bens públicos, a aquisição {{c1::derivada}} ocorre quando alguém transmite um bem ao adquirente (ex.: compra e venda), enquanto a aquisição {{c2::originária}} é direta e sem transmissão de propriedade (ex.: acessão por aluvião, caça e pesca, desapropriação), inexistindo usucapião.",
+      "back": "Modalidades de aquisição de bens públicos e exclusão da usucapião.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-w5w19",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "No uso privativo por particulares, a {{c1::Autorização}} é ato administrativo precário, sem prazo (regra), sem licitação, de uso {{c2::facultativo}} pelo particular e com interesse particular predominante.",
+      "back": "Características jurídicas da autorização de uso de bem público (aplicável apenas à União, segundo o quadro da fonte).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-4vzj1",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "A {{c1::Permissão}} de uso de bem público é ato administrativo precário, sem prazo (regra), com {{c2::licitação prévia}}, uso obrigatório pelo particular e equilíbrio entre interesse particular e público.",
+      "back": "Características jurídicas da permissão de uso de bem público (aplicável a União e Municípios, segundo o quadro da fonte).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-svsel",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "Tanto na {{c1::Autorização}} quanto na {{c2::Permissão}} de uso de bem público, o uso pode ser oneroso ou gratuito, e a revogação pode ocorrer a qualquer tempo sem indenização, salvo se outorgada com prazo ou condicionada.",
+      "back": "Regra de onerosidade e excepcionalidade da indenização na revogação de autorização e permissão de uso.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-oe2e4",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "A {{c1::Concessão}} de uso de bem público formaliza-se por {{c2::contrato}} (não há precariedade), com prazo definido, licitação prévia, uso obrigatório pelo particular, natureza onerosa ou gratuita, e aplicável a União, Estados e Municípios.",
+      "back": "Características jurídicas da concessão de uso de bem público.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-cjq9m",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "basico",
+      "front": "Na concessão de uso de bem público, quando cabe indenização ao concessionário em caso de rescisão?",
+      "back": "A rescisão ocorre nas hipóteses previstas em lei, cabendo indenização se a causa não for imputável ao concessionário.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:13:38.270Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-mkeo6",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "A {{c1::Cessão de direito real de uso}} tem por objeto terrenos públicos e respectivo espaço aéreo, destina-se a urbanização, edificação, industrialização, cultivo ou interesse social, constitui {{c2::direito real}} (pode ser transferido a terceiros), admite prazo certo ou indeterminado e exige, em regra, licitação na modalidade concorrência.",
+      "back": "Regime jurídico completo da cessão/concessão de direito real de uso.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-v82yq",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "cloze",
+      "front": "A {{c1::Cessão de uso}} ocorre como colaboração entre órgãos públicos ou entre estes e entidades privadas sem fins lucrativos, sendo sempre {{c2::gratuita e por prazo determinado}}, sem exigir licitação, e tendo por objeto apenas bens dominicais.",
+      "back": "Requisitos específicos da cessão de uso de bem público (bens não afetados).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:13:38.270Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239618270-o5yua",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239528558",
+      "type": "basico",
+      "front": "A quem é assegurada a participação nos royalties (ou compensação financeira) pela exploração de petróleo, gás natural, recursos hídricos para energia elétrica e outros recursos minerais?",
+      "back": "Aos Estados, Distrito Federal, Municípios e órgãos da Administração Direta da União, pela exploração no respectivo território, plataforma continental, mar territorial ou zona econômica exclusiva.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:13:38.270Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886525-0cxmt",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "A intervenção do Estado na propriedade privada advém de seu {{c1::poder de império}}, sustentado nos princípios da {{c2::supremacia do interesse público}} e da função social da propriedade, sempre amparada na legalidade.",
+      "back": "Fundamento constitucional e principiológico da intervenção estatal na propriedade.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-1u3x3",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na intervenção {{c1::restritiva}}, o Estado impõe restrições e condicionamentos à propriedade {{c2::sem retirá-la}} de seu dono; na intervenção supressiva, transfere coercitivamente a propriedade para si.",
+      "back": "Distinção estrutural entre intervenção restritiva e intervenção supressiva.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-5f20u",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "A {{c1::servidão administrativa}} é direito {{c2::real público}} que transfere algumas faculdades de uso e gozo ao Estado, em favor de um serviço público ou de bem afetado a fim de utilidade pública, exigindo prévia autorização legal.",
+      "back": "Natureza jurídica, finalidade e requisito legal da servidão administrativa.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-d0uc1",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Sobre quais bens incide a servidão administrativa, qual é o seu prazo em regra e como se formaliza?",
+      "back": "Incide sobre imóvel privado ou público (respeitada a hierarquia federativa: U -> E/DF -> M); em regra não possui prazo (é permanente); é precedida de decreto declaratório de necessidade e formaliza-se por acordo administrativo ou sentença judicial (não é autoexecutável).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-rqd4k",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na servidão administrativa, a indenização em regra {{c1::não é devida}}, só ocorrendo {{c2::previamente}} se houver dano (ex.: instalação de redes elétricas ou placas em fachada).",
+      "back": "Regime indenizatório da servidão administrativa.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-shgzz",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "A {{c1::requisição administrativa}} exige situação de {{c2::perigo público iminente}}, possui caráter urgente, transitório e autoexecutório, incidindo sobre bens móveis, imóveis e até mesmo serviços particulares.",
+      "back": "Pressuposto, natureza executória e objeto da requisição administrativa.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-bb2vj",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na requisição administrativa, eventual indenização será {{c1::posterior}}, se houver dano, com prazo de {{c2::5 anos}} do uso efetivo do bem para propositura da ação; cabe privativamente à União legislar sobre requisições civis e militares, mas todos os entes podem executá-la.",
+      "back": "Regime indenizatório, prazo prescricional e repartição de competências na requisição administrativa.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-xdrst",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "A {{c1::ocupação temporária}} é meio autoexecutório de apoio à execução de obras e serviços públicos, incide sobre bens {{c2::imóveis privados}} em caráter transitório, bastando notificação prévia, com indenização prévia se houver dano.",
+      "back": "Características, objeto, requisito procedimental e indenização na ocupação temporária (ex.: escolas privadas como local de votação).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-7cfnm",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "As {{c1::limitações administrativas}} impõem a proprietários {{c2::indeterminados}} obrigações de fazer, deixar de fazer ou permitir fazer, com caráter geral e permanente, mediante lei ou ato normativo autoexecutório.",
+      "back": "Definição e características das limitações administrativas incidentes sobre quaisquer bens ou atividades.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-kogpf",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Em regra as limitações administrativas não geram indenização. Quais são as duas exceções em que a indenização é exigível?",
+      "back": "1) Quando as limitações impossibilitam o uso econômico do bem (configurando desapropriação indireta); 2) Quando há alterações do alinhamento do imóvel reduzindo a área da propriedade.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-1f4sl",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "O {{c1::tombamento}} protege bens de valor cultural, histórico, artístico, científico, turístico e paisagístico, sendo a competência para legislar {{c2::concorrente}} e a competência para executar comum a todos os entes.",
+      "back": "Finalidade e competência legislativa/material no tombamento.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-ev769",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Quais três tipos de obrigações o tombamento gera para o proprietário?",
+      "back": "Positivas (fazer: obrigação de conservar o bem, sem prejuízo da intervenção de ofício do Poder Público), Negativas (não fazer: não exportar, pintar, reparar ou restaurar sem prévia autorização do IPHAN) e de Suportar (deixar fazer).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-n1oui",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "O tombamento incide sobre bens móveis e imóveis, materiais ou imateriais, públicos ou privados; tratando-se de bens públicos, um ente menor {{c1::pode tombar}} bem de um ente maior desde que {{c2::este o autorize}}.",
+      "back": "Objeto do tombamento e exceção à hierarquia federativa no tombamento de bens públicos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-ir0c9",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "O tombamento transfere a propriedade para o Estado, impede ônus reais ou alienação, e gera indenização?",
+      "back": "Não transfere a propriedade. Nos bens privados, não impede hipoteca, penhora, penhor nem alienação; os bens públicos são inalienáveis (só transferíveis entre entes). Promove-se por ato unilateral do Executivo após processo administrativo (voluntário/compulsório; provisório/definitivo) e, em regra, não gera indenização (salvo prova de prejuízo).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-8v4wj",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Quais são os três pressupostos constitucionais da desapropriação (art. 5º, XXIV, CF) e seus significados?",
+      "back": "Necessidade pública (casos de urgência/emergência, como segurança nacional e defesa do Estado), Utilidade pública (desapropriação conveniente e vantajosa à Administração) e Interesse social (benefício da coletividade em rol taxativo, ligado à função social).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-pjujd",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na desapropriação, a competência para {{c1::legislar}} é privativa da União (delegável aos Estados em pontos específicos via LC), a de {{c2::declarar}} pertence a todos os entes (admitindo-se autarquias como Aneel e Dnit), e a de promover abrange entes políticos, autarquias, concessionárias e permissionárias.",
+      "back": "Repartição das competências legislativa, declaratória e executória na desapropriação.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-sst74",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Podem ser desapropriados bens móveis, imóveis, corpóreos, incorpóreos, públicos ou privados (inclusive espaço aéreo e subsolo), mas NÃO podem ser desapropriados a {{c1::moeda corrente}} (confisco) e os {{c2::direitos personalíssimos}}.",
+      "back": "Bens suscetíveis e insuscetíveis de desapropriação.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-3d9q9",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Quais são as regras para desapropriação de bens públicos e de bens da Administração Indireta ou de delegatárias?",
+      "back": "Bens públicos exigem obediência à hierarquia federativa e autorização legislativa do ente expropriante. Ente menor não pode desapropriar bens da Adm. Indireta de ente maior, salvo autorização por decreto do Chefe do Executivo (PR ou Governador), regra extensível a bens de delegatárias afetados ao serviço público.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-gp883",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na fase declaratória da desapropriação (por decreto do Executivo ou lei excepcional), a declaração caduca em {{c1::5 anos}} nos casos de necessidade ou utilidade pública e em {{c2::2 anos}} nos casos de interesse social.",
+      "back": "Prazos legais de caducidade do decreto expropriatório.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-cnbz9",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "A desapropriação {{c1::não é autoexecutória}}, pois na fase executória depende de acordo amigável ou de ação judicial (na qual se discute apenas o {{c2::valor da indenização ou vício processual}}, nunca o mérito da declaração).",
+      "back": "Limites cognitivos da fase executória judicial da desapropriação.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-ayjef",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Qual é a regra geral da indenização na desapropriação e quais são as três exceções em que não ocorre em dinheiro?",
+      "back": "Regra: justa (valor do bem, danos emergentes, lucros cessantes, atualização monetária, despesas judiciais e honorários; ônus reais sub-rogados no preço), prévia e em dinheiro. Exceções: Títulos da Dívida Pública (urbana que descumpre Plano Diretor), Títulos da Dívida Agrária (reforma agrária) e sem indenização (psicotrópicas ilegais ou trabalho escravo).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-h2i3z",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Quanto às benfeitorias na desapropriação, as realizadas {{c1::antes}} da declaração são todas indenizadas; após a declaração, indenizam-se as necessárias, as úteis apenas {{c2::se autorizadas}}, e não se indenizam as voluptuárias (sem incidência de IR sobre a indenização, segundo o STJ).",
+      "back": "Regime indenizatório das benfeitorias e isenção de Imposto de Renda.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-gj40d",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na {{c1::imissão provisória na posse}} (que exige declaração de urgência e depósito prévio arbitrado pelo juiz), dispensa-se citação do réu, avaliação judicial prévia e pagamento integral (STJ), incidindo sobre a diferença {{c2::juros compensatórios}} (juros simples, STF).",
+      "back": "Requisitos, dispensas processuais e regime de juros na imissão provisória na posse.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-7c73l",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "A {{c1::desapropriação indireta}} ('esbulho') ocorre sem devido processo legal (sem indenização ou declaração) e impede a reivindicação do bem incorporado à Fazenda Pública, restando ao proprietário ajuizar ação de perdas e danos em até {{c2::10 anos}}.",
+      "back": "Irreversibilidade e prazo prescricional da desapropriação indireta.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-dlo7t",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "O {{c1::direito de extensão}} permite ao proprietário, na desapropriação parcial cuja área remanescente se torne inútil ou sem valor econômico, requerer a extensão a todo o bem {{c2::antes do término da desapropriação}}.",
+      "back": "Conceito e momento oportuno para exercício do direito de extensão.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-3o0kc",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "A {{c1::tredestinação}} (destinação diversa da inicialmente prevista) é lícita quando observa o interesse público; se ilícita, surge a {{c2::retrocessão}}, pela qual o ex-proprietário tem preferência para exigir o imóvel de volta pagando seu valor atual.",
+      "back": "Diferença entre tredestinação lícita e ilícita e regra de pagamento na retrocessão.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-h49oc",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na Política Urbana, a função social da propriedade é cumprida ao atender ao {{c1::Plano Diretor}}, instrumento obrigatório para cidades com mais de {{c2::20 mil habitantes}}.",
+      "back": "Critério constitucional da função social urbana e obrigatoriedade do Plano Diretor.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-f4jlz",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Quais são as três sanções sucessivas aplicáveis ao solo urbano não edificado, subutilizado ou não utilizado e as regras dos títulos da desapropriação sancionatória?",
+      "back": "1) Parcelamento ou edificação compulsórios; 2) IPTU progressivo no tempo (1% por até 5 anos consecutivos ou até o cumprimento); 3) Desapropriação com Títulos da Dívida Pública (emissão aprovada pelo Senado Federal, resgate em até 10 anos em parcelas anuais, iguais e sucessivas, com valor real e juros legais).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-kap7k",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na {{c1::usucapião especial urbana}}, adquire o domínio quem possuir área urbana de até {{c2::250 m²}} por 5 anos ininterruptos (não computado tempo anterior à CF/88, STF) e sem oposição, para moradia, sem outro imóvel, reconhecido o direito uma única vez (vedado em imóveis públicos).",
+      "back": "Requisitos constitucionais e restrições da usucapião especial urbana.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-86l7z",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Quais são os quatro requisitos simultâneos para que a propriedade rural cumpra sua função social?",
+      "back": "1) Aproveitamento racional e adequado; 2) Utilização adequada dos recursos naturais disponíveis e preservação do meio ambiente; 3) Observância das disposições que regulam as relações de trabalho; 4) Exploração que favoreça o bem-estar dos proprietários e dos trabalhadores.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-2i2ot",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Compete privativamente à {{c1::União}} desapropriar por interesse social para fins de reforma agrária mediante {{c2::Títulos da Dívida Agrária}} (resgate em até 20 anos a partir do 2º ano de emissão, preservado o valor real), pagando-se em dinheiro as benfeitorias úteis e necessárias.",
+      "back": "Competência exclusiva da União e forma de indenização na desapropriação para reforma agrária (operações de transferência têm imunidade de impostos federais, estaduais e municipais).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-0wm2p",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Quais propriedades rurais são insuscetíveis de desapropriação para fins de reforma agrária e quando a alienação de terras públicas depende do Congresso Nacional?",
+      "back": "São insuscetíveis: a pequena e média propriedade rural (desde que o proprietário não possua outra) e a propriedade produtiva. A alienação ou concessão de terras públicas com área superior a 2.500 ha depende de prévia aprovação do CN, exceto para reforma agrária.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-fp1vs",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na {{c1::usucapião especial rural}}, adquire a propriedade quem, não sendo proprietário de imóvel rural ou urbano, possuir por 5 anos ininterruptos e sem oposição área rural de até {{c2::50 ha}}, tornando-a produtiva por seu trabalho ou de sua família e tendo nela sua moradia.",
+      "back": "Requisitos constitucionais da usucapião especial rural.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-lu15z",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "cloze",
+      "front": "Na {{c1::desapropriação confiscatória}} (art. 243, CF), propriedades rurais e urbanas com culturas ilegais de plantas psicotrópicas ou exploração de trabalho escravo são expropriadas {{c2::sem qualquer indenização}} (destinadas à reforma agrária e habitação popular), revertendo os bens apreendidos a fundo especial.",
+      "back": "Regime constitucional da desapropriação confiscatória e destinação dos bens.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:18:06.526Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239886526-3eq80",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239644990",
+      "type": "basico",
+      "front": "Qual é o alcance espacial da expropriação do art. 243 da CF (RE 543.974) e quando ela pode ser afastada pelo proprietário (RE 635.336)?",
+      "back": "Recai sobre a totalidade do imóvel, ainda que o ilícito tenha ocorrido em apenas parte dele (RE 543.974); porém, pode ser afastada se o proprietário comprovar que não incorreu em culpa, inclusive in vigilando ou in eligendo (RE 635.336).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:18:06.526Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-jje0r",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "A Lei 12.527/12 (LAI) é uma lei de {{c1::normas gerais}} de caráter {{c2::nacional}} (aplicável a U, E, DF e M), cabendo aos Estados, ao Distrito Federal e aos Municípios estabelecer regras específicas.",
+      "back": "Natureza federativa e abrangência normativa da Lei de Acesso à Informação (Arts. 1º e 2º).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-jnelb",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Quais órgãos e entidades subordinam-se à Lei 12.527/12?",
+      "back": "A Administração Direta de todos os Poderes (inclusive Tribunais de Contas e Ministério Público), as EP, SEM, AUT, FUND e entidades controladas por U, E, DF e M, além das entidades privadas sem fins lucrativos (no que couber, quanto aos recursos públicos recebidos e sua destinação).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-064ah",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Nos termos do art. 7º da LAI, o acesso compreende informações produzidas ou custodiadas por pessoa física ou entidade privada em decorrência de {{c1::vínculo com o Poder Público}}, {{c2::mesmo que esse vínculo já tenha cessado}} (ex.: SERASA, SPC).",
+      "back": "Alcance temporal do dever de transparência sobre informações sob guarda de particulares vinculados ao Estado.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-0iuja",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "O acesso à informação na LAI {{c1::não compreende}} projetos de P&D científicos ou tecnológicos cujo sigilo seja imprescindível à {{c2::segurança da sociedade e do Estado}}.",
+      "back": "Exceção expressa ao direito de acesso prevista no art. 7º da Lei 12.527/12.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-elqjl",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Como deve agir a Administração quando não for autorizado o acesso integral por se tratar de informação parcialmente sigilosa?",
+      "back": "É assegurado o acesso à parte não sigilosa por meio de certidão, extrato ou cópia com ocultação da parte sob sigilo.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-y65k3",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Pelas diretrizes da LAI, adota-se a {{c1::publicidade}} como preceito geral e o {{c2::sigilo}} como exceção.",
+      "back": "Diretriz principiológica fundamental da Lei 12.527/12.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-yidyj",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "O que a autoridade máxima de cada órgão deve publicar anualmente conforme o art. 30 da LAI?",
+      "back": "1) Rol das informações desclassificadas nos últimos 12 meses; 2) Rol dos documentos classificados em cada grau de sigilo; 3) Estatística de pedidos de acesso.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-a3uuo",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Quais informações mínimas devem ser divulgadas na transparência ativa (independentemente de solicitação)?",
+      "back": "Estrutura organizacional; registro de despesas; repasses ou transferências; licitações e contratos; dados gerais de programas, ações, projetos e obras; e respostas a perguntas mais frequentes (FAQ).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-pohdu",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Municípios com até {{c1::10.000 habitantes}} ficam dispensados da divulgação obrigatória na internet, mantida a obrigatoriedade de divulgar informações relativas à {{c2::execução orçamentária e financeira}} em local de fácil acesso.",
+      "back": "Regra de dispensa parcial de transparência ativa eletrônica para pequenos Municípios.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-lijhx",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na LAI, {{c1::autenticidade}} é a qualidade da informação produzida, expedida, recebida ou modificada por determinado indivíduo, equipamento ou sistema; já {{c2::integridade}} é a qualidade da informação não modificada, inclusive quanto à origem, trânsito e destino.",
+      "back": "Definições legais de autenticidade e integridade na Lei 12.527/12.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-g05za",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na LAI, {{c1::primariedade}} é a qualidade da informação coletada na fonte, com o máximo de detalhamento possível, sem modificações; {{c2::disponibilidade}} é a qualidade da informação que pode ser conhecida e utilizada por indivíduos, equipamentos ou sistemas.",
+      "back": "Definições legais de primariedade e disponibilidade (e informação sigilosa é a submetida temporariamente à restrição de acesso).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-qfngt",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Qualquer interessado pode apresentar pedido de acesso (contendo identificação e especificação da informação, inclusive via e-SIC na internet), sendo {{c1::vedada}} qualquer exigência relativa aos {{c2::motivos determinantes}} da solicitação.",
+      "back": "Regras formais do pedido de acesso à informação (Art. 10).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-txd0m",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Não sendo possível conceder acesso imediato à informação disponível, o órgão ou entidade deverá responder em até {{c1::20 dias}}, prorrogáveis por mais {{c2::10 dias}} mediante justificativa expressa (motivadamente).",
+      "back": "Prazos de resposta ao pedido de acesso à informação na LAI.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-f9xcx",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Quais providências o órgão deve tomar dentro do prazo de 20 (+10) dias quando não houver acesso imediato?",
+      "back": "1) Comunicar data, local e modo para consulta, reprodução ou certidão; 2) Indicar quem custodia a informação ou remeter o pedido a esse órgão, comunicando o interessado; ou 3) Indicar razões de fato/direito da recusa, possibilidade de recurso e autoridade competente (assegurado inteiro teor da negativa).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-71959",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "O serviço de busca e fornecimento da informação é {{c1::gratuito}}, podendo ser cobrado exclusivamente o {{c2::ressarcimento do custo}} dos serviços e materiais quando se exigir a reprodução de documentos (isento quem não puder pagar sem prejuízo do sustento próprio ou familiar).",
+      "back": "Regra da gratuidade e exceção de ressarcimento material na LAI.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-94pp5",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Como proceder quando a manipulação de um documento puder prejudicar sua integridade (documento sensível)?",
+      "back": "Será oferecida cópia com certificação de que confere com o original; na impossibilidade de obter cópia, o interessado poderá reproduzi-lo por outro meio (ex.: fotografar), às suas expensas e sob supervisão de servidor.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-mh0vz",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Em caso de indeferimento ou negativa de acesso, o interessado pode interpor recurso em {{c1::10 dias}} à autoridade hierarquicamente superior, que deliberará em {{c2::5 dias}} (aplicando-se subsidiariamente a Lei 9.784/99).",
+      "back": "Prazo recursal do interessado e prazo de deliberação no 1º recurso de acesso.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-t8noh",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Qual é a cadeia completa de instâncias recursais em caso de indeferimento ou negativa de acesso na esfera federal?",
+      "back": "1º Recurso: autoridade hierarquicamente superior (delibera em 5 dias); 2º Recurso (delibera em 5 dias): CGU (Executivo Federal), CNJ (Judiciário) ou CNMP (MP); 3º Recurso: CMRI.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-ionk6",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Qual é a cadeia de recursos contra indeferimento de pedido de desclassificação de informação na Administração Pública Federal?",
+      "back": "1º Recurso: autoridade hierarquicamente superior (ou, nas FFAA, ao respectivo Comando); 2º Recurso: Ministro de Estado da área (sem prejuízo da competência da CMRI); 3º Recurso: CMRI (se a informação for secreta ou ultrassecreta).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-qq4rr",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na LAI, não poderá ser negado acesso à informação necessária à tutela judicial ou administrativa de {{c1::direitos fundamentais}}, nem poderão ser objeto de restrição de acesso condutas que impliquem violação dos {{c2::Direitos Humanos}} praticada por agentes públicos ou a mando de autoridades.",
+      "back": "Vedações absolutas à imposição de sigilo em matéria de direitos fundamentais e Direitos Humanos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-1mcr1",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na classificação de sigilo, a informação {{c1::ultrassecreta}} tem prazo máximo de {{c2::25 anos}} (ou até certo evento se menor), podendo a CMRI prorrogá-lo uma única vez por até +25 anos.",
+      "back": "Prazo máximo e possibilidade de prorrogação do grau ultrassecreto (contado da data da produção).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-fyr3s",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "A informação classificada como {{c1::secreta}} tem prazo máximo de {{c2::15 anos}} (ou até certo evento se menor), enquanto a {{c2::reservada}} tem prazo máximo de 5 anos (sem previsão de prorrogação para ambas).",
+      "back": "Prazos legais dos graus secreto e reservado na LAI.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-05nl1",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Quais autoridades federais podem classificar informações como ULTRASSECRETAS e qual é a regra de delegação?",
+      "back": "PR e VPR; Ministros de Estado e autoridades com mesmas prerrogativas; Comandantes das FFAA (ratificada pelo Ministro da Defesa); Embaixadores e Cônsules (ratificada pelo MRE). Podem delegar, vedada a subdelegação (decisão encaminhada à CMRI).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-bvtt1",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Além das autoridades competentes para o grau ultrassecreto, quem pode classificar informações como SECRETAS e como RESERVADAS?",
+      "back": "Secretas: titulares de AUT, FUND, EP e SEM (podem delegar, vedada subdelegação). Reservadas: também os exercentes de funções de direção, comando, chefia ou assessoramento, ou ocupantes de DAS 101.5 do GDAS ou equivalente.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-con78",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "As informações que possam pôr em risco a segurança do PR, do VPR e de seus respectivos cônjuges e filhos serão classificadas como {{c1::reservadas}} e ficarão sob sigilo até o {{c2::término do mandato}} em curso ou do último mandato, em caso de reeleição.",
+      "back": "Regra especial de classificação e termo final de sigilo para autoridades máximas e familiares.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-e69i0",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "As informações pessoais relativas à intimidade, vida privada, honra e imagem têm acesso restrito, independentemente de classificação de sigilo, pelo prazo máximo de {{c1::100 anos}}, podendo o acesso ser autorizado por {{c2::lei ou consentimento expresso}} da pessoa.",
+      "back": "Prazo de restrição e formas de autorização de acesso às informações pessoais na LAI.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-clr7z",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Em quais hipóteses NÃO será exigível o consentimento para acesso a informações pessoais?",
+      "back": "1) Prevenção, diagnóstico e tratamento médico quando a pessoa estiver legalmente incapaz; 2) Estatísticas e pesquisas científicas de interesse público (vedada identificação da pessoa); 3) Cumprimento de ordem judicial; 4) Defesa dos Direitos Humanos; 5) Proteção do interesse público.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-mtl4h",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na reavaliação das informações secretas e ultrassecretas, os órgãos e entidades devem reavaliar no máximo a cada {{c1::2 anos}}, e a CMRI deve revisar a classificação no máximo a cada {{c2::4 anos}}, tornando-se de acesso público automaticamente se não reavaliadas ou revisadas no prazo.",
+      "back": "Prazos periódicos de reavaliação e revisão e consequência da omissão estatal.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-hv3xw",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Informado do {{c1::extravio}} da informação solicitada, o interessado poderá requerer imediata abertura de sindicância, devendo o responsável pela guarda justificar e indicar testemunhas no prazo de {{c2::10 dias}}.",
+      "back": "Procedimento em caso de extravio da informação solicitada (Art. 7º, §§ 5º e 6º).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-40eub",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Quais são as punições disciplinares mínimas previstas na LAI para agentes públicos civis e para militares das FFAA?",
+      "back": "Agentes públicos civis: no mínimo suspensão (conforme Lei 8.112/90), podendo responder por improbidade administrativa. Militares (FFAA): sanções de transgressões militares médias ou graves (desde que não tipificada como crime ou contravenção penal), também podendo responder por improbidade.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:19:39.005Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-4w9fn",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "À pessoa privada (PF ou PJ) vinculada ao Poder Público aplicam-se advertência, multa, rescisão do vínculo, suspensão temporária de licitar/contratar por até {{c1::2 anos}} e declaração de inidoneidade (exclusiva da autoridade máxima), com prazo de defesa de {{c2::10 dias}}.",
+      "back": "Sanções administrativas aplicáveis a particulares vinculados ao Poder Público (reabilitação na inidoneidade exige ressarcimento e decurso do prazo de suspensão).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797239979005-v4gt2",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Os órgãos e entidades públicas respondem {{c1::objetivamente (diretamente)}} pelos danos da divulgação não autorizada ou uso indevido de informações sigilosas ou pessoais, assegurado o {{c2::direito de regresso}} contra o responsável nos casos de dolo ou culpa.",
+      "back": "Regime de responsabilidade civil na LAI (extensível também à PF ou PJ privada que, em razão de vínculo, tenha acesso às informações).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:19:39.005Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-qmy7l",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "A subordinação das entidades privadas sem fins lucrativos à LAI (quanto aos recursos públicos percebidos e sua destinação) ocorre {{c1::sem prejuízo}} das {{c2::prestações de contas}} a que estejam obrigadas legalmente.",
+      "back": "Ressalva legal sobre o dever autônomo de prestação de contas das entidades privadas sem fins lucrativos (Arts. 1º e 2º).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-1ll1i",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Pelo art. 7º da LAI, o direito de acesso abrange informações contidas em registros ou documentos, produzidos ou acumulados, {{c1::recolhidos ou não}} a {{c2::arquivos públicos}}.",
+      "back": "Amplitude documental do direito de acesso, independentemente do recolhimento formal a arquivo público.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-oazu3",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "O acesso à informação compreende o resultado de inspeções, auditorias, prestações e tomadas de contas realizadas pelos órgãos de controle {{c1::interno e externo}}, {{c2::inclusive de exercícios anteriores}}.",
+      "back": "Alcance temporal e orgânico da transparência sobre atividades de controle (Art. 7º, VII, 'b').",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-d309t",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Quais instrumentos são citados na LAI como exemplos da diretriz de desenvolvimento do controle social da Administração Pública?",
+      "back": "A realização de audiências ou consultas públicas e a criação de Serviços de Informação ao Cidadão (SIC).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:20:55.116Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-zuhlx",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na divulgação obrigatória de informações de interesse coletivo na internet, os órgãos devem permitir a {{c1::gravação dos dados em formatos eletrônicos}} e adotar medidas que garantam {{c2::acessibilidade aos portadores de deficiência}}.",
+      "back": "Exigências técnicas de usabilidade e acessibilidade na transparência ativa digital.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-znj49",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Segundo as definições contidas na LAI, {{c1::informação sigilosa}} é aquela submetida {{c2::temporariamente}} à restrição de acesso público.",
+      "back": "Conceito legal de informação sigilosa, destacando seu caráter necessariamente temporário.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-zjjae",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Embora não se possa exigir motivação, o pedido de acesso à informação apresentado por qualquer interessado deve conter necessariamente a {{c1::identificação do requerente}} e a {{c2::especificação da informação}} requerida.",
+      "back": "Elementos obrigatórios do requerimento de acesso na transparência passiva.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-hrrse",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Em caso de recusa de acesso, além das razões de fato ou de direito, da possibilidade de recurso e da autoridade competente, é direito do requerente obter o {{c1::inteiro teor da negativa}}, por meio de {{c2::cópia ou certidão}}.",
+      "back": "Garantia formal do requerente diante do indeferimento do pedido de acesso.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-710e1",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "No recurso contra indeferimento de pedido de desclassificação na esfera federal, tratando-se de informação das Forças Armadas, o 1º recurso dirige-se ao {{c1::respectivo Comando}}, e o 3º recurso à CMRI só cabe se a informação for {{c2::secreta ou ultrassecreta}}.",
+      "back": "Regras específicas de competência recursal nos pedidos de desclassificação (não cabe 3º recurso à CMRI para grau reservado).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-et0bq",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "O tratamento de informação sigilosa resultante de {{c1::tratados, acordos ou atos internacionais}} atenderá às {{c2::normas e recomendações}} constantes desses instrumentos.",
+      "back": "Regra de compatibilização da LAI com compromissos internacionais de sigilo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-bevw1",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Que tipos de informações são consideradas imprescindíveis à segurança da sociedade e do Estado para fins de classificação de sigilo na LAI?",
+      "back": "As ligadas às Forças Armadas (defesa, soberania, integridade do território e inteligência) e as que ponham em risco a vida, saúde, segurança pública, estabilidade econômica, financeira ou monetária, instituições, autoridades, pesquisas estratégicas, atividades de inteligência e investigações em andamento.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:20:55.116Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-4h5n8",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na classificação de sigilo, a autoridade competente deve utilizar o {{c1::critério menos restritivo possível}}, contando-se o prazo máximo de restrição a partir da {{c2::data da produção da informação}}.",
+      "back": "Princípio da mínima restrição e marco inicial de contagem dos prazos de sigilo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-k3pnb",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "A classificação no grau ultrassecreto realizada por Comandantes das Forças Armadas deve ser ratificada pelo {{c1::Ministro da Defesa}}, e a realizada por Embaixadores e Cônsules deve ser ratificada pelo {{c2::Ministro das Relações Exteriores (MRE)}}.",
+      "back": "Exigência de ratificação ministerial nas classificações ultrassecretas militares e diplomáticas.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-0p97z",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Decorrido o prazo máximo de sigilo ou ocorrido o evento que o limite, a informação torna-se {{c1::imediata e automaticamente}} {{c2::pública}}.",
+      "back": "Efeito automático do término do prazo ou da condição resolutiva do sigilo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-8jo9f",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Quando a reavaliação resultar na {{c1::redução do prazo de sigilo}}, manter-se-á, como termo inicial de contagem, a {{c2::data da produção da informação}}.",
+      "back": "Regra de contagem na hipótese de redução do prazo de sigilo pela reavaliação.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-b4jyj",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "O que deve ser analisado na reavaliação das informações secretas e ultrassecretas e quando a CMRI pode atuar?",
+      "back": "Analisa-se a permanência dos motivos do sigilo e a possibilidade de danos decorrentes do acesso ou divulgação. Na Administração Pública Federal, a CMRI pode reavaliar e revisar a qualquer momento (de ofício, no máximo de 4 em 4 anos, ou mediante provocação).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:20:55.116Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-kz038",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "Quais são as quatro condutas ilícitas mais relevantes previstas nos arts. 32 a 34 da LAI para agentes públicos ou militares?",
+      "back": "1) Negativa de acesso não fundamentada; 2) Divulgar ou permitir divulgação, ou acessar ou permitir acesso a informação sigilosa ou pessoal; 3) Impor sigilo para obter proveito pessoal/de terceiros ou para ocultar conduta ilícita de si ou outrem; 4) Destruir ou subtrair documentos relativos à possível violação aos Direitos Humanos cometida por agentes do Estado.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:20:55.116Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-hfbjf",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "As sanções administrativas aplicáveis à pessoa privada vinculada ao Poder Público podem ser {{c1::cumulativas}} (com prazo de defesa de 10 dias), e a reabilitação após declaração de inidoneidade exige o {{c2::ressarcimento do órgão ou entidade}} somado ao decurso do prazo de suspensão temporária (até 2 anos).",
+      "back": "Cumulatividade sancionatória e requisitos cumulativos de reabilitação para particulares (Arts. 33 e 34).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240055116-m08lg",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "A {{c1::responsabilidade civil objetiva}} (direta) pelos danos decorrentes de divulgação não autorizada ou uso indevido de informações sigilosas ou pessoais aplica-se também à {{c2::pessoa física ou jurídica privada}} que, em virtude de vínculo, tenha acesso a essas informações.",
+      "back": "Extensão da responsabilidade objetiva da LAI aos particulares vinculados ao Poder Público (Art. 34).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:20:55.116Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-xbsfd",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Além da Administração Direta de todos os Poderes (inclusive TC e MP) e das entidades da Administração Indireta, subordinam-se à LAI as {{c1::entidades controladas}} pela {{c2::União, Estados, Distrito Federal e Municípios}}.",
+      "back": "Abrangência subjetiva prevista nos arts. 1º e 2º da Lei 12.527/12 [1].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-8ula7",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Nos termos do art. 7º da LAI, o direito de acesso compreende informações pertinentes à administração do {{c1::patrimônio público}}, utilização de recursos, {{c2::licitação e contratos administrativos}}.",
+      "back": "Objeto específico do direito de acesso à informação sobre gestão patrimonial e contratual [2].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-bfbno",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Pelo art. 7º da LAI, também é direito do cidadão obter informações relativas à {{c1::implementação, acompanhamento e resultado}} dos {{c2::programas, projetos e ações}} dos órgãos e entidades públicas.",
+      "back": "Transparência sobre execução e resultados de políticas e projetos públicos [2].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-mfnoo",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Entre as diretrizes da LAI, além do fomento ao desenvolvimento da {{c1::cultura de transparência}} na Administração Pública, a autoridade máxima de cada órgão deve publicar anualmente o rol das informações {{c2::desclassificadas nos últimos 12 meses}}.",
+      "back": "Diretriz cultural da LAI e primeira obrigação de publicação anual prevista no art. 30 [3].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-ekqb7",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na publicação anual exigida pelo art. 30 da LAI, a autoridade máxima de cada órgão também deve divulgar o rol dos documentos {{c1::classificados em cada grau de sigilo}} e a {{c2::estatística de pedidos de acesso}}.",
+      "back": "Segunda e terceira obrigações de publicação anual pela autoridade máxima de cada órgão [3].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-9gewp",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na transparência ativa (divulgação independentemente de solicitações), é dever mínimo dos órgãos divulgar sua {{c1::estrutura organizacional}}, registro de despesas, repasses/transferências, licitações e contratos, dados gerais de programas/obras e {{c2::FAQ (perguntas mais frequentes)}}.",
+      "back": "Conteúdo mínimo obrigatório da transparência ativa na internet [4].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-f6xbo",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Para facilitar o pedido de acesso à informação, os órgãos e entidades públicas devem obrigatoriamente viabilizar alternativa de encaminhamento do pedido pela internet por meio do {{c1::e-SIC}}.",
+      "back": "Obrigação de disponibilização de canal eletrônico para pedidos de acesso (Art. 10) [5].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-jjsyv",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Estando a informação {{c1::disponível}}, deverá ser autorizado ou concedido o acesso {{c2::imediato}} ao solicitante.",
+      "back": "Regra de imediatidade no fornecimento de informações já disponíveis [6].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-a02wf",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "basico",
+      "front": "O que deve fazer o órgão ou entidade que não custodiar a informação solicitada pelo interessado?",
+      "back": "Deve indicar quem a tenha ou remeter o pedido a esse órgão/entidade, comunicando o interessado dentro do prazo de 20 (+10) dias [6].",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:21:46.956Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-6w0j6",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Mesmo quando exigida a reprodução de documentos, estará {{c1::isento do ressarcimento}} de custos aquele cuja situação econômica não lhe permita fazê-lo sem prejuízo do {{c2::sustento próprio ou da família}}.",
+      "back": "Hipótese de isenção absoluta de custos de reprodução na LAI [7].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-a0wcq",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "No 2º recurso contra indeferimento ou negativa de acesso (com prazo de deliberação de {{c1::5 dias}}), são competentes a CGU (Executivo Federal), o {{c2::CNJ (Judiciário) ou o CNMP (Ministério Público)}}.",
+      "back": "Competência e prazo decisório na segunda instância recursal de acesso à informação [8].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-ehvgu",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "No recurso contra indeferimento de pedido de desclassificação na Administração Pública Federal, o 2º recurso é dirigido ao {{c1::Ministro de Estado da área}}, {{c2::sem prejuízo}} da competência da CMRI.",
+      "back": "Autoridade competente para julgar o segundo recurso em pedidos de desclassificação [9].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-2wa3e",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "A decisão que classifica informação no grau {{c1::ultrassecreto}} deve ser encaminhada à {{c2::CMRI}}, podendo a autoridade competente delegar a classificação (vedada a subdelegação).",
+      "back": "Controle formal pela CMRI e limite à delegação na classificação ultrassecreta [10].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-vpe9i",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Podem classificar informações no grau {{c1::reservado}}, além das autoridades competentes para ultrassecreta e secreta, os exercentes de funções de direção, comando, chefia ou assessoramento, ou ocupantes de {{c2::DAS 101.5 do GDAS}} ou equivalente.",
+      "back": "Autoridades federais competentes para classificação no grau reservado [10].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-nzvro",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "A classificação de sigilo será reavaliada pela {{c1::autoridade classificadora}} ou por autoridade {{c2::hierarquicamente superior}}, mediante provocação ou de ofício, visando à desclassificação ou à redução do prazo de sigilo.",
+      "back": "Legitimidade ativa e iniciativa para o procedimento de reavaliação do sigilo [11].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-8pb5b",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na Administração Pública Federal, a {{c1::CMRI}} pode reavaliar informações secretas e ultrassecretas {{c2::a qualquer momento}}, bem como revisá-las de ofício (no máximo de 4 em 4 anos) ou por provocação.",
+      "back": "Competência temporal ampla da CMRI na reavaliação e revisão de classificações federais [12, 13].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-1w7ww",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Nas punições da LAI (sempre garantidos o contraditório e a ampla defesa), tanto os agentes públicos civis quanto os militares das FFAA poderão responder também por {{c1::improbidade administrativa}} (ação civil), aplicando-se aos militares sanções de transgressões {{c2::médias ou graves}}, desde que não tipificada como crime ou contravenção penal.",
+      "back": "Responsabilização cumulativa por improbidade e ressalva penal para militares na LAI [14].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240106956-2jo2q",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797239915653",
+      "type": "cloze",
+      "front": "Na responsabilização de pessoa privada vinculada ao Poder Público, a declaração de {{c1::inidoneidade}} para licitar ou contratar é declarada exclusivamente pela {{c2::autoridade máxima}} do órgão ou entidade, facultada defesa em 10 dias.",
+      "back": "Competência privativa e prazo de defesa para aplicação da sanção de inidoneidade na LAI [14].",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:21:46.956Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-3ntit",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Agente público é todo aquele que exerce — ainda que {{c1::transitoriamente ou sem remuneração}}, por eleição, nomeação, designação, contratação ou qualquer outra forma de investidura ou vínculo — {{c2::mandato, cargo, emprego ou função}} nos órgãos e entidades da Administração Pública.",
+      "back": "Conceito amplo de agente público no Direito Administrativo constitucional.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-6zdzu",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Os {{c1::agentes políticos}} ocupam os primeiros escalões, atuam com plena liberdade funcional {{c2::não hierarquizada}} (regra) e exercem atribuições ligadas às funções de governo e política (ex.: Chefes do Executivo, ministros/secretários e membros do Legislativo).",
+      "back": "Características e exemplos dos agentes políticos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-yic4x",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Quais são as três subdivisões dos agentes administrativos e seus respectivos vínculos e regimes previdenciários?",
+      "back": "1) Servidores: regime estatutário em cargos efetivos (RPPS) ou em comissão (RGPS); 2) Empregados: regime contratual CLT em empregos públicos (RGPS); 3) Temporários: função pública por até 6 meses + 2 anos em vínculo especial não-CLT (Justiça Comum e RGPS).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-w3x45",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Os agentes {{c1::honoríficos}} são cidadãos convocados para prestar transitoriamente serviços relevantes sem vínculo empregatício ou estatutário e normalmente sem remuneração (ex.: jurados, mesários, Conselhos Tutelares), enquanto os {{c2::delegados}} são particulares que executam atividade, obra ou serviço em nome próprio, por sua conta e risco (ex.: concessionários, leiloeiros, intérpretes).",
+      "back": "Diferença entre agentes honoríficos e delegados (ambos equiparados a funcionários públicos para fins penais).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-n7ezc",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Os agentes {{c1::credenciados}} recebem incumbência da Administração para representá-la em determinado ato ou praticar certa atividade específica mediante {{c2::remuneração}} (ex.: Pelé e Ronaldo na organização da Copa do Mundo).",
+      "back": "Conceito e exemplo de agentes credenciados.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-9rfqh",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Os agentes de fato dividem-se em {{c1::necessários}} (atuam em situações excepcionais como calamidade) e {{c2::putativos}} (têm aparência de agente público sem o ser de direito), sendo válidos seus atos pela Teoria da Aparência e sem devolução de remuneração.",
+      "back": "Classificação e efeitos jurídicos da atuação dos agentes de fato.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-oqly0",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Os {{c1::agentes vitalícios}} (rol taxativo: magistrados, membros do MP e membros dos Tribunais de Contas) somente perdem o cargo por {{c2::sentença judicial transitada em julgado}} ou aposentadoria compulsória aos 75 anos.",
+      "back": "Garantia de vitaliciedade e hipóteses taxativas de perda do cargo.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-d4wgt",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Os {{c1::cargos em comissão}} destinam-se apenas a direção, chefia e assessoramento, com livre nomeação e exoneração (inclusive interino), regidos pelo regime {{c2::estatutário + RGPS}}, observados condições e percentuais mínimos para servidores de carreira.",
+      "back": "Regime jurídico, destinação e reserva aos servidores de carreira nos cargos em comissão.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-qqnx3",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Qual é o foro judicial competente e a forma de criação/extinção para cargos públicos e empregos públicos?",
+      "back": "Cargos públicos: foro na Justiça Comum (Estadual ou Federal), criados e extintos por lei de iniciativa do Poder respectivo (no Legislativo, por resolução). Empregos públicos: vínculo contratual (CLT), foro na Justiça do Trabalho (em EP, SEM e Fundações Privadas não existem cargos públicos).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-2nzbg",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "A {{c1::função pública}} (conceito residual) divide-se em temporária (prestador sem cargo nem emprego, cuja criação/contratação {{c2::não depende de lei}}) e permanente (função de confiança para chefia, direção e assessoramento, exclusiva de efetivos, criada só por lei e provida por designação).",
+      "back": "Distinção entre função pública temporária e função de confiança permanente.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-m1zpa",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "A acessibilidade aos cargos, empregos e funções públicas é norma de eficácia {{c1::contida}} para brasileiros que preencham os requisitos legais e de eficácia {{c2::limitada}} para estrangeiros, na forma da lei (iniciativa não é privativa da União).",
+      "back": "Eficácia constitucional das normas de acessibilidade a brasileiros e estrangeiros.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-s8552",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Quando ocorre a investidura em cargo público e quais são as cinco exceções à regra do concurso público listadas na fonte?",
+      "back": "A investidura dá-se com a posse. Exceções ao concurso: comissionados, temporários, agentes comunitários de saúde e de combate às endemias, cargos eletivos e ex-combatentes.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-pu6lj",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "O que dispõem a SV 44, a Súmula 683/STF e o RE 560.900/STF sobre restrições de acesso em concursos públicos?",
+      "back": "SV 44: só por lei se pode sujeitar a exame psicotécnico a habilitação a cargo público. Súmula 683: limite de idade só é legítimo quando justificado pela natureza das atribuições do cargo. RE 560.900: sem previsão constitucional adequada e instituída por lei, é ilegítimo restringir candidato por responder a inquérito ou ação penal.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-o6z08",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "A habilitação legal é exigida no momento da {{c1::posse}}, salvo na Magistratura e MP (exigência de {{c2::3 anos}} de experiência, sem contar estágio) e nas carreiras militares (idade máxima), em que se exige na inscrição; ademais, o edital não homologado pode ser alterado para adequação à nova lei.",
+      "back": "Momento da comprovação de requisitos em concursos e possibilidade de alteração editalícia.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-20bnu",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "O prazo de validade do concurso é de até {{c1::2 anos}}, prorrogável uma vez por igual período, contado da {{c2::homologação}}, assegurando ao aprovado prioridade sobre novos concursados (sem vedar abertura de novo certame).",
+      "back": "Prazo de validade do concurso público e alcance do direito de prioridade.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-10ham",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Segundo o STF (RE 837.311 e Súmula 15) e o STJ (Inf. 511), quando o candidato aprovado adquire direito líquido e certo à nomeação?",
+      "back": "1) Aprovado dentro das vagas do edital; 2) Preterição por desrespeito à ordem de classificação (Súmula 15); 3) Novas vagas ou novo concurso na validade + preterição arbitrária e imotivada; 4) Previsão expressa no edital de provimento das vagas que vierem a surgir durante a validade (Inf. 511/STJ).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-ce5ov",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Na reserva de vagas em concursos públicos, reserva-se {{c1::30%}} no âmbito da União para pessoas pretas, pardas, indígenas e quilombolas, e {{c2::5% a 20%}} para PCD (obrigatório para todos os entes, incluindo visão monocular pela Súmula 377/STJ e Lei 14.126/21).",
+      "back": "Percentuais de cotas raciais/étnicas e para pessoas com deficiência em concursos públicos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-ttl18",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Qual é o efeito da nulidade por inobservância de concurso, qual o foro da fase pré-contratual de celetistas (RE 960.429), quando temporários dispensam seleção e o que vale na investidura por liminar (RE 608.482)?",
+      "back": "Nulidade desfaz nomeações sem obrigação de devolver remuneração (boa-fé). Fase pré-contratual de celetistas: Justiça Comum (não do Trabalho). Temporários em calamidade, emergência ambiental ou de saúde pública dispensam processo seletivo. Investido por liminar não pode invocar proteção da confiança legítima.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-2zy5o",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Ao servidor {{c1::civil}} são garantidos a livre associação sindical (independe de lei) e o direito de greve nos limites da lei (eficácia {{c2::limitada}}); ao servidor militar são vedadas tanto a sindicalização quanto a greve.",
+      "back": "Regime constitucional de sindicalização e greve para servidores civis e militares.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-j2nut",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "A greve de servidores da {{c1::segurança pública}} (ex.: policiais civis) é vedada sob qualquer modalidade (STF, RE 654.432); nos demais casos, a Administração deve descontar os dias parados (permitida compensação por acordo), salvo se a greve decorrer de {{c2::conduta ilícita do Poder Público}} (RE 693.456).",
+      "back": "Limites jurisprudenciais do STF ao direito de greve no serviço público.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-0mi52",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "A remuneração em sentido amplo só pode ser fixada ou alterada por {{c1::lei específica}} (observada a iniciativa privativa), assegurada {{c2::revisão geral anual}}, sempre na mesma data e sem distinção de índices (cuja omissão não gera direito subjetivo a indenização, RE 565.089).",
+      "back": "Princípios constitucionais da fixação e revisão remuneratória dos agentes públicos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-3we3q",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "O {{c1::subsídio}} é fixado em parcela única (vedados acréscimos pecuniários, exceto indenizações), sendo facultativo para servidores organizados em carreira e {{c2::obrigatório}} para membros de Poder, mandato eletivo, Ministros, Secretários e policiais.",
+      "back": "Regime jurídico e obrigatoriedade do pagamento por subsídio.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-8szux",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Quais são as principais vedações e regras da irredutibilidade no sistema remuneratório constitucional?",
+      "back": "Vencimentos do Legislativo e Judiciário não podem superar os do Executivo; vedada vinculação ou equiparação (SV 42 veda vincular reajuste estadual/municipal a índice federal); vedado efeito cascata; Judiciário não aumenta remuneração por isonomia nem há convenção coletiva; irredutibilidade é nominal bruta (não real); vedada incorporação de vantagens temporárias, FC ou CC ao cargo efetivo.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-ooj7q",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "O que definem os precedentes RE 576.6441/STF, REsp 1.360.774/STJ e Rcl 32.483/STF sobre vantagens e benefícios de agentes públicos?",
+      "back": "RE 576.6441: vantagens genéricas da ativa estendem-se aos aposentados. REsp 1.360.774: servidores fazem jus ao auxílio-alimentação durante férias e licenças. Rcl 32.483: é possível pagar 1/3 de férias e 13º salário a Vereadores, desde que previstos em lei municipal.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-tpyf9",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Na União, o teto geral é o subsídio dos {{c1::Ministros do STF}} (aplicável também como subteto do Executivo via Ministro de Estado, Legislativo via Membro do CN e Judiciário via Ministro do STF); nos Municípios, o subteto do Executivo e Legislativo é o subsídio do {{c2::Prefeito}}.",
+      "back": "Teto remuneratório constitucional na União e nos Municípios (na acumulação lícita, o teto incide isoladamente sobre cada cargo — STF, RE 602.043).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-wm3cs",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Quais são as duas opções de subteto nos Estados e quais são os limites percentuais de Desembargadores, Deputados Estaduais e Vereadores?",
+      "back": "Opção 1 (teto único): Desembargador do TJ. Opção 2: Executivo (Governador), Legislativo (Dep. Estadual) e Judiciário (Desembargador do TJ). Limites: Desembargador do TJ <= 90,25% do STF (ADI 3.854: limite de 90,25% vale para servidores, não para magistrados, que vão até 100%); Dep. Estadual <= 75% do Dep. Federal (não se sujeita ao teto único estadual); Vereador = 20% a 75% do Dep. Estadual.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-p6z67",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "O teto constitucional aplica-se às estatais {{c1::dependentes}} (que recebem recurso público para pagamento de pessoal) e não às independentes; no cálculo, entram vantagens pessoais e ficam fora as {{c2::parcelas indenizatórias}} previstas em lei ordinária nacional.",
+      "back": "Alcance do teto nas estatais e composição da base de cálculo (§ 11).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-x64tq",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Quais são as hipóteses excepcionais de acumulação remunerada de cargos públicos (exigindo compatibilidade de horários e respeito ao teto)?",
+      "back": "1) 2 de professor ou 1 de professor + 1 técnico/científico (estendido a militares dos Estados/DF pela EC 101/19); 2) 2 privativos de profissionais de saúde (estendido a militares dos Estados/DF e FFAA); 3) 1 Juiz ou membro do MP + 1 magistério; 4) 1 Vereador + 1 cargo, emprego ou função. O STF não limita a jornada acumulada a 60h semanais.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-dhh4g",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "É vedada a percepção simultânea de aposentadoria do {{c1::RPPS}} com remuneração de cargo, emprego ou função pública, salvo cargos {{c2::acumuláveis, eletivos e em comissão}} (já aposentadoria do RGPS pode cumular).",
+      "back": "Regra constitucional de acumulação de proventos de aposentadoria com vencimentos da ativa.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-q8ktv",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Como fica a situação funcional, remuneratória, de tempo de serviço e previdenciária do servidor público investido em mandato eletivo?",
+      "back": "Federal ou Estadual: afasta-se e recebe do mandato. Prefeito/Vice: afasta-se e opta pela remuneração. Vereador (só cargos efetivos): se houver compatibilidade, acumula sem se afastar; se não houver, afasta-se e opta. Tempo de serviço conta para tudo, exceto promoção por merecimento; previdência como se em exercício.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-sgcxa",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "No julgamento da {{c1::ADI 2135}}, o STF validou a EC 19/98 que extinguiu a obrigatoriedade do Regime Jurídico Único (efeitos ex nunc), permitindo admissão pelo regime {{c2::estatutário ou celetista}} conforme lei de cada ente, mantido o concurso público.",
+      "back": "Flexibilização do regime jurídico de admissão dos servidores públicos.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-37kia",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Adquire-se a estabilidade após {{c1::3 anos}} de efetivo exercício e avaliação de desempenho (a Súmula 22/STF prevê que o estágio probatório não protege contra {{c2::extinção do cargo}}), só perdendo o cargo o estável por sentença transitada em julgado, PAD, avaliação de desempenho (LC nacional) ou excesso de gastos com pessoal (exoneração).",
+      "back": "Requisitos de aquisição da estabilidade e hipóteses taxativas de perda do cargo estável.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-88zun",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "O {{c1::RPPS}} tem caráter contributivo e solidário e aplica-se aos titulares de cargos efetivos (contribuem ente, ativos, aposentados e pensionistas — estes sobre o que ultrapassar o teto do RGPS), enquanto comissionados exclusivos, temporários, mandatos e celetistas filiam-se ao {{c2::RGPS}}.",
+      "back": "Filiação obrigatória ao RPPS vs. RGPS e base contributiva de inativos e pensionistas após a EC 103/19.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-b7z54",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Quais são os limites de valor dos proventos e pensões do RPPS após a EC 103/19 e quem tem tratamento diferenciado na pensão por morte decorrente de agressão em serviço?",
+      "back": "Proventos variam entre 1 salário-mínimo e o teto do RGPS (com reajuste de valor real e vedada acumulação de aposentadorias no RPPS, salvo acumuláveis). Pensão por morte nunca é inferior a 1 SM e tem tratamento diferenciado em LC quando decorrente de agressão em serviço para agente penitenciário, agente socioeducativo, Policial Legislativo (Câmara e Senado), PF, PRF, PFF e PC.",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-ydi76",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "Na União, a idade mínima para aposentadoria no RPPS é de {{c1::65 anos (homem) e 62 anos (mulher)}}, reduzida para {{c2::60 anos (homem) e 57 anos (mulher)}} para professores de ensino infantil, fundamental e médio (não superior); o uso do tempo de contribuição do cargo rompe o vínculo.",
+      "back": "Idades mínimas constitucionais na União e efeito do aproveitamento do tempo contributivo (E, DF e M fixam idades em CE/LOrg).",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-pxyb0",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "basico",
+      "front": "Quais são as três hipóteses admitidas de aposentadoria especial no RPPS e qual é a regra da aposentadoria por incapacidade permanente?",
+      "back": "Incapacidade permanente (quando insuscetível de readaptação, com avaliações periódicas obrigatórias). Aposentadoria especial (por LC do ente): 1) servidores com deficiência (avaliação biopsicossocial); 2) agente penitenciário, socioeducativo, Policial Legislativo (CD/SF), PF, PRF, PFF e PC; 3) riscos químicos, físicos e biológicos (vedada por categoria profissional).",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-14T09:23:39.340Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-mzkny",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "É vedada a contagem de tempo fictício, havendo contagem recíproca entre RGPS e RPPS; o {{c1::abono de permanência}} (no máximo equivalente à contribuição previdenciária) é devido a quem completou requisitos para aposentadoria voluntária e opta por permanecer em atividade até a {{c2::compulsória}}.",
+      "back": "Regras de contagem de tempo e abono de permanência no RPPS.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797240219340-rmk7y",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1797240123460",
+      "type": "cloze",
+      "front": "A {{c1::Previdência Complementar}} é instituída por lei de iniciativa do Executivo de cada ente (limitando benefícios ao teto do RGPS, facultativa aos anteriores e administrada por entidade {{c2::fechada ou aberta}}), sendo vedada a instituição de novos RPPS ou mais de um RPPS/órgão gestor por ente.",
+      "back": "Regime de previdência complementar e regras de unicidade e vedação de novos RPPS após a EC 103/19.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        },
+        "c2": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-14T09:23:39.340Z",
           "stats": {
             "correct": 0,
             "incorrect": 0
