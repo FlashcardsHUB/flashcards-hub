@@ -1,7 +1,7 @@
 {
   "app": "FlashCards Hub",
   "version": "3.6",
-  "updatedAt": "2026-12-14T09:23:55.601Z",
+  "updatedAt": "2026-12-15T08:55:47.878Z",
   "subjects": [
     {
       "id": "sub-1793357892463bw5",
@@ -148764,6 +148764,28 @@
           "interval": 0,
           "easeFactor": 2.5,
           "dueDate": "2026-12-14T09:23:39.340Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797324941693-rs3nd",
+      "subjectId": "sub-1794695729544",
+      "subtopicId": "top-1794696055162",
+      "type": "cloze",
+      "front": "Assim como o sistema presidencialista, a forma Republicana É um exemplo de Princípio Constitucional {{c1::Sensível}}",
+      "back": "Não são cláusulas Pétreas",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-15T08:55:41.693Z",
           "stats": {
             "correct": 0,
             "incorrect": 0
