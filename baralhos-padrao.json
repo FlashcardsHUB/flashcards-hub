@@ -1,7 +1,7 @@
 {
   "app": "FlashCards Hub",
   "version": "3.6",
-  "updatedAt": "2026-12-15T08:55:47.878Z",
+  "updatedAt": "2026-12-15T09:01:43.871Z",
   "subjects": [
     {
       "id": "sub-1793357892463bw5",
@@ -148786,6 +148786,28 @@
           "interval": 0,
           "easeFactor": 2.5,
           "dueDate": "2026-12-15T08:55:41.693Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797325285131-2cu4w",
+      "subjectId": "sub-1794695729544",
+      "subtopicId": "top-1794695859408",
+      "type": "cloze",
+      "front": "Em sentido {{c1::jurídico}}, a constituição é considerada norma pura, puro dever ser.",
+      "back": "",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-15T09:01:25.131Z",
           "stats": {
             "correct": 0,
             "incorrect": 0
