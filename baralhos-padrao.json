@@ -1,7 +1,7 @@
 {
   "app": "FlashCards Hub",
   "version": "3.6",
-  "updatedAt": "2026-12-15T09:01:43.871Z",
+  "updatedAt": "2026-12-16T08:13:40.328Z",
   "subjects": [
     {
       "id": "sub-1793357892463bw5",
@@ -544,6 +544,20 @@
         {
           "id": "top-1797155037413",
           "name": "Governo Eletrônico"
+        }
+      ]
+    },
+    {
+      "id": "sub-1797378714431",
+      "name": "Arte Naval",
+      "subtopics": [
+        {
+          "id": "top-1797378731199",
+          "name": "Capítulo 1"
+        },
+        {
+          "id": "top-1797380622769",
+          "name": "Capítulo 2"
         }
       ]
     }
@@ -148808,6 +148822,156 @@
           "interval": 0,
           "easeFactor": 2.5,
           "dueDate": "2026-12-15T09:01:25.131Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797378780919-gtiym",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797378731199",
+      "type": "cloze",
+      "front": "Tijupá é o convés mais {{c1::elevado}}",
+      "back": "",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-15T23:53:00.919Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797378857718-cdkdq",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797378731199",
+      "type": "cloze",
+      "front": "Passadiço é o convés mais {{c1::baixo}}",
+      "back": "Tijupá é o pavimento mais elevado e o Passadiço fica logo abaixo (abriga o posto de comando)",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-15T23:54:17.718Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797378943758-h8aus",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797378731199",
+      "type": "basico",
+      "front": "Tampas estanques dimensionadas para permitir a entrada do pessoal técnico no interior dos tanques.",
+      "back": "Portas de visita (manholes)",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-15T23:55:43.758Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797378977742-ul25g",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797378731199",
+      "type": "basico",
+      "front": "Pequenas escotilhas de acesso rápido para praças de máquinas ou paióis de rotina",
+      "back": "Agulheiros",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-15T23:56:17.742Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797380679240-743nm",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797380622769",
+      "type": "cloze",
+      "front": "O {{c1::alquebramento}} ocorre quando o meio da viga-navio é elevado em relação às extremidades.",
+      "back": "Gera uma curvatura convexa para cima",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-16T00:24:39.240Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797380773352-b15de",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797380622769",
+      "type": "cloze",
+      "front": "{{c1::Tosamento (sagging)}} é a deformação na qual o casco apresenta uma curva para baixo em relação às extremidades.",
+      "back": "Concavidade para cima com o centro rebaixado",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-16T00:26:13.352Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797380933120-7v4fh",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797380622769",
+      "type": "cloze",
+      "front": "No plano das balizas, as linhas do alto são representadas apenas como {{c1::retas}}",
+      "back": "",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-16T00:28:53.120Z",
           "stats": {
             "correct": 0,
             "incorrect": 0
