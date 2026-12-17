@@ -1,7 +1,7 @@
 {
   "app": "FlashCards Hub",
   "version": "3.6",
-  "updatedAt": "2026-12-16T08:13:40.328Z",
+  "updatedAt": "2026-12-17T09:41:44.003Z",
   "subjects": [
     {
       "id": "sub-1793357892463bw5",
@@ -558,6 +558,10 @@
         {
           "id": "top-1797380622769",
           "name": "Capítulo 2"
+        },
+        {
+          "id": "top-1797413747406",
+          "name": "Capítulo 3"
         }
       ]
     }
@@ -148976,6 +148980,108 @@
             "correct": 0,
             "incorrect": 0
           }
+        }
+      }
+    },
+    {
+      "id": "card-1797410097442-aoy11",
+      "subjectId": "sub-1794695729544",
+      "subtopicId": "top-1794695859408",
+      "type": "basico",
+      "front": "O veto parcial somente abrangerá texto integral de artigo, de parágrafo, de inciso ou de alínea.",
+      "back": "Certo.\nnão existe veto de palavras, o que poderia alterar, profundamente, o sentido do texto. Na hipótese de veto parcial, haverá análise pelo Congresso Nacional apenas da parte vetada, o que significa que a parte não vetada, que será promulgada e publicada, poderá entrar em vigor em momento anterior à referida parte vetada (veto parcial), se este vier a ser derrubado",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-16T08:34:57.442Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797413811653-yg3b9",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797413747406",
+      "type": "cloze",
+      "front": "A {{c1::Ilha}} é a estrutura lateral estreita posicionada a boreste do convés de voo.",
+      "back": "Na ilha estão o passadiço e o controle de operações do NAe.",
+      "frontImage": "",
+      "backImage": "",
+      "clozeStates": {
+        "c1": {
+          "reps": 0,
+          "interval": 0,
+          "easeFactor": 2.5,
+          "dueDate": "2026-12-16T09:36:51.654Z",
+          "stats": {
+            "correct": 0,
+            "incorrect": 0
+          }
+        }
+      }
+    },
+    {
+      "id": "card-1797414332636-weztz",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797413747406",
+      "type": "basico",
+      "front": "Submarinos convencionais utilizam qual tipo de propulsão como principal sistema?",
+      "back": "Conjuntos diesel-gerador e baterias",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-16T09:45:32.636Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797416063470-4hvlm",
+      "subjectId": "sub-1797378714431",
+      "subtopicId": "top-1797413747406",
+      "type": "basico",
+      "front": "Qual a diferença entre reator heterogêneo e reator homogêneo?",
+      "back": "Reator heterogêneo - combustível sólido é separado fisicamente por invólucros metálicos\nReator homogêneo - combustível e moderador formam uma solução ou mistura única",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-16T10:14:23.470Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
+        }
+      }
+    },
+    {
+      "id": "card-1797500499537-64h6t",
+      "subjectId": "sub-1796774092406",
+      "subtopicId": "top-1796774434293",
+      "type": "basico",
+      "front": "Entre os princípios que regem a administração pública no Brasil, inclui-se o princípio da ética, que regula a atuação dos agentes públicos segundo padrões de decoro e boa-fé.",
+      "back": "Errado. \nALERTA DE SACANAGEM.\n\"na verdade, o princípio da MORALIDADE é aquele que regula a atuação dos agentes públicos segundo padrões de ÉTICA, decoro e boa-fé\".",
+      "frontImage": "",
+      "backImage": "",
+      "srs": {
+        "reps": 0,
+        "interval": 0,
+        "easeFactor": 2.5,
+        "dueDate": "2026-12-17T09:41:39.537Z",
+        "stats": {
+          "correct": 0,
+          "incorrect": 0
         }
       }
     }
